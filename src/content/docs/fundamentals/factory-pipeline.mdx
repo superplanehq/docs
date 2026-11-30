@@ -14,7 +14,7 @@ The Factory pipeline is the operating path that turns an incoming request into a
 
 ## Pipeline at a glance
 
-The board is more than a set of status columns. Each stage has a different responsibility and a clear exit condition.
+Each stage has a different responsibility and a clear exit condition.
 
 | Stage | The question it answers | Expected result |
 | --- | --- | --- |
@@ -49,11 +49,13 @@ Durability also makes retries safer. The Factory can return a failed check to th
 The board shows where every task sits and whether it needs attention. Open the task to inspect its source, recent activity, attached artifacts and the run that moved it there.
 
 <figure class="sp-media-figure not-content">
-  <DocsImage src="https://docs-assets.superplane.com/images/final_done.png" alt="A SuperPlane Factory board with Backlog, Implement, Verify and Done columns and completed tasks recorded in Done." />
+  <DocsImage src="https://docs-assets.superplane.com/images/final_done.png" alt="A SuperPlane Factory board with Backlog, Implement, Verify and Done stages and completed tasks recorded in Done." />
   <figcaption>The board keeps active work, waiting work and completed work in one view.</figcaption>
 </figure>
 
 ## Read the pipeline stage by stage
+
+If your team needs a different stage order or an extra check, see [Customize Factory stages](/fundamentals/custom-stages/).
 
 <div class="sp-next-grid not-content">
   <a href="/fundamentals/work-intake/">

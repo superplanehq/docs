@@ -8,7 +8,9 @@ import { superplaneChartVersion } from "./scripts/remark-superplane-chart.mjs";
 
 // https://astro.build/config
 export default defineConfig({
+  // Starlight generates sitemap-index.xml and sitemap-0.xml from this origin.
   site: "https://docs.superplane.com",
+  trailingSlash: "always",
   markdown: {
     remarkPlugins: [superplaneChartVersion],
   },

@@ -23,6 +23,7 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "Pipeline overview", slug: "fundamentals/factory-pipeline" },
+          { label: "Customize stages", slug: "fundamentals/custom-stages" },
           { label: "Work intake and backlog", slug: "fundamentals/work-intake" },
           {
             label: "Intakes",

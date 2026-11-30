@@ -7,13 +7,13 @@ CI/CD integrations connect implementation work to the checks and delivery proces
 
 ## Supported tools
 
-- [CircleCI](/components/circleci)
-- [Harness](/components/harness)
-- [Octopus Deploy](/components/octopusdeploy)
-- [Render](/components/render)
-- [Semaphore](/components/semaphore)
-- [Cloudsmith](/components/cloudsmith)
-- [JFrog Artifactory](/components/jfrogartifactory)
+- [CircleCI](/components/circleci/)
+- [Harness](/components/harness/)
+- [Octopus Deploy](/components/octopusdeploy/)
+- [Render](/components/render/)
+- [Semaphore](/components/semaphore/)
+- [Cloudsmith](/components/cloudsmith/)
+- [JFrog Artifactory](/components/jfrogartifactory/)
 
 ## Workflow pattern
 

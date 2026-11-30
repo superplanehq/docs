@@ -17,13 +17,13 @@ Choose one model source for each workspace: SuperPlane-provided models, your pro
 
 </div>
 
-Sandbox time uses SuperPlane credits with every source. A connected provider key or Codex subscription does not cover sandbox charges. Read [Costs and budgets](/billing/costs-budgets) to plan usage and [SuperPlane pricing](https://superplane.com/pricing/) for current plan terms.
+Sandbox time uses SuperPlane credits with every source. A connected provider key or Codex subscription does not cover sandbox charges. Read [Costs and budgets](/billing/costs-budgets/) to plan usage and [SuperPlane pricing](https://superplane.com/pricing/) for current plan terms.
 
 Enterprise can also connect your organization's inference infrastructure, such as AWS Bedrock. [Contact the SuperPlane team](https://superplane.com/demo/) to discuss that setup.
 
 ## Set up a source
 
-[Bring your own subscription](/billing/bring-your-own-subscription) connects personal ChatGPT subscriptions for Codex on any plan.
+[Bring your own subscription](/billing/bring-your-own-subscription/) connects personal ChatGPT subscriptions for Codex on any plan.
 
 After the source is active, choose models on the same page. Keep **Use all available models** selected, or clear it and select the models agents can use. Click **Save models**.
 
@@ -31,5 +31,5 @@ You can view **Models** when you can read the workspace. You can change the sour
 
 ## Related pages
 
-- [Billing overview](/billing/overview)
-- [Costs and budgets](/billing/costs-budgets)
+- [Billing overview](/billing/overview/)
+- [Costs and budgets](/billing/costs-budgets/)

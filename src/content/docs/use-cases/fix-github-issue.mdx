@@ -3,14 +3,16 @@ title: Fix a GitHub issue
 description: Use SuperPlane to turn a focused GitHub issue into a verified pull request that is ready for review.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/final_done.png" alt="SuperPlane factory board with Backlog, Implement, Verify and Done stages" />
+  <DocsImage src="https://docs-assets.superplane.com/images/final_done.png" alt="SuperPlane factory board with Backlog, Implement, Verify and Done stages" />
 </figure>
 
 Turn a well-scoped GitHub issue into a verified pull request without coordinating every step by hand. SuperPlane listens for work in your repository, evaluates which issues are suitable for an agent, runs the implementation workflow, verifies the result and asks your team for judgment when needed.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/initial_check.png" alt="Flow from a GitHub issue through SuperPlane analysis, implementation, verification and review" />
+  <DocsImage src="https://docs-assets.superplane.com/images/initial_check.png" alt="Flow from a GitHub issue through SuperPlane analysis, implementation, verification and review" />
   <figcaption>SuperPlane surrounds the coding agent with intake, verification and human review.</figcaption>
 </figure>
 
@@ -37,7 +39,7 @@ Coding agents can help with individual steps. Engineers often still coordinate t
 Once your repository is connected SuperPlane can listen for GitHub issues and bring them into the factory Backlog. The GitHub issue remains the source of the work. SuperPlane adds the execution process around it.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/main_screenshot.webp" alt="GitHub issues listed in the Backlog stage of a SuperPlane factory" />
+  <DocsImage src="https://docs-assets.superplane.com/images/main_screenshot.webp" alt="GitHub issues listed in the Backlog stage of a SuperPlane factory" />
   <figcaption>Connected GitHub issues appear in Backlog with a confidence indicator and a clear action to start the work.</figcaption>
 </figure>
 
@@ -53,7 +55,7 @@ Before an agent starts coding SuperPlane evaluates whether the issue is a good c
 Focused work can move forward with higher confidence. Ambiguous work or work that needs judgment stays with the team.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/main_screenshot.webp" alt="SuperPlane backlog showing confidence indicators for imported GitHub issues" />
+  <DocsImage src="https://docs-assets.superplane.com/images/main_screenshot.webp" alt="SuperPlane backlog showing confidence indicators for imported GitHub issues" />
   <figcaption>The YouTube logo issue has a high confidence indicator, so it can move into implementation without a manual approval step.</figcaption>
 </figure>
 
@@ -74,7 +76,7 @@ When the task starts it moves into Implement. The configured agent receives the 
 The exact implementation process depends on how you configure the agent.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/automation_check.webp" alt="SuperPlane implementation automation running an agent and recording task artifacts" />
+  <DocsImage src="https://docs-assets.superplane.com/images/automation_check.webp" alt="SuperPlane implementation automation running an agent and recording task artifacts" />
   <figcaption>The implementation automation runs the agent, records failures and attaches the resulting artifacts to the task.</figcaption>
 </figure>
 
@@ -101,6 +103,6 @@ If a check fails or a reviewer requests a change the workflow can return that co
 ## Next steps
 
 <div class="sp-next-grid not-content">
-  <a href="/get-started/build-first-factory"><strong>Try it with your issue</strong><span>Connect a repository and build the factory that will process your GitHub issue.</span></a>
-  <a href="/use-cases/small-code-improvements"><strong>Make small code improvements</strong><span>Use the same factory pattern for focused cleanup and narrow refactors.</span></a>
+  <a href="/get-started/build-first-factory/"><strong>Try it with your issue</strong><span>Connect a repository and build the factory that will process your GitHub issue.</span></a>
+  <a href="/use-cases/small-code-improvements/"><strong>Make small code improvements</strong><span>Use the same factory pattern for focused cleanup and narrow refactors.</span></a>
 </div>

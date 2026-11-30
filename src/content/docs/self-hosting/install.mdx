@@ -3,6 +3,8 @@ title: Install SuperPlane
 description: Install SuperPlane Enterprise on Kubernetes in AWS, Azure, or Google Cloud with Terraform.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
 Install SuperPlane from published images. Terraform creates the cluster. You create the owner account in the browser, then run the Fleet Manager commands the product prints.
@@ -405,7 +407,7 @@ SuperPlane creates an organization named Demo for this account.
    The checkbox under the form is selected by default. It sends the owner email and the organization name with the anonymous install report. Clear it to leave them out. Select **Continue**.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/owner-account.webp" alt="Create the owner account form" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/owner-account.webp" alt="Create the owner account form" />
      <figcaption>Create the owner account. This screen is the same on every cloud.</figcaption>
    </figure>
 
@@ -414,7 +416,7 @@ SuperPlane creates an organization named Demo for this account.
 3. On **Send email from this installation**, select **Skip for now**.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/smtp.webp" alt="SMTP form with Skip for now" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/smtp.webp" alt="SMTP form with Skip for now" />
    </figure>
 
 </Steps>
@@ -426,26 +428,26 @@ SuperPlane creates an organization named Demo for this account.
 1. On **Set up runner fleets**, select **Set up fleets**.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/fleet-intro.webp" alt="Set up runner fleets" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/fleet-intro.webp" alt="Set up runner fleets" />
    </figure>
 
 2. On **Choose a cloud provider**, select the provider Terraform loaded, then select **Continue**.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/fleet-provider.webp" alt="Choose a cloud provider" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/fleet-provider.webp" alt="Choose a cloud provider" />
    </figure>
 
 3. On **Configure the default fleet**, keep `e1-large-amd64`. The default **Warm capacity** is `1`. The default **Maximum capacity** is `10`. Change either value when you need a different number of machines. Each AWS or Azure machine uses 2 vCPUs. On Azure, keep the machines within the free regional vCPUs from the quota check in step 2. A machine past the quota fails with `QuotaExceeded`. Select **Generate install command**.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/fleet-configure.webp" alt="Configure the default fleet" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/fleet-configure.webp" alt="Configure the default fleet" />
      <figcaption>The machine type list follows the provider. Capacity is the same on every cloud.</figcaption>
    </figure>
 
 4. On **Create the chart values**, copy the command. Run it on the machine where you ran Terraform, in the cloud directory, such as `terraform/azure`. It writes `fleet-manager-values.yaml` in the current directory, and the Helm command in the next step reads the file from there. Select **Continue**.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/fleet-values.webp" alt="Create the chart values" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/fleet-values.webp" alt="Create the chart values" />
    </figure>
 
 5. On **Install the chart**, check the command before you run it. This SuperPlane release supports Fleet Manager `@@FLEET_MANAGER_VERSION@@` and Runner `@@RUNNER_VERSION@@`.
@@ -469,7 +471,7 @@ SuperPlane creates an organization named Demo for this account.
    ```
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/fleet-verified.webp" alt="Install the chart with Finish installation" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/fleet-verified.webp" alt="Install the chart with Finish installation" />
    </figure>
 
 </Steps>
@@ -498,6 +500,6 @@ The default machine type is `e2-standard-4`. The fleet uses the image from `runn
 
 ## 9. Next
 
-Start a task on the default fleet. With the default capacity, one machine is ready and the fleet can run 10 machines. The [quickstart](/get-started/quickstart) connects a repository. Use your installation URL.
+Start a task on the default fleet. With the default capacity, one machine is ready and the fleet can run 10 machines. The [quickstart](/get-started/quickstart/) connects a repository. Use your installation URL.
 
-When something fails, use [Troubleshooting](/self-hosting/troubleshooting). To move to a newer chart or remove the stack, use [Upgrade and uninstall](/self-hosting/upgrade-and-uninstall).
+When something fails, use [Troubleshooting](/self-hosting/troubleshooting/). To move to a newer chart or remove the stack, use [Upgrade and uninstall](/self-hosting/upgrade-and-uninstall/).

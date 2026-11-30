@@ -3,12 +3,14 @@ title: Learn how Superplane works
 description: Understand how SuperPlane imports tasks, runs agents and verifies their results.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 import { Icon } from "@astrojs/starlight/components";
 
 SuperPlane connects your **development tickets**, **coding agents**, **source control**, **continuous integration (CI)** and **review process** into a software factory. Intake automations import matching tickets and record confidence scores. Factory lines then give agents a controlled path to execute approved tasks, apply configured checks and bring your team in when human judgment is needed.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/images/superplane_factory_flow.png" alt="SuperPlane coordinating agents through a software factory workflow" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_factory_flow.png" alt="SuperPlane coordinating agents through a software factory workflow" />
 </figure>
 
 ## 1. Import work from your existing tools
@@ -17,7 +19,7 @@ SuperPlane connects to the tools where engineering work already lives. Connect a
 
 Each issue becomes a piece of work that SuperPlane tracks from intake through implementation and verification. Your existing tools remain part of the workflow. SuperPlane coordinates them and lets you use your preferred coding agent and model provider.
 
-Read about [Intakes](/intakes/overview) to learn how to choose sources and define which requests enter your backlog.
+Read about [Intakes](/intakes/overview/) to learn how to choose sources and define which requests enter your backlog.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_intake_onboarding.gif" alt="Connecting a repository and importing issues into the SuperPlane backlog" />
@@ -49,7 +51,7 @@ See which tasks are waiting, in progress or complete. Each task moves through fo
 </div>
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="SuperPlane board with tasks in Backlog, Implement, Verify and Done" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="SuperPlane board with tasks in Backlog, Implement, Verify and Done" />
 </figure>
 
 ## 4. Configure agents for each stage
@@ -77,7 +79,7 @@ SuperPlane does not remove developers from every decision. The factory continues
 A person remains responsible for decisions such as accepting uncertain work, reviewing important changes or merging the final pull request.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/images/superplane_human_in_the_loop.png" alt="A person reviewing a decision in the SuperPlane workflow" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_human_in_the_loop.png" alt="A person reviewing a decision in the SuperPlane workflow" />
 </figure>
 
 ## Who benefits from SuperPlane?
@@ -130,22 +132,22 @@ A person remains responsible for decisions such as accepting uncertain work, rev
 ## Next steps
 
 <div class="help-grid not-content">
-  <a class="help-card brand-card--brass" href="/get-started/quickstart">
+  <a class="help-card brand-card--brass" href="/get-started/quickstart/">
     <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Set up SuperPlane</strong>
     <span>Prepare your workspace and connect your first repository.</span>
   </a>
-  <a class="help-card brand-card--teal" href="/get-started/build-first-factory">
+  <a class="help-card brand-card--teal" href="/get-started/build-first-factory/">
     <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Build your first factory</strong>
     <span>Bring in work and configure agents and automations.</span>
   </a>
-  <a class="help-card brand-card--mist" href="/fundamentals/how-a-software-factory-works">
+  <a class="help-card brand-card--mist" href="/fundamentals/how-a-software-factory-works/">
     <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>How a software factory works</strong>
     <span>Understand the factory model and the controls your team defines.</span>
   </a>
-  <a class="help-card brand-card--graphite" href="/use-cases/fix-github-issue">
+  <a class="help-card brand-card--graphite" href="/use-cases/fix-github-issue/">
     <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Explore use cases</strong>
     <span>Follow a GitHub issue through implementation, checks and review.</span>

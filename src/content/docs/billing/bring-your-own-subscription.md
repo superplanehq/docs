@@ -70,8 +70,8 @@ When the owner has no ChatGPT connection, choose another owner or ask that perso
 
 ## What you pay
 
-The task owner's ChatGPT subscription covers Codex model use, subject to that account's limits. SuperPlane records the run and charges sandbox time separately through your organization's credits. See [Costs and budgets](/billing/costs-budgets).
+The task owner's ChatGPT subscription covers Codex model use, subject to that account's limits. SuperPlane records the run and charges sandbox time separately through your organization's credits. See [Costs and budgets](/billing/costs-budgets/).
 
 ## Related pages
 
-- [Model sources](/billing/model-sources)
+- [Model sources](/billing/model-sources/)

@@ -3,6 +3,8 @@ title: Automations
 description: Adapt each Factory stage to your tools, policies and engineering process.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 An automation defines what happens when work reaches a Factory stage. Edit its canvas to choose the trigger, agent, integrations, checks, failure routes and human decisions that fit your team.
 
 ## Keep policy outside the agent prompt
@@ -29,7 +31,7 @@ You can edit in two ways:
 - **Use the agent:** Describe the outcome you want. The agent can propose canvas changes, add integrations and rewire affected nodes within your permissions.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/automation-agent-edit.png" alt="The SuperPlane agent open beside an Implement automation while the user describes a canvas change." />
+  <DocsImage src="https://docs-assets.superplane.com/images/automation-agent-edit.png" alt="The SuperPlane agent open beside an Implement automation while the user describes a canvas change." />
   <figcaption>Describe the outcome to the agent or edit the canvas directly.</figcaption>
 </figure>
 
@@ -39,12 +41,12 @@ Review the staged graph before you select **Save**. Check both the success path 
 
 Integration components let a canvas receive events or perform actions in another system. Connect only the services required by that stage.
 
-- Use [source control and work intake](/integrations/source-control) to receive issues, create branches and manage pull requests.
-- Use [coding agents and AI](/components#coding-agents-and-ai) for planning, implementation and review. Set who pays for workspace agents in [Model sources](/billing/model-sources).
-- Use [continuous integration and delivery](/integrations/ci-cd) for builds, tests and deployment status.
-- Use [observability](/integrations/observability) when a workflow needs production signals.
-- Use [cloud and infrastructure](/integrations/cloud-infrastructure) for environments, compute and deployment actions.
-- Browse [all components](/components) for the available triggers and actions.
+- Use [source control and work intake](/integrations/source-control/) to receive issues, create branches and manage pull requests.
+- Use [coding agents and AI](/components/#coding-agents-and-ai) for planning, implementation and review. Set who pays for workspace agents in [Model sources](/billing/model-sources/).
+- Use [continuous integration and delivery](/integrations/ci-cd/) for builds, tests and deployment status.
+- Use [observability](/integrations/observability/) when a workflow needs production signals.
+- Use [cloud and infrastructure](/integrations/cloud-infrastructure/) for environments, compute and deployment actions.
+- Browse [all components](/components/) for the available triggers and actions.
 
 Configure credentials through the integration flow. Do not place tokens or keys in task text, prompts or canvas values.
 
@@ -61,24 +63,24 @@ Use these controls to keep usage proportionate to the work:
 - Stop repeated attempts when the task needs access, clarification or approval.
 - Measure cost per completed result, not only cost per agent call.
 
-See [Costs and budgets](/billing/costs-budgets) for usage planning. External services may charge separately for actions performed through their integrations.
+See [Costs and budgets](/billing/costs-budgets/) for usage planning. External services may charge separately for actions performed through their integrations.
 
 ## Customize each Factory stage
 
 <div class="sp-next-grid not-content">
-  <a href="/fundamentals/automation-backlog">
+  <a href="/fundamentals/automation-backlog/">
     <strong>Backlog automation →</strong>
     <span>Import, enrich and score work before anyone starts it.</span>
   </a>
-  <a href="/fundamentals/automation-implement">
+  <a href="/fundamentals/automation-implement/">
     <strong>Implement automation →</strong>
     <span>Control the agent, repository changes and pull request handoff.</span>
   </a>
-  <a href="/fundamentals/automation-verify">
+  <a href="/fundamentals/automation-verify/">
     <strong>Verify automation →</strong>
     <span>Process checks and review feedback without losing context.</span>
   </a>
-  <a href="/fundamentals/automation-done">
+  <a href="/fundamentals/automation-done/">
     <strong>Done automation →</strong>
     <span>Define completion and publish the final status.</span>
   </a>

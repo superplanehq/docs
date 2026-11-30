@@ -11,14 +11,15 @@ export default defineConfig({
   // Starlight generates sitemap-index.xml and sitemap-0.xml from this origin.
   site: "https://docs.superplane.com",
   trailingSlash: "always",
+  image: { remotePatterns: [{ protocol: "https", hostname: "docs-assets.superplane.com" }] },
   markdown: {
     remarkPlugins: [superplaneChartVersion],
   },
   redirects: {
-    "/": "/get-started/overview",
-    "/integrations/coding-agents-ai": "/billing/model-sources",
-    "/billing/bring-your-own-key": "/billing/model-sources",
-    "/fundamentals/one-shot-engineering": "/fundamentals/how-a-software-factory-works",
+    "/": "/get-started/overview/",
+    "/integrations/coding-agents-ai": "/billing/model-sources/",
+    "/billing/bring-your-own-key": "/billing/model-sources/",
+    "/fundamentals/one-shot-engineering": "/fundamentals/how-a-software-factory-works/",
   },
   integrations: [
     mermaid({ autoTheme: true }),

@@ -11,7 +11,9 @@
     "prebuild": "node scripts/resolve-superplane-chart.mjs && npm run check:text-only && npm run generate:llms",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:redirects": "node scripts/check-redirects.mjs",
+    "test:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.37.4",

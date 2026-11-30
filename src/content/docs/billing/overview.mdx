@@ -3,15 +3,17 @@ title: Billing overview
 description: Compare SuperPlane plans, understand usage credits and choose how you pay for models.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 Choose a plan for your team's size and the number of tasks you run at once. Your hosted SuperPlane bill combines the plan fee with sandbox time and any SuperPlane-provided model tokens. If you connect your own API key or Codex subscription, that account covers model use while sandbox time still uses SuperPlane credits.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img
+  <DocsImage
     src="https://docs-assets.superplane.com/images/superplane_choose_plan_framed.png"
     alt="Choosing a SuperPlane plan"
     loading="lazy"
     decoding="async"
-  />
+ />
 </figure>
 
 See [SuperPlane pricing](https://superplane.com/pricing/) for current prices, plan availability and commercial terms. Prices below are in United States dollars; usage is additional to the monthly plan fee.
@@ -119,13 +121,13 @@ Sandbox time covers the compute used to run your tasks. It remains a SuperPlane 
 
 With SuperPlane-provided models, credits cover tokens at the provider's API rate plus 10% on Pay-as-you-go, Starter and Team. The pricing page lists models from OpenAI, Anthropic, Gemini, xAI Grok, DeepSeek, Qwen and Kimi. Enterprise model pricing follows your agreement.
 
-With [your own API key](/billing/model-sources#compare-the-sources), your provider bills model tokens separately. With [your ChatGPT subscription](/billing/bring-your-own-subscription), Codex uses the task owner's connected account. SuperPlane adds no token markup to either option. Read [Model sources](/billing/model-sources) to choose a source for your workspace.
+With [your own API key](/billing/model-sources/#compare-the-sources), your provider bills model tokens separately. With [your ChatGPT subscription](/billing/bring-your-own-subscription/), Codex uses the task owner's connected account. SuperPlane adds no token markup to either option. Read [Model sources](/billing/model-sources/) to choose a source for your workspace.
 
 ## Fund your usage
 
 Top up your organization's credit balance when needed, or schedule automatic purchases. A Pay-as-you-go account has no monthly subscription fee, but it still requires a payment card and charges for usage.
 
-Use [Costs and budgets](/billing/costs-budgets) to estimate spending, review repeated runs and configure the budget controls available on your plan.
+Use [Costs and budgets](/billing/costs-budgets/) to estimate spending, review repeated runs and configure the budget controls available on your plan.
 
 ## Self-hosting
 
@@ -135,17 +137,17 @@ Use [Costs and budgets](/billing/costs-budgets) to estimate spending, review rep
     <h3>Run SuperPlane on your infrastructure</h3>
     <p>Cover your infrastructure and model costs directly. Enterprise self-hosting adds custom commercial terms and priority support.</p>
   </div>
-  <a href="/self-hosting/overview">View self-hosting guides</a>
+  <a href="/self-hosting/overview/">View self-hosting guides</a>
 </div>
 
 ## Next steps
 
 <div class="help-grid not-content">
-  <a class="help-card brand-card--brass" href="/billing/costs-budgets">
+  <a class="help-card brand-card--brass" href="/billing/costs-budgets/">
     <strong>Plan costs and budgets</strong>
     <span>Track plan fees, usage credits and spending controls.</span>
   </a>
-  <a class="help-card brand-card--teal" href="/billing/model-sources">
+  <a class="help-card brand-card--teal" href="/billing/model-sources/">
     <strong>Choose a model source</strong>
     <span>Compare managed models, provider API keys and Codex subscriptions.</span>
   </a>

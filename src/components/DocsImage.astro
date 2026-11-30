@@ -1,0 +1,24 @@
+---
+import { getImage } from 'astro:assets';
+
+const { src, alt, loading = 'lazy', decoding = 'async', ...attributes } = Astro.props;
+let optimized;
+let variants = [];
+try {
+  optimized = await getImage({ src, inferSize: true, width: 1440, format: 'webp', quality: 70 });
+  variants = await Promise.all([480, 960].map((width) => getImage({ src, inferSize: true, width, format: 'webp', quality: 70 })));
+} catch {
+  // Keep an upstream outage from breaking the documentation deployment.
+  console.warn(`[DocsImage] Unable to optimize ${src}; retaining the source URL.`);
+}
+---
+<img
+  {...attributes}
+  {...optimized?.attributes}
+  src={optimized?.src ?? src}
+  srcset={optimized ? [...variants, optimized].map((image) => `${image.src} ${image.attributes.width}w`).join(', ') : undefined}
+  sizes={optimized ? '(min-width: 72rem) 800px, (min-width: 50rem) calc(100vw - 24rem), calc(100vw - 2rem)' : undefined}
+  alt={alt ?? ''}
+  loading={loading}
+  decoding={decoding}
+/>

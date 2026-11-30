@@ -14,7 +14,7 @@ Plan for the monthly subscription, sandbox time and model use separately. Fund y
   />
 </figure>
 
-Use [Billing overview](/billing/overview) to compare plans, and check [SuperPlane pricing](https://superplane.com/pricing/) for current rates and commercial terms.
+Use [Billing overview](/billing/overview/) to compare plans, and check [SuperPlane pricing](https://superplane.com/pricing/) for current rates and commercial terms.
 
 ## Know what contributes to cost
 
@@ -62,6 +62,6 @@ Use provider budgets and alerts for charges billed to your own API keys. Keep th
 
 ## Related pages
 
-- [Billing overview](/billing/overview)
-- [Model sources](/billing/model-sources)
-- [Bring your own subscription](/billing/bring-your-own-subscription)
+- [Billing overview](/billing/overview/)
+- [Model sources](/billing/model-sources/)
+- [Bring your own subscription](/billing/bring-your-own-subscription/)

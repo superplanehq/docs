@@ -3,10 +3,12 @@ title: Task time
 description: Understand cycle time, active execution and waiting in the Factory.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 Task time shows how long completed Factory work takes and where that elapsed time accumulates. Use it to separate slow execution from work that waits for review, approval or the next dispatch.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/fsctory_performance_time.webp" alt="The Task time view showing median cycle time, time running and time in waiting across the selected period." />
+  <DocsImage src="https://docs-assets.superplane.com/images/fsctory_performance_time.webp" alt="The Task time view showing median cycle time, time running and time in waiting across the selected period." />
   <figcaption>Cycle time includes both active execution and time spent waiting between decisions.</figcaption>
 </figure>
 
@@ -49,4 +51,4 @@ Do not remove a useful verification step only to shorten cycle time. First reduc
 
 Compare similar tasks after the change. A lower median is meaningful only when accepted output and task waste remain stable or improve.
 
-Continue to [Costs](/fundamentals/performance-costs) to see what the completed work consumed.
+Continue to [Costs](/fundamentals/performance-costs/) to see what the completed work consumed.

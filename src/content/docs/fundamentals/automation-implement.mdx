@@ -3,10 +3,12 @@ title: Implement automation
 description: Customize how an agent changes code and creates pull requests across workspace repositories.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 The Implement automation converts an approved task into changes and pull requests across workspace repositories. Customize the agent, repository instructions, validation commands, artifact handling and failure behavior for your codebase.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/automation-implement.png" alt="An Implement automation that runs a SuperPlane agent, records errors, attaches a branch and creates or updates a pull request." />
+  <DocsImage src="https://docs-assets.superplane.com/images/automation-implement.png" alt="An Implement automation that runs a SuperPlane agent, records errors, attaches a branch and creates or updates a pull request." />
   <figcaption>The agent opens pull requests and attaches them to the task. The canvas records implementation failures.</figcaption>
 </figure>
 
@@ -23,7 +25,7 @@ Configure the agent with:
 - files or directories that must not change
 - the required output such as a commit, branch and pull request summary
 
-Set the workspace model source in [Model sources](/billing/model-sources). Choose a model that matches the change.
+Set the workspace model source in [Model sources](/billing/model-sources/). Choose a model that matches the change.
 
 ## Keep repository actions explicit
 
@@ -54,4 +56,4 @@ Implementation is usually the most expensive stage because it combines model tok
 - Limit parallel tasks when they touch the same repository or environment.
 - Compare cost per accepted pull request across similar task types.
 
-Continue to [Verify automation](/fundamentals/automation-verify) to process checks and review feedback.
+Continue to [Verify automation](/fundamentals/automation-verify/) to process checks and review feedback.

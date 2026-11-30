@@ -1,5 +1,28 @@
 ---
-const { head } = Astro.locals.starlightRoute;
+const { head, entry } = Astro.locals.starlightRoute;
+// Frontmatter descriptions remain the source of truth for agency-supplied copy.
+const description = entry.data.description || `${entry.data.title} reference and guides for SuperPlane Factory.`;
+const pageTitle = head.find((item) => item.tag === 'title')?.content || entry.data.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+canonical.pathname = `${canonical.pathname.replace(/\/+$/, '')}/`;
+const socialImage = new URL(entry.data.socialImage || 'https://superplane.com/og/superplane-brand-2026.png', Astro.site).href;
+const defaults = [
+  { name: 'description', content: description },
+  { property: 'og:title', content: pageTitle },
+  { property: 'og:type', content: 'article' },
+  { property: 'og:url', content: canonical.href },
+  { property: 'og:description', content: description },
+  { property: 'og:image', content: socialImage },
+  { property: 'og:image:alt', content: `${entry.data.title} | SuperPlane documentation` },
+  { name: 'twitter:card', content: 'summary_large_image' },
+  { name: 'twitter:site', content: '@superplanehq' },
+  { name: 'twitter:title', content: pageTitle },
+  { name: 'twitter:description', content: description },
+  { name: 'twitter:image', content: socialImage },
+  { name: 'twitter:image:alt', content: `${entry.data.title} | SuperPlane documentation` },
+];
+const missing = defaults.filter((attrs) => !head.some((item) => item.tag === 'meta' &&
+  (('name' in attrs && item.attrs?.name === attrs.name) || ('property' in attrs && item.attrs?.property === attrs.property))));
 import PostHog from "./posthog.astro";
 ---
 
@@ -8,9 +31,11 @@ import PostHog from "./posthog.astro";
     <Tag {...attrs} set:html={content} />
   ))
 }
+{missing.map((attrs) => <meta {...attrs} />)}
 <meta name="theme-color" content="#08090a" />
 <link rel="describedby" href="/llms.txt" type="text/plain" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
 <PostHog />

@@ -3,10 +3,12 @@ title: Factory costs
 description: Connect token and compute spend to completed tasks and workflow choices.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 Factory cost reporting shows the token and compute spend recorded for tasks that closed in the selected period. Use the total view to understand the mix of spend and the per-task view to see whether the cost of completing work is changing.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/factory_performance_cost.webp" alt="The Factory Costs view showing total cost split between model tokens and compute across the reporting period." />
+  <DocsImage src="https://docs-assets.superplane.com/images/factory_performance_cost.webp" alt="The Factory Costs view showing total cost split between model tokens and compute across the reporting period." />
   <figcaption>Total cost separates managed model usage from execution compute.</figcaption>
 </figure>
 
@@ -21,11 +23,6 @@ Connected model, cloud or continuous integration providers may charge outside Su
 ## Read per-task cost as a trend
 
 Per-task cost shows the median spend for a task that closed, grouped by day. It is more useful than the total when task volume changes between periods.
-
-<figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/performance-per-task-costs.png" alt="The Per task costs chart showing median token and compute spend for tasks closed each day." />
-  <figcaption>Per-task cost makes a rising cost visible even when only a few tasks close.</figcaption>
-</figure>
 
 A higher value is not automatically a problem. The period may contain broader tasks or a stronger verification policy. Compare tasks with similar scope and completion rules before changing the workflow.
 
@@ -53,4 +50,4 @@ Start with workflow design before weakening model quality or tests.
 - Stop a retry loop when the next step requires a person.
 - Set concurrency that avoids duplicated or conflicting repository work.
 
-Review [Costs and budgets](/billing/costs-budgets) for billing behavior, allowances and external controls.
+Review [Costs and budgets](/billing/costs-budgets/) for billing behavior, allowances and external controls.

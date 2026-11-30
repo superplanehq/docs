@@ -111,3 +111,15 @@ The LLM context files are generated automatically during `npm run build` and sho
 Contributions that improve accuracy, clarity, examples and navigation are welcome. Follow the setup and pull request workflow in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 If something is missing, confusing or incorrect, [open an issue](https://github.com/superplanehq/docs/issues). For questions and community support, join the [SuperPlane Discord](https://discord.superplane.com).
+
+## Page metadata
+
+Set `description` in each page’s frontmatter to use the agency’s approved meta description copy. The template supplies Open Graph and X card metadata automatically. Set `socialImage` to an absolute image URL or a public path to override the default SuperPlane share image.
+
+```yaml
+---
+title: Page title
+description: Approved description for this page.
+socialImage: https://superplane.com/og/superplane-brand-2026.png
+---
+```

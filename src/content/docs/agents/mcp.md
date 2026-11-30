@@ -56,10 +56,10 @@ If access is denied, confirm your workspace membership and reconnect with the in
 
 ## Connect to a self-hosted installation
 
-Replace `https://app.superplane.com` with your installation's public origin and keep the `/mcp` path. Complete authorization on that installation. See [self-hosting](/self-hosting/overview) for deployment setup.
+Replace `https://app.superplane.com` with your installation's public origin and keep the `/mcp` path. Complete authorization on that installation. See [self-hosting](/self-hosting/overview/) for deployment setup.
 
 ## Related tools
 
-- [Install and connect the CLI](/cli) for terminal and script access.
+- [Install and connect the CLI](/cli/) for terminal and script access.
 - [API reference](https://superplane.com/api/) for the OpenAPI specification.
 - [MCP client configuration source](https://github.com/superplanehq/superplane/blob/main/web_src/src/lib/workspaceMCPClientConfig.ts) for supported configuration examples.

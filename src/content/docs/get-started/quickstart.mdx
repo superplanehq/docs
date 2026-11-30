@@ -6,12 +6,14 @@ head:
     content: "SuperPlane Quickstart: Set Up Your Software Factory in 5 Min"
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 import { Aside, Icon } from "@astrojs/starlight/components";
 
 In this guide, we’ll create a SuperPlane workspace, connect it to a GitHub repository through an intake, and set up our first Software Factory. By the end, you’ll be ready to run a task through implementation, verification, and review using your own Software Factory.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="SuperPlane factory board with Backlog, Implement, Verify and Done stages" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="SuperPlane factory board with Backlog, Implement, Verify and Done stages" />
 </figure>
 
 <div class="quickstart-cta not-content">
@@ -69,7 +71,7 @@ Create your [SuperPlane account](https://app.superplane.com/). The onboarding fl
   <img src="https://docs-assets.superplane.com/videos/superplane_account_setup_1280.gif" alt="Setting up a SuperPlane account and connecting a GitHub repository" />
 </figure>
 
-Need more guidance? Follow [Build your first Factory](/get-started/build-first-factory) for detailed instructions or watch the [Video Walkthrough](/get-started/video-walkthrough) to see the process in action.
+Need more guidance? Follow [Build your first Factory](/get-started/build-first-factory/) for detailed instructions or watch the [Video Walkthrough](/get-started/video-walkthrough/) to see the process in action.
 
 ## 2. Let SuperPlane prepare the workspace
 
@@ -78,7 +80,7 @@ Connect the repository through GitHub during onboarding. SuperPlane prepares the
 Intake will automatically imports your recent GitHub Issues and starts reviewing their suitability for agent execution. You do not need to copy tickets into SuperPlane.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/images/superplane_intake_setup_framed.png" alt="SuperPlane intake setup for bringing work into the factory" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_intake_setup_framed.png" alt="SuperPlane intake setup for bringing work into the factory" />
 </figure>
 
 ## 3. Open your factory board
@@ -99,7 +101,7 @@ Select **Go to your board** to see your tasks across four stages:
 Start with **Backlog**. This is where you’ll find imported tasks before an agent begins work.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/images/superplane_board_framed.png" alt="SuperPlane factory board with tasks waiting in Backlog" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_framed.png" alt="SuperPlane factory board with tasks waiting in Backlog" />
 </figure>
 
 ## 4. Understand what happens next
@@ -107,10 +109,10 @@ Start with **Backlog**. This is where you’ll find imported tasks before an age
 When you start a task it moves through implementation and verification. A failed check can return the task to the agent with feedback. Work reaches Done when the completion rule is satisfied, such as attaching a pull request after every required status check passes.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/images/superplane_task_flow.png" alt="Factory flow from Backlog through Implement and Verify to a review ready pull request" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_task_flow.png" alt="Factory flow from Backlog through Implement and Verify to a review ready pull request" />
 </figure>
 
-Congratulations, you created your first software factory. Have questions or want to see the complete workflow? Follow the [guided walkthrough](/get-started/video-walkthrough).
+Congratulations, you created your first software factory. Have questions or want to see the complete workflow? Follow the [guided walkthrough](/get-started/video-walkthrough/).
 
 ## Tips for your first run
 
@@ -122,22 +124,22 @@ Congratulations, you created your first software factory. Have questions or want
 ## Next steps
 
 <div class="help-grid not-content">
-  <a class="help-card brand-card--brass" href="/get-started/build-first-factory">
+  <a class="help-card brand-card--brass" href="/get-started/build-first-factory/">
     <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Build your first factory</strong>
     <span>Connect work intake to agents and run an issue from backlog to pull request.</span>
   </a>
-  <a class="help-card brand-card--teal" href="/fundamentals/factory-pipeline">
+  <a class="help-card brand-card--teal" href="/fundamentals/factory-pipeline/">
     <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Understand the factory pipeline</strong>
     <span>Learn what happens in Backlog, Implement, Verify and Done.</span>
   </a>
-  <a class="help-card brand-card--mist" href="/fundamentals/automations">
+  <a class="help-card brand-card--mist" href="/fundamentals/automations/">
     <span class="help-card__top"><Icon name="setting" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Learn how automations work</strong>
     <span>See how SuperPlane combines agents with deterministic workflow steps.</span>
   </a>
-  <a class="help-card brand-card--graphite" href="/fundamentals/how-a-software-factory-works">
+  <a class="help-card brand-card--graphite" href="/fundamentals/how-a-software-factory-works/">
     <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>How a software factory works</strong>
     <span>Understand tasks, agents, automations and human review.</span>

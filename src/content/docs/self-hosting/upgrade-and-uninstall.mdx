@@ -7,6 +7,8 @@ import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
 
 Use the section that matches the install. A [single VM](/self-hosting/single-vm) upgrades with `./install.sh`. A [cloud install](/self-hosting/install) upgrades with Terraform.
 
+If you use Dash0, follow the [notification channel upgrade steps](/components/dash0#upgrade-existing-notification-channels) when upgrading from a version without callback authentication. Stop old integration workers before the migration; notifications remain blocked until the updated workers authenticate the existing channels.
+
 ## Upgrade a single VM
 
 Download the new `superplane-single-host.tar.gz` from the [SuperPlane releases](https://github.com/superplanehq/superplane/releases). From the existing install directory, replace the Compose file, `install.sh`, and `uninstall.sh`. Leave `superplane.env`, `oidc/`, `fleet-manager.env`, and `Caddyfile` in place.

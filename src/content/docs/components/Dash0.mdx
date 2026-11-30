@@ -6,7 +6,7 @@ head:
     content: "Dash0 Integration: Alerts, Checks & PromQL | SuperPlane"
 ---
 
-Connect to Dash0 to query data using Prometheus API
+Connect Dash0 to receive alert and synthetic check notifications, query metrics, and manage checks from your canvases. Use this reference to configure the integration and its triggers and actions.
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
@@ -42,6 +42,24 @@ To connect Dash0 to SuperPlane:
 3. Click **Save** and copy the **Token** into the **API Token** field below.
 4. Go to **Settings → Endpoints → Prometheus API** and copy the **Endpoint** into the **Prometheus API Base URL** field below.
 5. Click **Connect** to finish setup.
+
+### Webhook authentication
+
+SuperPlane automatically creates or updates the Dash0 notification channel with an integration-specific secret in the `X-SuperPlane-Webhook-Secret` HTTP header. Both notification triggers use this authenticated channel. You don't need to configure a callback credential or add environment variables; SuperPlane stores the secret encrypted and reuses it when you update the integration.
+
+Callbacks with a missing or invalid secret return HTTP `401` and create no canvas events. Keep the header on the managed Dash0 channel; the callback URL alone does not authorize notifications.
+
+### Upgrade existing notification channels
+
+When you self-host and upgrade from a version without Dash0 callback authentication, the database migration queues a sync for each existing Dash0 integration that still needs an authenticated channel. Notifications fail with HTTP `401` until that channel update succeeds.
+
+1. Stop old integration workers before applying the database migration.
+2. Deploy the updated callback handler and integration workers before processing the queued sync requests, then resume workers.
+3. Check that each Dash0 integration reaches the `ready` state. Its status metadata contains `authenticatedWebhook: true` after successful channel provisioning.
+
+If provisioning fails, SuperPlane shows a **Connection issue** on the integration and completes the sync request without automatically retrying it. Correct the API token permissions or connectivity problem, then update the integration's **Configuration** and click **Save changes** to rerun setup. You need permission to update integrations, and the form requires a change; change the **Integration name** if the configuration already has the correct values.
+
+You can also rerun setup through the authenticated `PATCH /api/v1/organizations/{id}/integrations/{integration_id}` API. Updates reuse the stored callback secret and existing channel. Confirm the integration reaches `ready` with `authenticatedWebhook: true`; a successful save alone does not confirm that provisioning succeeded.
 
 <a id="on-alert-notification"></a>
 
@@ -1064,4 +1082,3 @@ The Update HTTP Synthetic Check component updates an existing synthetic check in
   "type": "dash0.syntheticCheck.updated"
 }
 ```
-

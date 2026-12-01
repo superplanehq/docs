@@ -76,3 +76,15 @@ for (const pathname of ['/components/github', '/components/core', '/self-hosting
   assert(start >= 0 && end > start, `Missing email-obfuscation protection: ${pathname}`);
 }
 console.log(`Verified ${redirects.size} HTTP 301 rules, destination pages and anchors, internal docs links and email-protection markers.`);
+
+// Broken-backlink audit: keep direct current equivalents and preserve the live component index.
+const backlinks = JSON.parse(readFileSync(new URL('./fixtures/broken-backlinks.json', import.meta.url), 'utf8'));
+for (const [source, destination] of Object.entries(backlinks.redirects)) {
+  assert.equal(redirects.get(source), destination, `Backlink destination changed: ${source}`);
+  assert(existsSync(pageFile(destination)), `Missing backlink destination: ${destination}`);
+}
+for (const pathname of backlinks.livePages) {
+  assert(!redirects.has(pathname), `Live page must not redirect: ${pathname}`);
+  assert(existsSync(pageFile(pathname)), `Missing live backlink target: ${pathname}`);
+}
+console.log('Verified all 8 distinct broken-backlink audit targets: 7 direct permanent redirects and the live components index.');

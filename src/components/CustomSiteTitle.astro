@@ -1,10 +1,9 @@
 ---
 import { logos } from 'virtual:starlight/user-images';
 import config from 'virtual:starlight/user-config';
-const { siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
-<a href={siteTitleHref} class="site-title sl-flex">
+<a href="/get-started/overview/" class="site-title sl-flex">
 	{
 		config.logo && logos.dark && (
 			<>

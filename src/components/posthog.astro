@@ -1,4 +1,12 @@
 <script is:inline>
+  function appendWhenIdle(script, parent, before) {
+    const insert = () => parent.insertBefore(script, before);
+    const schedule = () => 'requestIdleCallback' in window
+      ? window.requestIdleCallback(insert, { timeout: 2000 })
+      : window.setTimeout(insert, 0);
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  }
   !(function (t, e) {
     var o, n, p, r;
     e.__SV ||
@@ -19,10 +27,7 @@
           (p.src =
             s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") +
             "/static/array.js"),
-          (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
-            p,
-            r
-          ));
+          appendWhenIdle(p, (r = t.getElementsByTagName("script")[0]).parentNode, r));
         var u = e;
         for (
           void 0 !== a ? (u = e[a] = []) : (a = "posthog"),

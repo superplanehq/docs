@@ -3,6 +3,8 @@ title: Update dependencies
 description: Use SuperPlane to take a dependency update through implementation, CI feedback and human review.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 import { Steps } from "@astrojs/starlight/components";
 
 Dependency updates are <span class="dependency-key-point">recurring maintenance for software teams</span>. They address security issues and keep projects supported. Use this guide to <span class="dependency-key-point">review, apply and test</span> one update through SuperPlane before approving its pull request.
@@ -13,7 +15,7 @@ Common dependencies include:
 - **Container images**
 - **Language runtimes**
 
-Before you start, connect your repository with the [Quickstart](/get-started/quickstart) and review how the [factory workflow](/fundamentals/factory-pipeline) uses continuous integration (CI) checks.
+Before you start, connect your repository with the [Quickstart](/get-started/quickstart/) and review how the [factory workflow](/fundamentals/factory-pipeline/) uses continuous integration (CI) checks.
 
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
@@ -44,14 +46,14 @@ Prioritize the reason for a release alongside its frequency. A security fix can 
 [GitHub Dependabot](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates) checks for new dependency releases and opens pull requests to update dependency files. It supports [npm, pnpm, Yarn and Docker](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories), with configurable update schedules and groups.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img
+  <DocsImage
     src="https://docs-assets.superplane.com/images/superplane_stuck_pr_framed.png"
     alt="A dependency update pull request awaiting investigation and review"
     width="3840"
     height="2160"
     loading="lazy"
     decoding="async"
-  />
+ />
 </figure>
 
 The remaining work depends on how your application uses the dependency. When a build fails or an API changes, an engineer needs to:
@@ -88,14 +90,14 @@ If an engineer copies CI logs into a chat, restarts the agent and inspects every
 SuperPlane coordinates <span class="dependency-key-point">the dependency issue, coding agent, CI feedback and human review</span> in one workflow. A task moves through **Backlog**, **Implement**, **Verify** and **Done** while its source, runs and pull request stay attached. Configure the checks and approval rules for your repository.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img
+  <DocsImage
     src="https://docs-assets.superplane.com/images/superplane_board_brand.png"
     alt="SuperPlane Factory board showing tasks organized across Backlog, Implement, Verify and Done"
     width="3794"
     height="2494"
     loading="lazy"
     decoding="async"
-  />
+ />
   <figcaption>The SuperPlane repository's factory board includes dependency tasks in Verify and merged results in Done.</figcaption>
 </figure>
 
@@ -116,7 +118,7 @@ A maintainer merged the pull request after two GitHub checks passed. Its notes r
   />
 </figure>
 
-If you run into setup issues, follow [Build your first Factory](/get-started/build-first-factory) to connect a repository and complete your first run. Confirm that the agent can install dependencies and run the required checks, including access to any private package registry.
+If you run into setup issues, follow [Build your first Factory](/get-started/build-first-factory/) to connect a repository and complete your first run. Confirm that the agent can install dependencies and run the required checks, including access to any private package registry.
 
 ### Run a dependency issue through the factory
 
@@ -126,19 +128,19 @@ Use these four stages for a task like the `fast-uri` update:
 
 1. ### Intake
 
-   Create a GitHub issue naming one package, the exact target version and acceptance checks. Include the relevant release notes, allowed compatibility changes and stopping rules. Use an [intake](/intakes/overview) to import the issue into **Backlog**. Confirm the repository and scope before selecting **Start**.
+   Create a GitHub issue naming one package, the exact target version and acceptance checks. Include the relevant release notes, allowed compatibility changes and stopping rules. Use an [intake](/intakes/overview/) to import the issue into **Backlog**. Confirm the repository and scope before selecting **Start**.
 
 2. ### Implement
 
-   Configure the [Implement automation](/fundamentals/implement) to run the agent with the issue and repository instructions. Have the agent update the manifest and lockfile where needed, make only the permitted compatibility changes and create or update a pull request. In the `fast-uri` example, only the lockfile needed to change.
+   Configure the [Implement automation](/fundamentals/implement/) to run the agent with the issue and repository instructions. Have the agent update the manifest and lockfile where needed, make only the permitted compatibility changes and create or update a pull request. In the `fast-uri` example, only the lockfile needed to change.
 
 3. ### Verify
 
-   Run the build, tests and relevant security checks configured for the repository. Use [Verify](/fundamentals/verify) to evaluate their results and pull request feedback. Route a failing check's command and output back to the agent for another attempt, <span class="dependency-key-point">with a retry limit</span>. Pause for attention when credentials are missing, attempts are exhausted or the fix requires a broader scope decision.
+   Run the build, tests and relevant security checks configured for the repository. Use [Verify](/fundamentals/verify/) to evaluate their results and pull request feedback. Route a failing check's command and output back to the agent for another attempt, <span class="dependency-key-point">with a retry limit</span>. Pause for attention when credentials are missing, attempts are exhausted or the fix requires a broader scope decision.
 
 4. ### Human review
 
-   Open the linked pull request and review its diff, version resolution, required checks and remaining findings. Merge when the <span class="dependency-key-point">checks and your team's review requirements are satisfied</span>. **Done** follows the factory's [configured completion rule](/fundamentals/done).
+   Open the linked pull request and review its diff, version resolution, required checks and remaining findings. Merge when the <span class="dependency-key-point">checks and your team's review requirements are satisfied</span>. **Done** follows the factory's [configured completion rule](/fundamentals/done/).
 
 </Steps>
 

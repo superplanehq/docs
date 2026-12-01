@@ -7,17 +7,17 @@ Use core components to connect an HTTP API, GraphQL endpoint, webhook, or SSH ho
 
 ## HTTP and GraphQL
 
-The [HTTP Request](/components/core#http-request) component calls REST-style endpoints. The [GraphQL Request](/components/core#graph-ql-request) component sends a GraphQL document over HTTP and returns the response data.
+The [HTTP Request](/components/core/#http-request) component calls REST-style endpoints. The [GraphQL Request](/components/core/#graph-ql-request) component sends a GraphQL document over HTTP and returns the response data.
 
 ## Webhooks
 
-The [Webhook](/components/core#webhook) trigger gives an external system a URL that can start an automation. Configure authentication and validate every incoming payload before it controls a sensitive action.
+The [Webhook](/components/core/#webhook) trigger gives an external system a URL that can start an automation. Configure authentication and validate every incoming payload before it controls a sensitive action.
 
-To turn incoming JSON requests into **Backlog** tasks, configure a [webhook intake](/intakes/overview#receive-tasks-from-a-webhook) from **Add intake** on the board.
+To turn incoming JSON requests into **Backlog** tasks, configure a [webhook intake](/intakes/overview/#receive-tasks-from-a-webhook) from **Add intake** on the board.
 
 ## SSH
 
-The [SSH Command](/components/core#ssh-command) component runs commands on a remote host. Store keys or passwords in an organization secret and select the secret from the component configuration.
+The [SSH Command](/components/core/#ssh-command) component runs commands on a remote host. Store keys or passwords in an organization secret and select the secret from the component configuration.
 
 ## Safe integration design
 

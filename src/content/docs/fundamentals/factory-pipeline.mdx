@@ -3,16 +3,18 @@ title: The Factory pipeline
 description: Follow a task from intake through implementation, verification and completion.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 The Factory pipeline is the operating path that turns an incoming request into a checked result. It gives people and agents the same view of what is happening, what evidence exists and who must decide what happens next.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/verify_phase_issue_1.webp" alt="A SuperPlane task moving from connected work sources through discovery, implementation, verification and completion, with paths for retries and human decisions." />
+  <DocsImage src="https://docs-assets.superplane.com/images/verify_phase_issue_1.webp" alt="A SuperPlane task moving from connected work sources through discovery, implementation, verification and completion, with paths for retries and human decisions." />
   <figcaption>Work follows a visible path from discovery to a verified result.</figcaption>
 </figure>
 
 ## Pipeline at a glance
 
-The board is more than a set of status columns. Each stage has a different responsibility and a clear exit condition.
+Each stage has a different responsibility and a clear exit condition.
 
 | Stage | The question it answers | Expected result |
 | --- | --- | --- |
@@ -47,26 +49,28 @@ Durability also makes retries safer. The Factory can return a failed check to th
 The board shows where every task sits and whether it needs attention. Open the task to inspect its source, recent activity, attached artifacts and the run that moved it there.
 
 <figure class="sp-media-figure not-content">
-  <img src="https://docs-assets.superplane.com/images/final_done.png" alt="A SuperPlane Factory board with Backlog, Implement, Verify and Done columns and completed tasks recorded in Done." />
+  <DocsImage src="https://docs-assets.superplane.com/images/final_done.png" alt="A SuperPlane Factory board with Backlog, Implement, Verify and Done stages and completed tasks recorded in Done." />
   <figcaption>The board keeps active work, waiting work and completed work in one view.</figcaption>
 </figure>
 
 ## Read the pipeline stage by stage
 
+If your team needs a different stage order or an extra check, see [Customize Factory stages](/fundamentals/custom-stages/).
+
 <div class="sp-next-grid not-content">
-  <a href="/fundamentals/work-intake">
+  <a href="/fundamentals/work-intake/">
     <strong>Work intake and backlog →</strong>
     <span>Decide which requests are ready to become Factory work.</span>
   </a>
-  <a href="/fundamentals/implement">
+  <a href="/fundamentals/implement/">
     <strong>Implement →</strong>
     <span>See how an approved task becomes a code change.</span>
   </a>
-  <a href="/fundamentals/verify">
+  <a href="/fundamentals/verify/">
     <strong>Verify →</strong>
     <span>Turn checks and review into evidence or useful feedback.</span>
   </a>
-  <a href="/fundamentals/done">
+  <a href="/fundamentals/done/">
     <strong>Done →</strong>
     <span>Understand what the Factory records when work completes.</span>
   </a>

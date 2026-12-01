@@ -3,6 +3,8 @@ title: Install on a single VM
 description: Install SuperPlane with Docker Compose on one Linux virtual machine.
 ---
 
+import DocsImage from "../../../components/DocsImage.astro";
+
 import { Aside, Steps } from "@astrojs/starlight/components";
 
 Install SuperPlane on one Linux virtual machine (VM) with Docker Compose. This guide covers a public installation with automatic HTTPS.
@@ -104,26 +106,26 @@ Open `https://superplane.example.com/setup`.
 1. On **Create the owner account**, enter the name, email, and password. The password needs 8 or more characters, one number, and one capital letter. Select **Continue**.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/owner-account.webp" alt="Create the owner account form" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/owner-account.webp" alt="Create the owner account form" />
      <figcaption>Create the owner account.</figcaption>
    </figure>
 
 2. On **Choose an edition**, select **Continue with Community**. Select **Enterprise** only when you have a license file or a license key.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/edition.webp" alt="Choose an edition with Community selected" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/edition.webp" alt="Choose an edition with Community selected" />
    </figure>
 
 3. On **Send email from this installation**, select **Skip for now**. You can add SMTP later in the installation settings.
 
    <figure class="sp-media-figure not-content">
-     <img src="https://docs-assets.superplane.com/images/self-hosting/smtp.webp" alt="SMTP form with Skip for now" />
+     <DocsImage src="https://docs-assets.superplane.com/images/self-hosting/smtp.webp" alt="SMTP form with Skip for now" />
    </figure>
 
 </Steps>
 
 ## 6. Next steps
 
-Use the [quickstart](/get-started/quickstart) to connect a repository and create your first task.
+Use the [quickstart](/get-started/quickstart/) to connect a repository and create your first task.
 
-If the installation fails, use [Troubleshooting](/self-hosting/troubleshooting). Use [Upgrade and uninstall](/self-hosting/upgrade-and-uninstall) to manage the installation.
+If the installation fails, use [Troubleshooting](/self-hosting/troubleshooting/). Use [Upgrade and uninstall](/self-hosting/upgrade-and-uninstall/) to manage the installation.

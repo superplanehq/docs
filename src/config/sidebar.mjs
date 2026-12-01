@@ -10,6 +10,7 @@ export const sidebar = [
       { label: "Video Walkthrough", slug: "get-started/video-walkthrough" },
       { label: "Build your first Factory", slug: "get-started/build-first-factory" },
       { label: "Migrate from Conductor", slug: "get-started/migrate-from-conductor" },
+      { label: "Find older documentation", slug: "get-started/legacy-docs" },
     ],
   },
   {
@@ -22,6 +23,7 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "Pipeline overview", slug: "fundamentals/factory-pipeline" },
+          { label: "Customize stages", slug: "fundamentals/custom-stages" },
           { label: "Work intake and backlog", slug: "fundamentals/work-intake" },
           {
             label: "Intakes",

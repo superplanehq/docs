@@ -79,9 +79,9 @@ superplane tasks --help
 
 ## Connect to a self-hosted installation
 
-Set `SUPERPLANE_URL` to your installation's public origin and use a token issued by that installation. Do not append `/api/v1` to the base URL. See [self-hosting](/self-hosting/overview) for deployment setup.
+Set `SUPERPLANE_URL` to your installation's public origin and use a token issued by that installation. Do not append `/api/v1` to the base URL. See [self-hosting](/self-hosting/overview/) for deployment setup.
 
 ## Related tools
 
-- [Connect an MCP client](/agents/mcp) for editor and agent access through OAuth.
+- [Connect an MCP client](/agents/mcp/) for editor and agent access through OAuth.
 - [API reference](https://superplane.com/api/) for endpoint definitions and client generation.

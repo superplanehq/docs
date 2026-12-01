@@ -5,7 +5,7 @@
 - Welcome to SuperPlane
 - How SuperPlane works
 - Set up your workspace
-- [Example project: update a Next.js app](https://docs.superplane.com/get-started/build-first-factory/)
+- [Demo project](https://docs.superplane.com/get-started/demo-project/)
 
 ## Concepts
 

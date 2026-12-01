@@ -44,6 +44,8 @@ export default defineConfig({
     "/fundamentals/performance-costs": "/insights/velocity/#cost",
     "/fundamentals/performance-people-automations": "/insights/velocity/#people-and-automations",
     "/intakes/overview": "/concepts/automations/#intakes",
+    "/get-started/legacy-docs": "/get-started/overview/",
+    "/get-started/build-first-factory": "/get-started/demo-project/",
   },
   integrations: [
     mermaid({ autoTheme: true }),

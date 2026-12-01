@@ -6,7 +6,7 @@ export const sidebar = [
       { label: "Welcome to SuperPlane", slug: "get-started/overview", attrs: { class: "nav-book" } },
       { label: "How SuperPlane works", slug: "get-started/how-superplane-works", attrs: { class: "nav-workflow" } },
       { label: "Set up your workspace", slug: "get-started/quickstart", attrs: { class: "nav-sliders" } },
-      { label: "Example project: update a Next.js app", slug: "get-started/build-first-factory", attrs: { class: "nav-code" } },
+      { label: "Demo project", slug: "get-started/demo-project", attrs: { class: "nav-code" } },
     ],
   },
   {
@@ -14,9 +14,9 @@ export const sidebar = [
     items: [
       { label: "Build your own factory", slug: "concepts/building-your-factory", attrs: { class: "nav-box" } },
       { label: "Workspaces", slug: "concepts/workspaces", attrs: { class: "nav-workflow" } },
+      { label: "Automations", slug: "concepts/automations", attrs: { class: "nav-workflow" } },
       { label: "Agents", slug: "concepts/agents", attrs: { class: "nav-code" } },
       { label: "Tasks", slug: "concepts/tasks", attrs: { class: "nav-check" } },
-      { label: "Automations", slug: "concepts/automations", attrs: { class: "nav-workflow" } },
     ],
   },
   {
@@ -122,7 +122,6 @@ export const sidebar = [
         attrs: { class: "nav-users", target: "_blank", rel: "noopener noreferrer" },
       },
       { label: "Migrate from Conductor", slug: "get-started/migrate-from-conductor", attrs: { class: "nav-update" } },
-      { label: "Previous documentation", slug: "get-started/legacy-docs", attrs: { class: "nav-book" } },
       { label: "Report a bug", slug: "troubleshooting/report-bug", attrs: { class: "nav-issue" } },
     ],
   },

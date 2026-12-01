@@ -1,6 +1,9 @@
 ---
 title: How SuperPlane works
-description: Follow a task from an incoming request to a change your team can review.
+description: "Follow one GitHub issue through SuperPlane: agents plan, build and verify the change, and your team reviews a pull request that passes your checks."
+head:
+  - tag: title
+    content: "How SuperPlane Works: Plan, Build and Verify with Coding Agents"
 ---
 
 import DocsImage from "../../../components/DocsImage.astro";
@@ -8,37 +11,33 @@ import DocsImage from "../../../components/DocsImage.astro";
 import VideoPlayer from "../../../components/VideoPlayer.astro";
 import { Icon } from "@astrojs/starlight/components";
 
-In SuperPlane, a task tracks one requested outcome. Its stage tells you where the work stands. An automation defines what happens there, and an automation run records what happened on a particular attempt. Here is how those pieces fit together when a GitHub issue reports a bug.
+SuperPlane is an automation engine with built-in runners for coding agents. Your factory is built from four blocks: a workspace and its stages, the automations in each stage, the agents they start, and the tasks that move through. This page follows one GitHub issue through the default workspace as agents plan, build and verify the change. When you're ready to shape your own workflow, see [Build your own software factory](/concepts/building-your-factory/).
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <DocsImage src="https://docs-assets.superplane.com/images/superplane_factory_flow.png" alt="SuperPlane coordinating agents through a software factory workflow" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_factory_flow.png" alt="SuperPlane taking a task from intake through agents, checks and human review" />
 </figure>
 
-## 1. Import work from your existing tools
+## 1. Bring in work from your tools
 
-SuperPlane connects to the tools where engineering work already lives. Connect a GitHub repository and issues can appear in your backlog without developers copying tasks into another system. Other intake automations can create tasks from Jira, Linear, or Sentry.
+Your team decides what agents work on. Connect a repository and its GitHub issues become tasks in your backlog, with no tickets copied by hand. Intakes can also create tasks from Jira, Linear or Sentry, or from any tool through a webhook or a schedule. You can also assign a task directly.
 
-Each issue becomes a piece of work that SuperPlane tracks from intake through implementation and verification. Your existing tools remain part of the workflow. SuperPlane coordinates them and lets you use your preferred coding agent and model provider.
-
-Read about [intakes](/concepts/automations/#intakes) to learn how to choose sources and define which requests enter your backlog.
+See [intakes](/concepts/automations/#intakes) to choose which requests enter your backlog.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_intake_onboarding.gif" alt="Connecting a repository and importing issues into the SuperPlane backlog" />
 </figure>
 
-## 2. Assess which tasks are ready for agents
+## 2. Score what's ready for an agent
 
-Before implementation begins the Backlog automation can inspect the task and repository context and report a confidence check. The score and its reason show whether the request has a bounded scope, enough context and an observable success condition. Your routing rule decides whether a task can move forward or must stay visible for the team.
-
-The assessment considers scope, available context and test coverage. It helps your team decide which tasks are ready before an agent starts work.
+SuperPlane scores each task against your repository for how likely an agent can finish it, and explains the score. High-confidence work is ready to start. Ambiguous work stays with your team until someone adds the missing context. Work starts only on the tasks you choose.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_confidence.gif" alt="SuperPlane assessing a task and displaying its confidence indicator" />
 </figure>
 
-## 3. Track task progress on one board
+## 3. Track every task on one board
 
-See which tasks are waiting, in progress or complete. The default board has four stages. You can [customize these stages](/workspaces/stages/) for your workspace.
+See what's waiting, in progress and done. The default workspace has four stages. Add or remove stages, or build separate boards for different kinds of work. See [Stages](/workspaces/stages/). Your stages and automations live in YAML in `.superplane/main.yml`, so you can [version your factory in Git](/workspaces/workspace-as-code/) and apply changes with the SuperPlane CLI.
 
 <div class="factory-stage-table">
 
@@ -55,29 +54,27 @@ See which tasks are waiting, in progress or complete. The default board has four
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="SuperPlane board with tasks in Backlog, Implement, Verify and Done" />
 </figure>
 
-## 4. Configure agents for each stage
+## 4. Automations start agents
 
-When a task enters a stage, the automations for that stage start. Each automation starts the agent with its own prompt, instructions and model. The agent brings the repositories, setup steps and tools you configure once, so every automation run works from the same setup.
+When a task enters a stage, that stage's automations start agents. Write each automation with prompts, Bash commands or both, and pick its model. Agents share the repositories, setup steps, MCP servers and skills you configure once, so every automation run starts from the same environment.
 
-Use SuperPlane’s built-in models or connect your own ChatGPT subscription to run Codex. Choose a different model for each automation to match the work it needs to do.
+Switch models as your needs change: SuperPlane-hosted models, your ChatGPT subscription for Codex, or your own Anthropic, OpenAI, OpenRouter or custom provider key. Automation runs use SuperPlane's runners or your own.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_models_steps.gif" alt="Configuring models and execution steps for a SuperPlane agent" />
 </figure>
 
-## 5. Verify changes and handle failures
+## 5. Set the rules for what ships
 
-The **Verify** stage handles status checks and pull request feedback. A verification automation can send the output of a failed check to the agent for another attempt. Review the updated change against the original task before merging.
+In **Verify**, your factory can fix failing CI checks, address review comments and score merge confidence. A failed check goes back to the agent for a fix and another automation run. Add your own checks on the pull request and make the ones you need required in your Git host, so a failing check blocks the merge.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_verification.gif?v=20261103-215257" alt="SuperPlane verifying a change and handling pull request feedback" />
 </figure>
 
-## 6. Keep people in control of decisions
+## 6. Your team makes the calls
 
-Your automation can advance a task when its checks pass or pause it when the next step needs a person’s judgment.
-
-A person remains responsible for decisions such as accepting uncertain work, reviewing important changes or merging the final pull request.
+Automations move a task forward when its checks pass and stop when the next step needs judgment. People decide which work to start, review the change and merge the pull request.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_human_in_the_loop.png" alt="A person reviewing a decision in the SuperPlane workflow" />
@@ -89,9 +86,9 @@ A person remains responsible for decisions such as accepting uncertain work, rev
 
 ## Who uses SuperPlane
 
-- **Developers:** Hand off routine fixes. Keep your focus on the hard problems.
-- **Engineering teams:** Turn ready backlog tasks into pull requests, with checks and automation run history attached.
-- **Platform teams:** Define the process once. Reuse agent settings and verification rules across repositories.
+- **Developers:** Hand off routine fixes and keep your focus on the hard problems.
+- **Engineering teams:** Turn ready backlog tasks into review-ready pull requests, with checks and automation run history attached.
+- **Platform teams:** Define the workflow once, in Git, and reuse the same agent setup and guardrails across repositories.
 
 ## Key terms
 
@@ -102,7 +99,7 @@ A person remains responsible for decisions such as accepting uncertain work, rev
   </div>
   <div>
     <dt>Intake</dt>
-    <dd>The automation that imports matching requests from your existing tools into the backlog.</dd>
+    <dd>Any automation that creates tasks, for example from GitHub issues, a webhook or a schedule.</dd>
   </div>
   <div>
     <dt>Task</dt>
@@ -110,27 +107,31 @@ A person remains responsible for decisions such as accepting uncertain work, rev
   </div>
   <div>
     <dt>Backlog</dt>
-    <dd>Tasks being assessed or waiting for implementation.</dd>
+    <dd>The first stage, where new tasks are scored and wait to start.</dd>
   </div>
   <div>
     <dt>Confidence score</dt>
-    <dd>An assessment of whether a task meets your configured criteria, with a reason for the result.</dd>
+    <dd>How likely an agent can finish the task, with the reason behind the score.</dd>
   </div>
   <div>
     <dt>Stage</dt>
-    <dd>A step in the task lifecycle: Backlog, Implement, Verify or Done.</dd>
+    <dd>A column on the board. The default workspace has Backlog, Implement, Verify and Done.</dd>
   </div>
   <div>
     <dt>Agent</dt>
-    <dd>The worker that implements changes, fixes failures or prepares pull requests.</dd>
+    <dd>Works on a task in a sandbox: changes code, fixes failures and opens pull requests.</dd>
   </div>
   <div>
     <dt>Automation</dt>
-    <dd>The rules and actions that run work and decide what happens next.</dd>
+    <dd>Starts and runs agents in a stage, with a trigger, a prompt and steps.</dd>
+  </div>
+  <div>
+    <dt>Automation run</dt>
+    <dd>One automation working on one task, with its log, artifacts and cost.</dd>
   </div>
   <div>
     <dt>Verification</dt>
-    <dd>The checks used to decide whether a change is ready for human review.</dd>
+    <dd>The checks a change must pass before it reaches human review.</dd>
   </div>
 </dl>
 
@@ -139,18 +140,18 @@ A person remains responsible for decisions such as accepting uncertain work, rev
 <div class="help-grid not-content">
   <a class="help-card brand-card--brass" href="/get-started/quickstart/">
     <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
-    <strong>Set up SuperPlane</strong>
-    <span>Prepare your workspace and connect your first repository.</span>
+    <strong>Set up your workspace</strong>
+    <span>Connect a repository and import your first issues in about 5 minutes.</span>
   </a>
   <a class="help-card brand-card--teal" href="/get-started/demo-project/">
     <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Demo project</strong>
-    <span>Follow a homepage change from issue to reviewed pull request.</span>
+    <span>Take a GitHub issue on a sample Next.js app to a merged change.</span>
   </a>
   <a class="help-card brand-card--mist" href="/concepts/building-your-factory/">
     <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
-    <strong>Building your factory</strong>
-    <span>Design your own stages and define their automations in Git.</span>
+    <strong>Build your own software factory</strong>
+    <span>See the building blocks and design a workflow that fits your team.</span>
   </a>
   <a class="help-card brand-card--graphite" href="/use-cases/fix-github-issue/">
     <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>

@@ -1,13 +1,16 @@
 ---
 title: Demo project
-description: Take a homepage change from a GitHub issue through implementation and pull request review.
+description: "Try SuperPlane end to end: take a GitHub issue on a sample Next.js app to a verified, review-ready pull request, then merge and deploy it."
+head:
+  - tag: title
+    content: "SuperPlane Demo Project: From GitHub Issue to Merged Pull Request"
 ---
 
 import DocsImage from "../../../components/DocsImage.astro";
 
 import { Aside, CardGrid, LinkCard, TabItem, Tabs } from "@astrojs/starlight/components";
 
-In this example, you’ll use SuperPlane to update a Next.js homepage. Start with a GitHub issue, follow the agent’s implementation, and check the result in a browser. Use a copy of the [demo repository](https://github.com/pixawna/SuperPlane_Demo) so you can review and merge each change yourself.
+Try SuperPlane end to end on a sample Next.js app. You'll file a GitHub issue, let an agent implement it, check the pull request in your browser and merge it. Work in your own copy of the [demo repository](https://github.com/pixawna/SuperPlane_Demo), so every change is yours to review.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_three_steps.png" alt="Three steps: define GitHub issues, run them through SuperPlane, then merge and deploy the application" />
@@ -54,7 +57,7 @@ Open **Backlog** and confirm that the imported task links to your copy of the re
 
 ## 3. Start the first issue
 
-Open the task for your issue. If backlog analysis is enabled, read the confidence score and its explanation. Check that the task specifies the change, the repository, and how you’ll verify the result.
+Open the task for your issue and read its confidence score and the reason behind it. Check that the task names the change, the repository, and how you’ll verify the result.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_plan_confidence_1280.gif" alt="SuperPlane reviewing a task plan and assessing confidence before implementation" />

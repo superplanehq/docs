@@ -1,6 +1,9 @@
 ---
 title: Welcome to SuperPlane
-description: Coordinate coding agents, automated checks, and human review in a shared workspace.
+description: "SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes, and build your own software factory."
+head:
+  - tag: title
+    content: "SuperPlane Docs: Build Your Software Factory with Coding Agents"
 ---
 
 import DocsImage from "../../../components/DocsImage.astro";
@@ -9,7 +12,9 @@ import GettingStartedGuides from "../../../components/GettingStartedGuides.astro
 
 import { CardGrid, Icon, LinkCard, Tabs, TabItem } from "@astrojs/starlight/components";
 
-SuperPlane is an open source platform for teams that use coding agents to work on shared repositories. You choose which requests enter your workspace, what an agent does with each task, and what evidence your team needs before merging a change.
+SuperPlane is an open source automation engine with built-in runners for coding agents. You define how agents plan, build and verify changes, and your factory ships the work your team can't get to. Start with one workflow and run it alongside the work your team already does. See [Build your own software factory](/concepts/building-your-factory/) for how the pieces fit together.
+
+The engine is open source under Apache 2.0. Use SuperPlane Cloud, self-host the engine on a Linux VM, or deploy SuperPlane Enterprise on Kubernetes in AWS, Google Cloud or Azure.
 
 <figure class="sp-intro-video not-content">
   <iframe
@@ -25,44 +30,47 @@ SuperPlane is an open source platform for teams that use coding agents to work o
   <figcaption>An introduction to SuperPlane.</figcaption>
 </figure>
 
-
-
 <GettingStartedGuides />
 
 ## From issue to pull request
 
-An [intake](/concepts/automations/#intakes) imports matching issues into your backlog. A backlog automation can assess each issue against the repository and record a confidence score with its reasoning. Use that assessment to decide which tasks are ready to start.
+Your team decides what agents work on. Assign a task directly, or let an [intake](/concepts/automations/#intakes) create tasks from your issues, a webhook or a schedule. SuperPlane scores each task for how likely an agent can finish it. High-confidence work is ready to start. Ambiguous work stays with your team.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/videos/superplane_demo_issue_1280.gif" alt="SuperPlane importing an issue and running it through the factory workflow" />
+  <img src="https://docs-assets.superplane.com/videos/superplane_demo_issue_1280.gif" alt="SuperPlane importing an issue and taking it from the backlog to a pull request" />
 </figure>
 
-When your team starts a task, the implementation automation starts the configured coding agent on a runner and records the automation run, branch and pull request. The verification automation then evaluates required status checks and pull request feedback. A failed check can return to the agent with its output attached; a passing result proceeds to human review.
+When you start a task, automations start agents in a sandbox. They plan and build the change, open a pull request and verify it. A failed check goes back to the agent for a fix and another automation run. Work that passes your checks reaches your team for review, and you decide what to merge.
 
-For example, an issue that says **“Add the YouTube channel to the Community page”** can specify the target page, URL, accessible label and required new-tab behavior. SuperPlane can import that issue, run the change, check the link and build and present the resulting pull request with its automation run history. A person reviews the final diff and decides whether to merge it.
+For example, an issue says **“Add the YouTube channel to the Community page”** and names the page, the URL, the accessible label and that the link opens in a new tab. SuperPlane imports it, an agent makes the change, the checks confirm the link and the build, and the pull request arrives with its full automation run history. A person reviews the diff and merges it.
 
 <section class="overview-capabilities">
 
-### What you can automate
+### What you get
 
-- **Bring in work:** Create tasks from matching GitHub issues, issue tracker tickets, or Sentry events.
-- **Run coding agents on configured compute:** Start an agent with the repository, task context, model, tools and runner settings defined in your workspace.
-- **Apply verification on every automation run:** Evaluate CI status, repository checks and review feedback before the task reaches a person.
-- **Connect your engineering stack:** Build automations with components across source control, CI/CD, observability, incident response, cloud infrastructure and AI providers.
-- **Route failures with evidence:** Attach command output, check results and pull request feedback to the next attempt instead of asking an engineer to reconstruct the failure.
-- **Keep an execution record:** Track task state, automation runs, artifacts, cost and the final outcome in a shared workspace.
+- **Your own stages and automations:** Add or remove stages. Write automations with prompts, Bash commands or both, and set the approval points for every task, no matter who starts it.
+- **Your own verification loops:** Run CI, test a preview deployment if your repository creates one, and score merge confidence. Failures go back to an agent with their output for a fix and another automation run.
+- **Rules for what ships:** Publish your own checks on the pull request. Make the ones you need required in your Git host, so a failing check blocks the merge.
+- **Your factory in Git:** Define stages and automations in YAML in `.superplane/main.yml`, review changes in a pull request and apply them with the SuperPlane CLI.
+- **A process that outlasts your tools:** Switch models, move agents to your own runners or change CI providers. Your factory still follows the stages, checks and approvals your team defined.
+- **One record per task:** Every automation run, artifact, pull request and its cost stays on the task.
+
+### Where teams start
+
+- **Ship customer requests sooner:** A product manager passes a customer request to SuperPlane, tries the change in a preview and ships it once the checks pass.
+- **Hand off recurring maintenance:** Schedule dependency updates, flaky test fixes and performance work, and get them back as review-ready pull requests.
 
 </section>
 
-## Agents and automations
+## The workflow owns the rules
 
-A coding agent can inspect a repository, edit files and run commands. Your automation defines when that agent runs, which context and compute it receives, which checks must pass and when the result needs a person.
+A software factory gives agents a process to follow from the initial request to a merged pull request. A coding agent can read a repository, edit files and run commands. Your automations decide when it starts, what context it gets, which checks must pass and when a person steps in.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <DocsImage src="https://docs-assets.superplane.com/images/superplane_workflow_horizontal_tight.png" alt="Factory workflow: development ticket, import and score, agent implementation, automated verification, human review, and merge or close. Failed checks return to the agent with evidence." />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_workflow_horizontal_tight.png" alt="SuperPlane workflow: development ticket, import and score, agent implementation, automated verification, human review, and merge or close. Failed checks return to the agent with evidence." />
 </figure>
 
-The normal path has one human review after the required automated checks pass. Your workflow can pause earlier when a task needs a product, security or scope decision, but those exceptions are not additional review stages in the standard path.
+Your team chooses the stages, the checks and where a person reviews. In the default workspace, a task gets one human review, after the required checks pass. Add approval points wherever you need them, for example before a deploy.
 
 ## Example: add a YouTube link from a GitHub issue
 
@@ -91,9 +99,9 @@ The normal path has one human review after the required automated checks pass. Y
   </Tabs>
 </div>
 
-## Interactive sessions and shared workflows
+## Coding agent sessions and SuperPlane
 
-A coding agent works on a task. SuperPlane coordinates the process around it: shared instructions, automated checks and a record your team can review.
+A coding agent session helps one person make one change. SuperPlane runs the process around every change: shared automations, required checks and a record your whole team can see.
 
 <div class="sp-comparison not-content">
   <div class="sp-comparison__header" aria-hidden="true">
@@ -105,7 +113,7 @@ A coding agent works on a task. SuperPlane coordinates the process around it: sh
     <div class="sp-comparison__row">
       <dt>Execution environment</dt>
       <dd><strong>Interactive coding agent session</strong><span>You start and supervise a session on local or remote compute.</span></dd>
-      <dd><strong>SuperPlane</strong><span>Runs tasks on configured runners. Your laptop can stay offline.</span></dd>
+      <dd><strong>SuperPlane</strong><span>Runs each automation run in a sandbox on SuperPlane's runners or your own. Your laptop can stay offline.</span></dd>
     </div>
     <div class="sp-comparison__row">
       <dt>Instructions</dt>
@@ -125,16 +133,16 @@ A coding agent works on a task. SuperPlane coordinates the process around it: sh
     <div class="sp-comparison__row">
       <dt>Responsibility</dt>
       <dd><strong>Interactive coding agent session</strong><span>Implements the requested change. You manage the surrounding process.</span></dd>
-      <dd><strong>SuperPlane</strong><span>Coordinates intake, implementation and checks. Your team decides whether to merge.</span></dd>
+      <dd><strong>SuperPlane</strong><span>Coordinates the coding agents, source control, CI and review tools you already use. Your team decides what merges.</span></dd>
     </div>
   </dl>
 </div>
 
-Read [How SuperPlane works](/get-started/how-superplane-works/) to learn how SuperPlane applies this model.
+Next, follow one issue through [How SuperPlane works](/get-started/how-superplane-works/).
 
 ## Community and support
 
-We would love to hear from you or help you get started. Use these channels to connect with the SuperPlane community.
+Questions, feedback or something you built? Find us here.
 
 <div class="help-grid not-content">
   <a class="help-card brand-card--brass" href="https://discord.superplane.com/" target="_blank" rel="noreferrer">

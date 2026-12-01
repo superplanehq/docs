@@ -1,16 +1,19 @@
 ---
 title: Set up your workspace
-description: Connect a GitHub repository, choose which issues to import, and open your workspace board.
+description: "Connect a GitHub repository, import your issues and open your SuperPlane board in about 5 minutes."
+head:
+  - tag: title
+    content: "SuperPlane Quickstart: Set Up Your AI Software Factory in 5 Minutes"
 ---
 
 import DocsImage from "../../../components/DocsImage.astro";
 
 import { Aside, Icon } from "@astrojs/starlight/components";
 
-Use this guide to set up a workspace with GitHub as both the code host and the issue tracker. You’ll need write access to the repository. To try the setup with sample code, use your own copy of the [demo project](/get-started/demo-project/).
+Start with one workflow. In about 5 minutes you'll connect a GitHub repository, bring in its issues and open a board where agents plan, build and verify the changes. You need write access to the repository. No repository handy? Use your own copy of the [demo project](/get-started/demo-project/).
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="SuperPlane factory board with Backlog, Implement, Verify and Done stages" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="SuperPlane board with Backlog, Implement, Verify and Done stages" />
 </figure>
 
 <div class="quickstart-cta not-content">
@@ -23,19 +26,19 @@ Use this guide to set up a workspace with GitHub as both the code host and the i
 
 ## Prerequisites
 
-For the smoothest first run have the following ready:
+You'll need:
 
 - A [SuperPlane account](https://app.superplane.com/).
 - Access to a GitHub repository that you are comfortable connecting.
 - Permission to install or authorize the GitHub integration for that repository.
-- An open issue if you want to try importing existing work during setup.
-- A normal development setup with existing tests or continuous integration (CI) checks.
+- An open issue, if you want to try importing existing work during setup.
+- Tests or continuous integration (CI) checks in the repository, so agents can verify their changes.
 
 <div class="sp-first-project-note">
   <Aside type="note" title="NOTE">
     Choose a repository with small tasks that have a defined outcome.
 
-    Save large architectural changes and work that needs product decisions until you have completed your first run.
+    Save large architectural changes and work that needs product decisions until your first task is done.
   </Aside>
 </div>
 
@@ -65,34 +68,36 @@ For the smoothest first run have the following ready:
 1. Sign in to [SuperPlane](https://app.superplane.com/) and start workspace setup.
 2. Choose **GitHub** as your code host and select the GitHub account or organization that owns the repository.
 3. Grant the SuperPlane GitHub App access to the repository. If your organization requires an owner to approve the installation, continue after they grant access.
-4. Select the repository where the agent should open pull requests.
+4. Select the repository where agents should open pull requests.
+
+Using GitHub Enterprise Cloud or Bitbucket? See [Connect your repositories](/integrations/source-control/).
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_account_setup_1280.gif" alt="Setting up a SuperPlane account and connecting a GitHub repository" />
 </figure>
 
-Need more guidance? Follow the [demo project](/get-started/demo-project/) for detailed instructions or watch the [Video Walkthrough](/get-started/how-superplane-works/#video-walkthrough) to see the process in action.
+Want the full walkthrough? Follow the [demo project](/get-started/demo-project/) or watch the [video walkthrough](/get-started/how-superplane-works/#video-walkthrough).
 
 ## Choose which issues enter the backlog
 
-Select **GitHub issues** as the ticket source. Review both intake settings:
+Select **GitHub issues** as the ticket source. Jira and Linear work too; see [Connect intake sources](/guides/intake-sources/). Then pick your intake settings:
 
-- **Import existing issues** brings recent issues into the workspace during setup. Enable this if you already have an issue you want to try.
-- **Automatic intake** brings in new issues as you create them. Enable this if you plan to create the example issue after setup.
+- **Import existing issues** brings in your newest open issues, so you have work to try right away.
+- **Automatic intake** turns each new issue into a task as you create it.
 
-Importing an issue creates a task for review. Starting implementation is a separate decision.
+SuperPlane creates no tasks until at least one of them is on.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <DocsImage src="https://docs-assets.superplane.com/images/superplane_intake_setup_framed.png" alt="SuperPlane intake setup for bringing work into the factory" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_intake_setup_framed.png" alt="SuperPlane intake setup for bringing GitHub issues into the backlog" />
 </figure>
 
 ## Open the board
 
-Complete the remaining setup prompts. If prompted for a plan or model source, see [billing plans](/billing/overview/) and [model sources](/billing/model-sources/) for the available options.
+When prompted, choose a plan and where your models come from: SuperPlane-hosted models, your ChatGPT subscription, or your own API key. See [billing plans](/billing/overview/) and [model sources](/billing/model-sources/).
 
-Select **Go to your board** and open **Backlog**. If you imported issues, open one and check that its source points to the expected repository. If you chose only automatic intake, create an issue in that repository and look for the new task. If you turned both options off, an empty backlog is expected.
+SuperPlane imports your issues and scores each one for how likely an agent can finish it. Select **Go to your board** and open **Backlog**. Check that an imported task links to the right repository. Using automatic intake only? Create an issue and watch it appear.
 
-The default board has four stages.
+The default workspace has four stages.
 
 <div class="factory-stage-table">
 
@@ -105,28 +110,28 @@ The default board has four stages.
 
 </div>
 
-You can open a task in **Backlog** to review its scope before an agent begins implementation.
+Open a task in **Backlog** to check its scope and score before you start it.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_framed.png" alt="SuperPlane factory board with tasks waiting in Backlog" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_framed.png" alt="SuperPlane board with tasks waiting in Backlog" />
 </figure>
 
 ## What happens when you start a task
 
-When you start a task it moves through implementation and verification. A failed check can return the task to the agent with feedback. Work reaches Done when the completion rule is satisfied, such as attaching a pull request after every required status check passes.
+Start a task and it moves to **Implement**, where an agent makes the change and opens a pull request. In **Verify**, a failed check goes back to the agent with its output. Once the required checks pass, the pull request is ready for your review.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <DocsImage src="https://docs-assets.superplane.com/images/superplane_task_flow.png" alt="Factory flow from Backlog through Implement and Verify to a review ready pull request" />
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_task_flow.png" alt="Task flow from Backlog through Implement and Verify to a review-ready pull request" />
 </figure>
 
-Watch the [video walkthrough](/get-started/how-superplane-works/#video-walkthrough) to see a task reach review.
+Watch the [video walkthrough](/get-started/how-superplane-works/#video-walkthrough) to see it end to end.
 
-## Tips for your first run
+## Tips for your first task
 
 - **Start small:** Choose a focused task with a defined expected outcome.
 - **Add enough context:** Describe what should change, where it should change and what success looks like.
 - **Choose the right repository:** Use one with a few open issues and existing tests or CI checks.
-- **Use the defaults first:** Complete the first run before you change agents, automations or verification steps.
+- **Use the defaults first:** Finish your first task before you change automations, agents or checks.
 
 ## Next steps
 
@@ -134,7 +139,7 @@ Watch the [video walkthrough](/get-started/how-superplane-works/#video-walkthrou
   <a class="help-card brand-card--brass" href="/get-started/demo-project/">
     <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
     <strong>Demo project</strong>
-    <span>Connect work intake to agents and run an issue from backlog to pull request.</span>
+    <span>Take a GitHub issue on a sample Next.js app to a review-ready pull request.</span>
   </a>
   <a class="help-card brand-card--teal" href="/concepts/workspaces/">
     <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
@@ -148,7 +153,7 @@ Watch the [video walkthrough](/get-started/how-superplane-works/#video-walkthrou
   </a>
   <a class="help-card brand-card--graphite" href="/concepts/building-your-factory/">
     <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
-    <strong>Build your own factory</strong>
-    <span>See how workspaces, automations, agents, and tasks fit together.</span>
+    <strong>Build your own software factory</strong>
+    <span>See how workspaces, automations, agents and tasks fit together.</span>
   </a>
 </div>

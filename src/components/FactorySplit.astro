@@ -1,0 +1,40 @@
+---
+const gives = [
+  "Triggers that start automations from events",
+  "A fresh sandbox for each automation run",
+  "Agent tools that write results to the task",
+  "One shared record for each task",
+  "Usage and cost for each task",
+];
+const decides = [
+  "Which work comes in",
+  "What each automation does",
+  "What agents can reach",
+  "The stages, and what Done means",
+  "Where an engineer makes the call",
+];
+---
+<div class="split not-content">
+  <section class="gives" aria-label="What SuperPlane gives you">
+    <h3>SuperPlane gives you</h3>
+    <ul>{gives.map((item) => <li>{item}</li>)}</ul>
+  </section>
+  <section class="decides" aria-label="What your team decides">
+    <h3>Your team decides</h3>
+    <ul>{decides.map((item) => <li>{item}</li>)}</ul>
+  </section>
+</div>
+
+<style>
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  section { border-radius: .65rem; padding: 1rem 1.15rem; }
+  .gives { --accent: #87ae9d; background: #0b383a; border: 1px solid #0b383a; color: #f3f3ea; }
+  .decides { --accent: #b09532; background: #242425; border: 1px solid #3a3a3c; border-top: 2px solid #b09532; color: #e4e4da; }
+  h3 { margin: 0 0 .75rem; color: var(--accent); font: 500 .72rem var(--sl-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { position: relative; margin: 0; padding: .55rem 0 .55rem 1.1rem; font-size: .92rem; line-height: 1.4; border-top: 1px solid rgb(228 228 218 / .12); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); }
+  li:first-child::before { top: .5rem; }
+  @media (max-width: 38rem) { .split { grid-template-columns: 1fr; } }
+</style>

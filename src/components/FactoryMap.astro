@@ -4,43 +4,44 @@
       <a href="/concepts/workspaces/">Workspace</a>
       <code>.superplane/main.yml</code>
     </div>
-    <p>Define the stages on the board, the automations assigned to each stage, and where a person takes over.</p>
+    <p>The workflow definition: the stages on the board, which automations run at each stage, where a person takes over, and the LLM provider.</p>
     <dl>
       <div>
         <dt><a href="/concepts/automations/">Automations</a></dt>
-        <dd>Define a job in YAML. A trigger starts a run. Its steps can run Bash or ask an agent to do work. An intake is an automation that creates tasks.</dd>
+        <dd>One job each, defined in YAML. A trigger starts an automation run, which starts an agent with its own prompts or runs Bash steps. An intake is an automation that creates tasks.</dd>
       </div>
       <div>
         <dt><a href="/concepts/agents/">Agent</a></dt>
-        <dd>The coding agent uses the model and harness for your provider. Give it repository access, skills, and external tools through MCP servers. Built-in tools let it update the task.</dd>
+        <dd>The settings every automation run shares: repositories, setup steps, MCP servers, and skills. Built-in tools let it update the task.</dd>
       </div>
       <div>
         <dt><a href="/concepts/agents/#where-each-automation-run-happens">Sandbox</a></dt>
-        <dd>Each run gets a fresh environment on a cloud runner or your own runner. Your setup commands prepare it. Steps in the same run share its files.</dd>
+        <dd>Each automation run gets a fresh environment on a cloud runner or your own runner. Your setup steps prepare it. Steps in the same automation run share its files.</dd>
       </div>
     </dl>
   </div>
   <div class="task">
     <a href="/concepts/tasks/">Task</a>
-    <p>The unit of work and the shared memory across runs. It keeps the request, artifacts, pull requests, checks, run history, and cost together.</p>
+    <p>The unit of work and the shared memory across automation runs. It keeps the request, artifacts, pull requests, checks, automation run history, and cost together.</p>
   </div>
 </figure>
 
 <style>
-  .stack { margin: 1.5rem 0; border: 1px solid #45524a; border-radius: .65rem; overflow: hidden; background: #131816; color: #c6cfc8; }
+  .stack { margin: 1.5rem 0; border: 1px solid #3a3a3c; border-radius: .65rem; overflow: hidden; background: #242425; color: #e4e4da; }
   .workspace, .task { padding: 1rem 1.15rem; }
   .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; }
-  a { color: #edcc80; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; text-decoration-color: #8a7952; }
-  a:hover, a:focus-visible { color: #fff2be; }
-  code { color: #c6cfc8; font-size: .8rem; overflow-wrap: anywhere; }
+  a { color: #b09532; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; text-decoration-color: rgb(176 149 50 / .5); }
+  a:hover, a:focus-visible { color: #ed8e09; text-decoration-color: #ed8e09; }
+  code { color: #e4e4da; background: #08090a; padding: .1rem .35rem; border-radius: .25rem; font-size: .8rem; overflow-wrap: anywhere; }
   p, dd { margin: .3rem 0 0; font-size: .92rem; line-height: 1.5; }
-  dl { margin: 1rem 0 0; padding-left: 1rem; border-left: 2px solid #52685f; }
-  dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .35rem .8rem; padding-block: .65rem; border-bottom: 1px solid #344038; }
+  dl { margin: 1rem 0 0; padding-left: 1rem; border-left: 2px solid #b09532; }
+  dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .35rem .8rem; padding-block: .65rem; border-bottom: 1px solid #3a3a3c; }
   dl > div:first-child { padding-top: 0; }
   dl > div:last-child { padding-bottom: 0; border: 0; }
   dt, dd { margin: 0; }
-  .task { border-top: 1px solid #45524a; background: #1d2824; }
-  .task a { color: #a0ddc8; text-decoration-color: #719c8d; }
+  .task { border-top: 1px solid #3a3a3c; background: #0b383a; color: #f3f3ea; }
+  .task a { color: #87ae9d; text-decoration-color: rgb(135 174 157 / .6); }
+  .task a:hover, .task a:focus-visible { color: #f3f3ea; text-decoration-color: #f3f3ea; }
   @media (max-width: 42rem) {
     dl > div { grid-template-columns: 1fr; }
   }

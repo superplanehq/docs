@@ -165,8 +165,8 @@
 /concepts/runners/ /components/core/#run-shell-commands 301
 /concepts/runs /concepts/automations/ 301
 /concepts/runs/ /concepts/automations/ 301
-/concepts/secrets /integrations/custom-integrations/#ssh 301
-/concepts/secrets/ /integrations/custom-integrations/#ssh 301
+/concepts/secrets /concepts/workspaces/#workspace-settings 301
+/concepts/secrets/ /concepts/workspaces/#workspace-settings 301
 /concepts/service-accounts /get-started/legacy-docs/#security-and-organization-settings 301
 /concepts/service-accounts/ /get-started/legacy-docs/#security-and-organization-settings 301
 /concepts/sharing-apps /get-started/legacy-docs/#apps-and-workspaces 301
@@ -211,8 +211,8 @@
 /security/api-keys/ /cli/#authenticate-with-an-api-token 301
 /security/authentication /agents/mcp/ 301
 /security/authentication/ /agents/mcp/ 301
-/security/secrets /integrations/custom-integrations/#ssh 301
-/security/secrets/ /integrations/custom-integrations/#ssh 301
+/security/secrets /concepts/workspaces/#workspace-settings 301
+/security/secrets/ /concepts/workspaces/#workspace-settings 301
 /integrations/coding-agents-ai /billing/model-sources/ 301
 /integrations/coding-agents-ai/ /billing/model-sources/ 301
 /billing/bring-your-own-key /billing/model-sources/ 301
@@ -255,3 +255,11 @@
 /fundamentals/performance-people-automations/ /insights/velocity/#people-and-automations 301
 /intakes/overview /concepts/automations/#intakes 301
 /intakes/overview/ /concepts/automations/#intakes 301
+/integrations/ci-cd /concepts/automations/ 301
+/integrations/ci-cd/ /concepts/automations/ 301
+/integrations/observability /guides/intake-sources/ 301
+/integrations/observability/ /guides/intake-sources/ 301
+/integrations/cloud-infrastructure /concepts/agents/ 301
+/integrations/cloud-infrastructure/ /concepts/agents/ 301
+/integrations/custom-integrations /concepts/automations/ 301
+/integrations/custom-integrations/ /concepts/automations/ 301

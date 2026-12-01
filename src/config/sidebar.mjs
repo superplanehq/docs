@@ -20,22 +20,15 @@ export const sidebar = [
     ],
   },
   {
-    label: "Guides",
+    label: "Guides & reference",
     items: [
       { label: "Customize stages", slug: "guides/custom-stages", attrs: { class: "nav-sliders" } },
-    ],
-  },
-  {
-    label: "Insights",
-    items: [
+      { label: "Connect your repositories", slug: "integrations/source-control", attrs: { class: "nav-code" } },
+      { label: "Connect intake sources", slug: "guides/intake-sources", attrs: { class: "nav-inbox" } },
       { label: "Velocity", slug: "insights/velocity", attrs: { class: "nav-activity" } },
-    ],
-  },
-  {
-    label: "Developer tools",
-    items: [
-      { label: "Connect an MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
+      { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
       { label: "Install and connect the CLI", slug: "cli", attrs: { class: "nav-terminal" } },
+      { label: "Connect an MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
     ],
   },
   {
@@ -45,18 +38,6 @@ export const sidebar = [
       { label: "Fix a GitHub issue", slug: "use-cases/fix-github-issue", attrs: { class: "nav-issue" } },
       { label: "Update dependencies", slug: "use-cases/dependency-updates", attrs: { class: "nav-box" } },
       { label: "Make small code improvements", slug: "use-cases/small-code-improvements", attrs: { class: "nav-code" } },
-    ],
-  },
-  {
-    label: "Integrations and components",
-    items: [
-      { label: "Source control and work intake", slug: "integrations/source-control", attrs: { class: "nav-inbox" } },
-      { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
-      { label: "CI/CD", slug: "integrations/ci-cd", attrs: { class: "nav-workflow" } },
-      { label: "Observability", slug: "integrations/observability", attrs: { class: "nav-activity" } },
-      { label: "Cloud and infrastructure", slug: "integrations/cloud-infrastructure", attrs: { class: "nav-server" } },
-      { label: "Custom integrations", slug: "integrations/custom-integrations", attrs: { class: "nav-sliders" } },
-      { label: "All components", slug: "components", attrs: { class: "nav-box" } },
     ],
   },
   {

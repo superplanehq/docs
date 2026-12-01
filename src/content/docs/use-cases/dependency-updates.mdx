@@ -66,7 +66,7 @@ Bring the relevant release notes, CI logs and application requirements into the 
 
 ## Why can dependency updates still get stuck with a coding agent?
 
-A coding agent can investigate a Dependabot pull request that fails CI, fix affected code and rerun tests. Specify the <span class="dependency-key-point">target version, expected application behavior and required checks</span> before starting a run.
+A coding agent can investigate a Dependabot pull request that fails CI, fix affected code and rerun tests. Specify the <span class="dependency-key-point">target version, expected application behavior and required checks</span> before an automation run starts.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img
@@ -83,11 +83,11 @@ For example, a newer HTTP client version might change timeout behavior. State wh
 
 Define <span class="dependency-key-point">which compatibility changes are allowed and when the agent must stop</span>. Return each failed CI check to the next attempt with its command and output attached. Route changes that require a broader application decision to a person.
 
-If an engineer copies CI logs into a chat, restarts the agent and inspects every attempt, the update still requires manual coordination. A shared workflow connects the dependency issue, agent run and verification results so failures reach the next attempt and reviewers can inspect the resulting change.
+If an engineer copies CI logs into a chat, restarts the agent and inspects every attempt, the update still requires manual coordination. A shared workflow connects the dependency issue, automation run and verification results so failures reach the next attempt and reviewers can inspect the resulting change.
 
 ## How does SuperPlane turn dependency updates into a repeatable workflow?
 
-SuperPlane coordinates <span class="dependency-key-point">the dependency issue, coding agent, CI feedback and human review</span> in one workflow. A task moves through **Backlog**, **Implement**, **Verify** and **Done** while its source, runs and pull request stay attached. Configure the checks and approval rules for your repository.
+SuperPlane coordinates <span class="dependency-key-point">the dependency issue, coding agent, CI feedback and human review</span> in one workflow. A task moves through **Backlog**, **Implement**, **Verify** and **Done** while its source, automation runs and pull request stay attached. Configure the checks and approval rules for your repository.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage
@@ -149,7 +149,7 @@ Keep environment failures separate from compatibility failures. If installation 
 ## Start small today but Automate more tomorrow
 
 
-Start with dependency updates and use each run to improve setup, checks and feedback. Once the workflow handles those updates reliably, expand to failing tests, small bugs and routine fixes with clear acceptance checks.
+Start with dependency updates and use each automation run to improve setup, checks and feedback. Once the workflow handles those updates reliably, expand to failing tests, small bugs and routine fixes with clear acceptance checks.
 
 Track the results before increasing automation:
 

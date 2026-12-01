@@ -14,15 +14,15 @@ Implement is where an approved task becomes a concrete change. The Factory owns 
 
 ## The workflow and the agent have different jobs
 
-The workflow decides when implementation begins, what context enters the run and what must happen after it. The agent decides how to perform the assigned code change within that boundary.
+The workflow decides when implementation begins, what context enters the automation run and what must happen after it. The agent decides how to perform the assigned code change within that boundary.
 
 This division keeps process rules outside the prompt. A repository connection, a pull request requirement or a failure route should be a visible part of the automation. The agent prompt can then focus on the work itself.
 
-## A typical implementation run
+## A typical Implement automation run
 
-The exact graph is configurable but most implementation runs follow the same practical shape.
+The exact graph is configurable but most Implement automation runs follow the same practical shape.
 
-<div class="factory-execution-flow not-content" role="list" aria-label="Implementation run steps">
+<div class="factory-execution-flow not-content" role="list" aria-label="Implement automation run steps">
   <span role="listitem">Read the task</span>
   <span role="listitem">Inspect the repository</span>
   <span role="listitem">Plan the change</span>
@@ -40,16 +40,16 @@ Implementation is not complete when files have changed locally. The result needs
 
 ### Keep the process observable
 
-Every component in the automation receives an input and emits an output. Those messages build a record of the run. You can inspect the path that executed, the step that failed and the artifact created for the task.
+Every component in the automation receives an input and emits an output. Those messages build a record of the automation run. You can inspect the path that executed, the step that failed and the artifact created for the task.
 
 <figure class="sp-media-figure not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/implementation_phase.png" alt="The Implement automation with a running agent and a workflow graph for creating or updating a pull request." />
-  <figcaption>The implementation run and its workflow path remain visible together.</figcaption>
+  <figcaption>The Implement automation run and its workflow path remain visible together.</figcaption>
 </figure>
 
 ## Durable execution changes how failures are handled
 
-A long-running implementation can cross API calls, agent sessions and external checks. SuperPlane records the state between those steps. If a service is temporarily unavailable, the run can resume from a known boundary instead of beginning the entire task again.
+A long-running implementation can cross API calls, agent sessions and external checks. SuperPlane records the state between those steps. If a service is temporarily unavailable, the automation run can resume from a known boundary instead of beginning the entire task again.
 
 Durability does not mean retrying every failure blindly. A retry is appropriate for a transient system error. A failing test is useful information about the change and should be returned to the agent with its output. A product decision should pause for a person. Each case needs a different route.
 

@@ -1,0 +1,20 @@
+---
+import { getHeadings } from "../content/docs/integrations/agent-tools.mdx";
+
+const reference = "/integrations/agent-tools/";
+const groups: { title: string; tools: { text: string; slug: string }[] }[] = [];
+for (const heading of getHeadings()) {
+  if (heading.slug === "runner-command-details") break;
+  if (heading.depth === 2) groups.push({ title: heading.text, tools: [] });
+  if (heading.depth === 3) groups.at(-1)?.tools.push(heading);
+}
+---
+
+<dl class="sp-glossary not-content">
+  {groups.map(({ title, tools }) => (
+    <div>
+      <dt>{title}</dt>
+      <dd>{tools.map((tool, index) => <>{index > 0 && " · "}<a href={reference + "#" + tool.slug}>{tool.text}</a></>)}</dd>
+    </div>
+  ))}
+</dl>

@@ -42,7 +42,7 @@ The pull request operation updates an existing pull request or opens one when ne
 
 ## Design the failure path before increasing volume
 
-Connect the agent's failure output to a node that records the error. Preserve the task, run and relevant logs so a person can distinguish a transient service failure from a code failure.
+Connect the agent's failure output to a node that records the error. Preserve the task, automation run and relevant logs so a person can distinguish a transient service failure from a code failure.
 
 Do not retry unchanged work without a reason. Retry a temporary provider error. Return a failing test through Verify. Pause when credentials are missing or the task requires a product decision.
 

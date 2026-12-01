@@ -1,6 +1,6 @@
 ---
 title: People and automations
-description: Use attribution and run-level metrics to understand how Factory work is completed.
+description: Use attribution and automation run metrics to understand how Factory work is completed.
 ---
 
 import DocsImage from "../../../components/DocsImage.astro";
@@ -33,22 +33,22 @@ The automation rows connect each workflow with its execution history.
 | Column | What to investigate |
 | --- | --- |
 | **Runs** | Whether activity matches the tasks and events expected in this period |
-| **Failed** | Whether one automation is producing a disproportionate number of unsuccessful runs |
+| **Failed** | Whether one automation is producing a disproportionate number of unsuccessful automation runs |
 | **Average duration** | Whether execution time changed after a workflow or integration update |
-| **Average cost** | Whether one run has become more expensive |
+| **Average cost** | Whether one automation run has become more expensive |
 | **Total cost** | Which automation contributes most to workspace spend |
 
 Failure rate needs context. A Backlog automation may process every discovered issue while Implement runs only after approval. A pull request closure automation can run frequently at almost no model cost. Compare an automation with its own purpose and past behavior.
 
 ## Diagnose an automation with poor results
 
-Open its recent runs and separate three cases:
+Open its recent automation runs and separate three cases:
 
 - **System failure:** A credential, provider, network call or runner prevented execution.
 - **Task failure:** The workflow ran but the requested result did not pass its checks.
 - **Expected branch:** A filter or policy rejected work as designed.
 
-Do not count an intentional branch as broken automation. Name output routes and record task outcomes so the table leads to an understandable run history.
+Do not count an intentional branch as broken automation. Name output routes and record task outcomes so the table leads to an understandable history of automation runs.
 
 ## Review performance as a team
 

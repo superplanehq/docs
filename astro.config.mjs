@@ -23,6 +23,14 @@ export default defineConfig({
   },
   integrations: [
     mermaid({ autoTheme: true }),
+    {
+      name: "watch-docs-sidebar",
+      hooks: {
+        "astro:config:setup": ({ addWatchFile }) => {
+          addWatchFile(new URL("./src/config/sidebar.mjs", import.meta.url));
+        },
+      },
+    },
     starlight({
       plugins: [starlightImageZoom()],
       title: "SuperPlane Factory Docs",
@@ -39,6 +47,7 @@ export default defineConfig({
         Head: "./src/components/CustomHead.astro",
         Header: "./src/components/CustomHeader.astro",
         ContentPanel: "./src/components/CustomContentPanel.astro",
+        Sidebar: "./src/components/CustomSidebar.astro",
         SiteTitle: "./src/components/CustomSiteTitle.astro",
         SocialIcons: "./src/components/CustomSocialIcons.astro",
         PageTitle: "./src/components/CustomPageTitle.astro",

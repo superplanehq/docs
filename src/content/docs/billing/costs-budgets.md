@@ -23,7 +23,7 @@ Use [Billing overview](/billing/overview/) to compare plans, and check [SuperPla
 | Cost | How it is charged | Where you pay |
 | --- | --- | --- |
 | Monthly plan | No monthly fee on Pay-as-you-go; per organization on Starter; per user on Team; custom on Enterprise. | SuperPlane subscription. |
-| Sandbox time | Compute used by task runs, including runs on your own model account. | SuperPlane credits. |
+| Sandbox time | Compute used by automation runs, including those on your own model account. | SuperPlane credits. |
 | SuperPlane-provided tokens | Provider API rate plus 10% on Pay-as-you-go, Starter and Team; custom rates on Enterprise. | SuperPlane credits. |
 | Your provider API key | Your provider's token charges, with no SuperPlane token markup. Available on Team and Enterprise. | Your provider account. |
 | Your Codex subscription | Model use through the task owner's connected ChatGPT subscription. Available on all plans. | Your ChatGPT account. |
@@ -56,7 +56,7 @@ Use provider budgets and alerts for charges billed to your own API keys. Keep th
 
 - Keep tasks focused and define acceptance criteria before starting them.
 - Choose a model that matches the work each stage needs to do.
-- Check failed runs before retrying to avoid repeating the same setup or credential error.
+- Check failed automation runs before retrying to avoid repeating the same setup or credential error.
 - Increase parallel work after you understand its effect on cost and throughput.
 - Review spend on unsuccessful attempts alongside cost per completed task.
 

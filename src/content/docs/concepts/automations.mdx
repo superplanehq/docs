@@ -1,0 +1,170 @@
+---
+title: Automations
+description: Define what starts work, what each automation run does, and how the result affects a task. Keep automation definitions in Git as YAML.
+---
+
+import DocsImage from "../../../components/DocsImage.astro";
+
+An automation defines work that your [workspace](/concepts/workspaces/) can repeat. You choose what starts it, what steps it takes, and what result to record. For example, every time a pull request changes, an automation can run a regression test and ask an agent to record the result on the [task](/concepts/tasks/). You define that procedure once. Each matching event starts a new automation run.
+
+## How automations work
+
+Consider the checkout bug from the Tasks page. After a payment fails, the form should keep the customer's shipping address. The implementation agent has opened a pull request. Each time the pull request changes, you want to know whether the customer can retry with the same address.
+
+Define a *Checkout review* automation in the **Verify** stage. Its trigger listens for updates to the task's pull request. Its steps run the checkout test, record a check on the task, and report whether the test passed. You can keep those instructions in [an automation YAML file](#automations-as-code).
+
+```mermaid
+flowchart TD
+    accTitle: One checkout task, one automation, two automation runs
+    accDescr: Two revisions of the same pull request start separate automation runs of the checkout review. Both record their results on the original task.
+    A["Checkout review automation"]
+    A -->|"First revision"| B["Automation run 1 · Postal code clears"]
+    A -->|"Revised fix"| C["Automation run 2 · Address stays"]
+    B --> D["Checkout task"]
+    C --> D
+```
+
+Both automation runs use the same definition. The first gives the implementation agent a specific failure to fix. The second gives the reviewer evidence that the revised change works.
+
+## Stages
+
+A stage is a column on the board. It tells your team where a task stands and groups the automations that do work there. You can give each automation a separate responsibility. In **Verify**, one automation might respond to failing CI checks, another to review comments, and a third to changes that need visual evidence.
+
+SuperPlane includes built-in automations for common jobs, such as analyzing a new task, scoring merge confidence, or responding to pull request feedback. Use a custom automation when your team has its own procedure, such as a checkout regression suite or a release checklist. Choose the stage for the work, then choose the event that should start it.
+
+<figure class="sp-media-figure not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/automation-pr-feedback.png" alt="A pull request feedback automation connects a review event to the agent that addresses it." />
+  <figcaption>A review comment can start work while the task stays in the same stage.</figcaption>
+</figure>
+
+## Triggers
+
+A trigger specifies the event that starts an automation run. It also determines whether the automation run starts with a task. For custom automations, the YAML field is `triggers`. If you configure several supported triggers, each can start one on its own.
+
+| Trigger | When to use it | Starting context |
+| --- | --- | --- |
+| Task enters stage | Start implementation or prepare a release when a task arrives. | The task entering the stage |
+| Task leaves stage | Notify another system when work leaves a stage. | The task leaving the stage |
+| Pull request updated | Repeat a review when a linked pull request changes in **Verify**. | The task and pull request event |
+| Manual | Let a person choose when to start work. | A selected task, or no task, according to the definition |
+| Schedule | Run a recurring job, such as a daily search for dependency updates. | A scheduled automation run with no task |
+| Webhook | Start from a payload sent to a workspace webhook in **Backlog**. | The incoming event with no task |
+
+For a custom board stage, a custom automation uses a single `task_enters_stage` trigger. In **Verify**, use `pull_request_updated` to review revisions as they arrive. This lets a task stay in review while several commits arrive on its pull request.
+
+## Steps
+
+Steps run in the order you define. Each step has a name, which also helps you find it in an automation run. A custom automation can use only Bash steps, only Prompt steps, or a combination.
+
+### Bash steps
+
+Use Bash when you know the command and what its exit status means. A Bash-only automation could run a repository's formatter in check mode. Its exit status tells you whether the code meets the formatting rule.
+
+For the checkout review, Bash runs the regression suite against the pull request. It saves the output and exit status in the sandbox. Saving both lets the next step explain a failure before the final step reports it.
+
+### Prompt steps
+
+Use a Prompt step when the work requires an [agent](/concepts/agents/) to interpret context or make a judgment. Give it a source to inspect, a question to answer, and a place to record the answer. In this example, the agent reads the test output alongside the task description. It records which address field cleared, or explains why the test could not evaluate the form.
+
+The workspace supplies the repositories, setup commands, and agent tools. The automation can choose a model available through the workspace provider and set a timeout. Individual steps can select a working directory. Bash steps can also reference secrets by name.
+
+## Task context
+
+A task is the shared memory for the automation runs that work on it. The review automation can read the original request and the plan saved during implementation. Its agent can find the linked pull request, read an earlier check, and attach new evidence. The next agent can retrieve those results after the review sandbox closes.
+
+Choose where to save a result based on who needs it. Keep the full test output in the automation run for someone investigating that attempt. Put the finding on the task as a check, and attach a screenshot as a file artifact if it helps reproduce the problem. A stable check key lets a later review update the same finding.
+
+Automation runs that a schedule or webhook starts have no current task. For example, a nightly dependency scan can create a task when it finds an update. A deployment webhook can carry a task key so an automation can identify the task waiting for that deployment.
+
+## Automations as code
+
+A custom automation has its own YAML file. The [workspace manifest](/concepts/workspaces/#workspace-as-code), `.superplane/main.yml`, places that automation in a stage. Keeping both files in Git lets your team review a change to the workflow alongside the code it affects.
+
+### Define the automation
+
+Here is the complete `.superplane/automations/checkout-review.yaml` for the example. It assumes the connected repository defines `npm run test:checkout` and the workspace setup installs its dependencies. Substitute the regression command your repository uses.
+
+```yaml
+apiVersion: v2
+kind: Automation
+name: Checkout review
+run_context: task
+triggers:
+  - uses: pull_request_updated
+steps:
+  - name: Run checkout tests
+    bash: |
+      status=0
+      npm run test:checkout > /tmp/checkout.log 2>&1 || status=$?
+      cat /tmp/checkout.log
+      echo "$status" > /tmp/checkout.status
+  - name: Record the review
+    prompt: |
+      Read the task description, /tmp/checkout.log, and /tmp/checkout.status.
+      Record a task check with the key checkout-regression.
+      Explain whether the shipping address survived the payment decline.
+      If the test could not run, report the error and leave the
+      behavior unverified.
+  - name: Report test status
+    bash: exit "$(cat /tmp/checkout.status)"
+```
+
+The first step captures a failed test so the agent can still report what happened. The last step returns the original exit status. The task keeps the reason for the finding. The automation run history shows whether the test passed.
+
+### Place it in a stage
+
+In your exported `.superplane/main.yml`, add the entry below to the `automations` list of the **Verify** stage. The `uses` path is relative to the manifest. Keep the other entries from the export.
+
+```yaml
+- id: checkout-review
+  name: Checkout review
+  uses: automations/checkout-review.yaml
+```
+
+The export also shows how built-in automations use names such as `"@superplane/implement"`. A custom automation points to a file you own, so a reviewer can follow the reference and read its triggers and steps.
+
+### Review a change in Git
+
+With workspace configuration as code enabled for your organization, use the [SuperPlane CLI](/cli/) from the repository root. For a first export, replace `WEB` with your workspace key.
+
+```bash
+superplane workspace export --workspace WEB
+```
+
+Edit the exported configuration, then preview the difference from the live workspace. The plan covers all stages and automations in the manifest, including removals.
+
+```bash
+superplane workspace plan --workspace WEB
+```
+
+For example, a pull request could add the checkout automation file and one reference under **Verify**. Commit both files for review. After approval, run the following command from the reviewed revision. The CLI shows the proposed changes and asks for confirmation.
+
+```bash
+superplane workspace apply --workspace WEB
+```
+
+## Automation runs
+
+An automation run is one execution of an automation. Open one to inspect its steps, output, and outcome. For a task-based automation, the [task history](/concepts/tasks/#automation-runs-on-each-stage) keeps the attempts together. Use its output to diagnose a failed command and its usage to see the model tokens, runner time, and estimated cost for that attempt.
+
+<div class="factory-stage-table">
+
+| Checkout review | What the automation run records | What the next person or agent learns |
+| --- | --- | --- |
+| First revision | The regression test fails. The agent records that the street and city remain but the postal code clears. | The implementation agent can focus the fix on the postal code. |
+| Revised fix | The same test passes. The agent updates the check on the same task. | The reviewer can inspect the passing result and compare it with the earlier attempt. |
+
+</div>
+
+## Stage progression
+
+Finishing an automation run and moving a task are separate decisions. **Auto-advance** controls what happens after the automations that run as part of a stage pass. With it enabled, the task moves to the next stage. With it disabled, the task waits for a person or an automation to move it explicitly.
+
+Automations triggered independently, such as the checkout review on a pull request update, can run while the task remains in place. Auto-advance does not wait for those automation runs. If a reviewer must see a passing checkout result before the task moves, leave auto-advance off and use the task check to make that decision.
+
+<figure class="sp-media-figure not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/custom-stages-editor.webp" alt="Stage configuration with Auto-advance turned off for Deploy to production." />
+  <figcaption>Set auto-advance per stage to choose where work continues automatically and where the task waits.</figcaption>
+</figure>
+
+See [Customize stages](/fundamentals/custom-stages/) for how to change the stage order, set auto-advance, or move a task from an automation.

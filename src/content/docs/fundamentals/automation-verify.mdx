@@ -9,7 +9,7 @@ The Verify automation decides whether an implementation is ready to move forward
 
 <figure class="sp-media-figure not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/automation-pr-feedback.png" alt="An Address PR feedback automation triggered by pull request comments and reviews, followed by an agent that applies the requested changes." />
-  <figcaption>Pull request comments and reviews can start a focused correction run.</figcaption>
+  <figcaption>Pull request comments and reviews can start an automation run for a focused correction.</figcaption>
 </figure>
 
 ## Start from the events your review process uses
@@ -26,9 +26,9 @@ Use an agent review when the requirement cannot be reduced to a command. Give it
 
 ## Send focused feedback to implementation
 
-A correction run needs the failed requirement and enough evidence to reproduce it. Include:
+An automation run that makes a correction needs the failed requirement and enough evidence to reproduce it. Include:
 
-- the check or review event that triggered the run
+- the check or review event that triggered the automation run
 - the relevant failure output or comment thread
 - the current pull request and branch
 - the original task boundary

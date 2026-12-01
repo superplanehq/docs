@@ -1,0 +1,119 @@
+---
+title: Tasks
+description: A task is one unit of work and the central context that automations, and the agents they start, read from and add to.
+---
+
+import { Icon } from "@astrojs/starlight/components";
+
+A task is one unit of work in a [workspace](/concepts/workspaces/) and the central context for everything that happens on it. [Automations](/concepts/automations/), and the [agents](/concepts/agents/) they start, operate on the task: each automation run reads what is already there and adds what it produces.
+
+Automation runs don't share memory with each other directly. The task is that memory. A later automation run can find the original request, the plan, and the pull request an earlier one linked, without anyone passing them along.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="/images/task-context.gif" alt="Automations read from a task and add a plan, a branch, a pull request, and a check to its context." width="1280" height="692" loading="lazy" />
+</figure>
+
+## What the task starts with
+
+The title and description set the outcome every automation run works toward. A title such as "Add a dark mode toggle to settings" names the change. The description can say where the change goes and what done looks like.
+
+You can create a task yourself or use an [intake](/intakes/overview/) to create it from an issue or event.
+
+<dl class="sp-glossary not-content">
+  <div>
+    <dt>Source</dt>
+    <dd>The issue or event an intake created the task from. Every automation run can trace the work back to the original request.</dd>
+  </div>
+  <div>
+    <dt>Stage</dt>
+    <dd>The column the task is in on the board shows where it is in your workflow. When the task moves, its context moves with it.</dd>
+  </div>
+  <div>
+    <dt>Owner</dt>
+    <dd>The person responsible for the task. Many automation runs can work on it while the same person stays responsible for the outcome.</dd>
+  </div>
+</dl>
+
+## What automation runs add to the task
+
+Each automation run leaves its results on the task, so the next one starts from them instead of from scratch. Ask an automation's agent to save anything a later automation run will need.
+
+### Artifacts
+
+An artifact is a piece of work saved on the task for later automation runs and for your team.
+
+<dl class="sp-glossary not-content">
+  <div>
+    <dt>Markdown note</dt>
+    <dd>A plan, reproduction steps, or findings. Give it a clear title, such as "Implementation plan", so a later automation run can find it.</dd>
+  </div>
+  <div>
+    <dt>Branch</dt>
+    <dd>A branch in a specific repository. A later automation run can find work in progress before a pull request exists.</dd>
+  </div>
+  <div>
+    <dt>Link</dt>
+    <dd>A URL outside SuperPlane, such as a deployment preview.</dd>
+  </div>
+  <div>
+    <dt>File</dt>
+    <dd>An image or video, such as a screenshot of the result or a recording of the steps to reproduce a bug.</dd>
+  </div>
+</dl>
+
+An artifact can have a key. Saving an artifact with the same key replaces the previous value, so an automation that updates a preview each time it runs keeps one current link on the task. See the [Agent tools reference](/integrations/agent-tools/) for how agents list, read, and save artifacts.
+
+### Pull requests
+
+A linked pull request connects the requested outcome to the proposed code change. A later automation run can find the repository, pull request number, and current state on the task, then compare the diff with the plan.
+
+One task can span several repositories, with one pull request per repository. If a change touches an API and the frontend that calls it, both pull requests belong to the same task.
+
+### Checks
+
+A check records a judgment about the task. It has a score and a summary of why. A planning check can say whether the request is clear enough to start. A review check can say whether the change meets an acceptance criterion.
+
+Checks on a pull request, such as correctness, security, and blast radius, add up to the task's merge confidence.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="/images/task-checks.webp" alt="A task card with its merge confidence broken down into correctness, performance, security, blast radius, and reversibility checks." width="1600" height="900" loading="lazy" />
+</figure>
+
+A later automation run can read the summary, open the linked pull request, and focus on what the check found. After the fix is updated, a review automation can test again and update the check.
+
+## Automation runs on each stage
+
+Each stage shows the automations that ran on the task and their automation runs. An automation can run more than once on the same task, for example after a failed check. Open an automation run to see its steps and output.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="/images/task-view.webp" alt="A task with its source request, the automation runs on each stage, and the artifacts and pull request they added." width="3200" height="1800" loading="lazy" />
+</figure>
+
+## Usage
+
+The task shows its cost and tokens, so you can see what the work took across all of its automation runs. When a task takes several attempts, check usage by automation run to see where the cost went. See [Costs and budgets](/billing/costs-budgets/).
+
+## Next steps
+
+<div class="help-grid not-content">
+  <a class="help-card brand-card--brass" href="/concepts/automations/">
+    <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Automations</strong>
+    <span>See how automations start agents that work on a task.</span>
+  </a>
+  <a class="help-card brand-card--teal" href="/concepts/agents/">
+    <span class="help-card__top"><Icon name="setting" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Agents</strong>
+    <span>See what every agent uses and where it runs.</span>
+  </a>
+  <a class="help-card brand-card--mist" href="/integrations/agent-tools/">
+    <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Agent tools reference</strong>
+    <span>See the tools agents use to read and update the task.</span>
+  </a>
+  <a class="help-card brand-card--graphite" href="/get-started/build-first-factory/">
+    <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Example project: update a Next.js app</strong>
+    <span>Follow one task from a GitHub issue to a reviewed pull request.</span>
+  </a>
+</div>

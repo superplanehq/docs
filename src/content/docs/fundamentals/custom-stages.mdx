@@ -21,7 +21,7 @@ Open your Factory board. Select the **Board view** gear and choose **Edit stages
 - To reorder stages, drag a stage by its handle. **Backlog** and **Done** stay at the start and end of the line.
 - To delete a stage, select its trash icon. Before you save, check which automations run in that stage.
 
-**Warning:** Saving a stage deletion deletes the automations that execute there and requests cancellation of their unfinished runs. Automations that execute in a stage you keep stay in the workspace.
+**Warning:** Saving a stage deletion deletes the automations that execute there and requests cancellation of their unfinished automation runs. Automations that execute in a stage you keep stay in the workspace.
 
 Select **Save changes**. Review the summary, then select **Save changes** again to confirm. The saved board changes for everyone who uses this line. Select **Discard** and confirm to leave the saved configuration as it was.
 
@@ -61,7 +61,7 @@ The move takes effect immediately. Put any checks or approvals that must pass be
 
 For example, add a **Deploy to production** stage between **Verify** and **Done**. Keep **Auto-advance** off in **Verify**. Configure an automation to move the task forward after the required checks and approvals pass.
 
-Turn off **Auto-advance** in **Deploy to production**. Use an automation in that stage to prepare the release. After the automation passes, the task stays in the stage while the deployment runs. Configure a **Webhook** automation in the same stage to move the task to **Done** when your deployment system reports success. A webhook run starts without a task. Use `--task` to pass the key of the waiting task from the deployment event.
+Turn off **Auto-advance** in **Deploy to production**. Use an automation in that stage to prepare the release. After the automation passes, the task stays in the stage while the deployment runs. Configure a **Webhook** automation in the same stage to move the task to **Done** when your deployment system reports success. An automation run that a webhook starts has no task. Use `--task` to pass the key of the waiting task from the deployment event.
 
 If **PR Closure** would close the task on merge before deployment succeeds, remove that automation from the Factory. Let the deployment webhook move the task to **Done** instead.
 

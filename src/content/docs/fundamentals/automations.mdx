@@ -19,7 +19,7 @@ This separation makes the workflow easier to inspect. A required check remains a
 | **Component** | Run one action in SuperPlane or a connected service |
 | **Agent** | Interpret context and produce an answer or software change |
 | **Connection** | Route a named result such as success, failure or approval to the next node |
-| **Run** | Inspect the inputs, outputs and path for one execution |
+| **Automation run** | Inspect the inputs, outputs and path for one execution |
 
 ## Edit an automation
 
@@ -59,7 +59,7 @@ Use these controls to keep usage proportionate to the work:
 - Use deterministic components for filters, status changes, routing and notifications.
 - Choose a model for the stage instead of using the most expensive model everywhere.
 - Limit concurrency where multiple tasks would compete for the same repository or environment.
-- Send focused test failures back to the agent instead of the full run history.
+- Send focused test failures back to the agent instead of the full automation run history.
 - Stop repeated attempts when the task needs access, clarification or approval.
 - Measure cost per completed result, not only cost per agent call.
 

@@ -1,13 +1,14 @@
 ---
-title: Learn how Superplane works
-description: Understand how SuperPlane imports tasks, runs agents and verifies their results.
+title: How SuperPlane works
+description: Follow a task from an incoming request to a change your team can review.
 ---
 
 import DocsImage from "../../../components/DocsImage.astro";
 
+import VideoPlayer from "../../../components/VideoPlayer.astro";
 import { Icon } from "@astrojs/starlight/components";
 
-SuperPlane connects your **development tickets**, **coding agents**, **source control**, **continuous integration (CI)** and **review process** into a software factory. Intake automations import matching tickets and record confidence scores. Factory lines then give agents a controlled path to execute approved tasks, apply configured checks and bring your team in when human judgment is needed.
+In SuperPlane, a task tracks one requested outcome. Its stage tells you where the work stands. An automation defines what happens there, and an automation run records what happened on a particular attempt. Here is how those pieces fit together when a GitHub issue reports a bug.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_factory_flow.png" alt="SuperPlane coordinating agents through a software factory workflow" />
@@ -15,7 +16,7 @@ SuperPlane connects your **development tickets**, **coding agents**, **source co
 
 ## 1. Import work from your existing tools
 
-SuperPlane connects to the tools where engineering work already lives. Connect a GitHub repository and issues can appear in the factory backlog without developers copying tasks into another system. You can also assign tasks through Jira, Sentry, Linear, Notion and so on.
+SuperPlane connects to the tools where engineering work already lives. Connect a GitHub repository and issues can appear in your backlog without developers copying tasks into another system. Other intake automations can create tasks from Jira, Linear, or Sentry.
 
 Each issue becomes a piece of work that SuperPlane tracks from intake through implementation and verification. Your existing tools remain part of the workflow. SuperPlane coordinates them and lets you use your preferred coding agent and model provider.
 
@@ -37,7 +38,7 @@ The assessment considers scope, available context and test coverage. It helps yo
 
 ## 3. Track task progress on one board
 
-See which tasks are waiting, in progress or complete. Each task moves through four stages:
+See which tasks are waiting, in progress or complete. The default board has four stages. You can [customize these stages](/fundamentals/custom-stages/) for your workspace.
 
 <div class="factory-stage-table">
 
@@ -46,7 +47,7 @@ See which tasks are waiting, in progress or complete. Each task moves through fo
 | **Backlog** | Tasks are assessed or waiting to start. |
 | **Implement** | An agent makes the code change. |
 | **Verify** | Status checks and pull request feedback are evaluated. |
-| **Done** | The task has completed the factory workflow. |
+| **Done** | The task has met your completion rules. |
 
 </div>
 
@@ -56,9 +57,9 @@ See which tasks are waiting, in progress or complete. Each task moves through fo
 
 ## 4. Configure agents for each stage
 
-When a task enters a stage, SuperPlane runs the agent with the model, instructions, tools and execution steps you define.
+When a task enters a stage, the automations for that stage start. Each automation starts the agent with its own prompt, instructions and model. The agent brings the repositories, setup steps and tools you configure once, so every automation run works from the same setup.
 
-Use SuperPlane’s built-in models or connect your own ChatGPT subscription to run Codex. Choose a different model for each stage to match the work it needs to do.
+Use SuperPlane’s built-in models or connect your own ChatGPT subscription to run Codex. Choose a different model for each automation to match the work it needs to do.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_models_steps.gif" alt="Configuring models and execution steps for a SuperPlane agent" />
@@ -66,7 +67,7 @@ Use SuperPlane’s built-in models or connect your own ChatGPT subscription to r
 
 ## 5. Verify changes and handle failures
 
-After implementation SuperPlane continues working on the result. The Verify stage handles failing status checks and pull request feedback. If something fails that feedback can return to the workflow for another attempt or otherwise you can merge the PR.
+The **Verify** stage handles status checks and pull request feedback. A verification automation can send the output of a failed check to the agent for another attempt. Review the updated change against the original task before merging.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_verification.gif?v=20261103-215257" alt="SuperPlane verifying a change and handling pull request feedback" />
@@ -74,7 +75,7 @@ After implementation SuperPlane continues working on the result. The Verify stag
 
 ## 6. Keep people in control of decisions
 
-SuperPlane does not remove developers from every decision. The factory continues automatically when the outcome is clear and stops when the next step requires judgment.
+Your automation can advance a task when its checks pass or pause it when the next step needs a person’s judgment.
 
 A person remains responsible for decisions such as accepting uncertain work, reviewing important changes or merging the final pull request.
 
@@ -82,18 +83,22 @@ A person remains responsible for decisions such as accepting uncertain work, rev
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_human_in_the_loop.png" alt="A person reviewing a decision in the SuperPlane workflow" />
 </figure>
 
-## Who benefits from SuperPlane?
+## Video walkthrough
+
+<VideoPlayer src="https://docs-assets.superplane.com/videos/demo_video_superplane.mp4" label="Watch a task move from Backlog to Done" caption="Follow a task through implementation, verification, and review." />
+
+## Who uses SuperPlane
 
 - **Developers:** Hand off routine fixes. Keep your focus on the hard problems.
-- **Engineering teams:** Turn ready backlog tasks into pull requests, with checks and run history attached.
+- **Engineering teams:** Turn ready backlog tasks into pull requests, with checks and automation run history attached.
 - **Platform teams:** Define the process once. Reuse agent settings and verification rules across repositories.
 
 ## Key terms
 
 <dl class="sp-glossary not-content">
   <div>
-    <dt>Software factory</dt>
-    <dd>The system that coordinates task intake, agent work, verification and human review.</dd>
+    <dt>Workspace</dt>
+    <dd>Where your team connects repositories and defines how work moves through stages.</dd>
   </div>
   <div>
     <dt>Intake</dt>
@@ -139,13 +144,13 @@ A person remains responsible for decisions such as accepting uncertain work, rev
   </a>
   <a class="help-card brand-card--teal" href="/get-started/build-first-factory/">
     <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
-    <strong>Build your first factory</strong>
-    <span>Bring in work and configure agents and automations.</span>
+    <strong>Example project: update a Next.js app</strong>
+    <span>Follow a homepage change from issue to reviewed pull request.</span>
   </a>
   <a class="help-card brand-card--mist" href="/fundamentals/how-a-software-factory-works/">
     <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
-    <strong>How a software factory works</strong>
-    <span>Understand the factory model and the controls your team defines.</span>
+    <strong>Tasks, agents, and automations</strong>
+    <span>Understand the task lifecycle and the controls your team defines.</span>
   </a>
   <a class="help-card brand-card--graphite" href="/use-cases/fix-github-issue/">
     <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>

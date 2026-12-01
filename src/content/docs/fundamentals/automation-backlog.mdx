@@ -30,14 +30,14 @@ The analysis agent should receive the task description and the repository contex
 - a confidence result with a brief reason
 - a recommendation to start or ask for clarification
 
-Avoid sending an entire repository or unrelated issue history into every scoring run. A smaller input reduces cost and makes the reason for the result easier to inspect.
+Avoid sending an entire repository or unrelated issue history into every automation run that scores a request. A smaller input reduces cost and makes the reason for the result easier to inspect.
 
 ## Route every result deliberately
 
 The example canvas uses separate routes after the agent:
 
 - **Passed:** Attach the analysis as a task artifact and report the confidence check.
-- **Failed:** Record the run error so the task shows why analysis did not finish.
+- **Failed:** Record the automation run error so the task shows why analysis did not finish.
 
 Add a human route when a low-confidence task needs a decision. A person can improve the source issue, narrow its scope or reject it before implementation spends model and machine usage.
 
@@ -53,6 +53,6 @@ Backlog analysis runs once for every matching request, so small choices multiply
 - Use a smaller model for classification when it produces a reliable structured result.
 - Limit the repository context to files and metadata needed for scoring.
 - Do not rerun analysis until the task or its context changes.
-- Record the reason for rejection so a person can fix the request without another exploratory run.
+- Record the reason for rejection so a person can fix the request without another exploratory automation run.
 
 Once the task is approved, [Implement automation](/fundamentals/automation-implement/) controls the code work.

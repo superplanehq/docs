@@ -1,0 +1,94 @@
+---
+title: Agents
+description: What a SuperPlane agent runs on, and the settings every automation run in a workspace shares.
+---
+
+import AgentToolIndex from "../../../components/AgentToolIndex.astro";
+import { Icon } from "@astrojs/starlight/components";
+
+An agent is a coding agent that SuperPlane runs in a sandbox. Every automation run in your workspace starts the agent from the same **Agent** settings: the setup steps, repositories, MCP servers, and skills it can use.
+
+Agents don't start on their own. An [automation](/concepts/automations/) starts each automation run and gives the agent its own prompts and instructions. The [task](/concepts/tasks/) is the shared memory between automation runs, so each agent picks up the context earlier ones left behind.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="/images/agent-diagram.png" alt="An agent runs on a sandbox and an LLM, and uses setup steps, repositories, MCP servers, skills, and built-in tools." width="1280" height="696" loading="lazy" />
+</figure>
+
+## Where each automation run happens
+
+Every automation run needs a place to work and a model to think with.
+
+<dl class="sp-glossary not-content">
+  <div>
+    <dt>Sandbox</dt>
+    <dd>Each automation run gets a fresh sandbox on a runner. Your repositories are checked out there, and the commands the agent runs, like tests, run there too. Use SuperPlane's cloud runners or bring your own.</dd>
+  </div>
+  <div>
+    <dt>LLM</dt>
+    <dd>The model that decides what the agent does next. SuperPlane is model and vendor agnostic: your workspace sets the model provider, either SuperPlane's models or your own key, and each automation picks the model. See <a href="/billing/model-sources/">model sources</a>.</dd>
+  </div>
+</dl>
+
+SuperPlane picks the harness, the program that runs the agent loop, from your model provider: OpenCode, Claude Code, or Codex.
+
+## What every automation run can use
+
+Open **Agent** in your workspace sidebar to set what every automation run can use. These settings apply to all automations in the workspace.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="/images/agent-page.png" alt="The Agent page with Setup steps, Repositories, MCP servers, and Skills." width="1366" height="1558" loading="lazy" />
+</figure>
+
+<dl class="sp-glossary not-content">
+  <div>
+    <dt>Setup steps</dt>
+    <dd>Shell commands that prepare the sandbox before the agent starts, one per line. For example, <code>npm ci</code> to install dependencies.</dd>
+  </div>
+  <div>
+    <dt>Repositories</dt>
+    <dd>The repositories the agent clones on each automation run, and the branch for each one. Tasks start from the <strong>Primary</strong> repository's branch, and pull requests target it. Give other repositories <strong>Read</strong> access for context, or <strong>Read &amp; Write</strong> access so the agent can change them and open a pull request.</dd>
+  </div>
+  <div>
+    <dt>MCP servers</dt>
+    <dd>External tools the agent can call during an automation run, connected through the Model Context Protocol (MCP). Choose which of each server's tools agents can use.</dd>
+  </div>
+  <div>
+    <dt>Skills</dt>
+    <dd>Procedures written as a <code>SKILL.md</code> file. Agents call a skill by its command, such as <code>/release-notes</code>. SuperPlane provides system skills. You can edit their instructions or restore the latest version.</dd>
+  </div>
+</dl>
+
+Instructions in your repositories still apply. Agents read `AGENTS.md`, `CLAUDE.md`, contribution guides, and `SKILL.md` files in the repositories they check out.
+
+### Built-in tools
+
+Every agent also gets SuperPlane's built-in tools. They let it read and update the task, open pull requests, and report checks and artifacts.
+
+<AgentToolIndex />
+
+For parameters and examples, see the [Agent tools reference](/integrations/agent-tools/).
+
+## Next steps
+
+<div class="help-grid not-content">
+  <a class="help-card brand-card--brass" href="/concepts/automations/">
+    <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Automations</strong>
+    <span>See how automations start agents and give them instructions.</span>
+  </a>
+  <a class="help-card brand-card--teal" href="/integrations/agent-tools/">
+    <span class="help-card__top"><Icon name="setting" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Agent tools reference</strong>
+    <span>See every built-in tool an agent can call during an automation run.</span>
+  </a>
+  <a class="help-card brand-card--mist" href="/billing/model-sources/">
+    <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Choose a model source</strong>
+    <span>Decide where your agents get their models.</span>
+  </a>
+  <a class="help-card brand-card--graphite" href="/fundamentals/automation-implement/">
+    <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Configure the Implement automation</strong>
+    <span>Set the steps an agent follows to prepare a pull request.</span>
+  </a>
+</div>

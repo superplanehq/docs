@@ -29,7 +29,7 @@ This separation matters. A change can be technically complete but still fail ver
 
 A task is the unit of work. It begins with a request from an issue tracker or another connected source and gathers context as it moves. The task can hold links, agent output, pull requests, checks, approvals and notes from the people involved.
 
-An automation defines what a stage does. A run is one execution of that automation for a particular task. This distinction is useful when debugging: the stage describes the policy while the run shows exactly what happened this time.
+An automation defines what a stage does. An automation run is one execution of that automation for a particular task. This distinction is useful when debugging: the stage describes the policy while the automation run shows exactly what happened this time.
 
 <div class="factory-execution-flow not-content" role="list" aria-label="Factory pipeline stages">
   <span role="listitem">Qualify the task</span>
@@ -40,13 +40,13 @@ An automation defines what a stage does. A run is one execution of that automati
 
 ## A pipeline should survive interruption
 
-Software work rarely runs in one uninterrupted session. An API can time out, a check can fail or an approval can take several hours. SuperPlane keeps the run state and the messages produced by each step so the workflow can continue from a known point. It does not need to reconstruct the process from chat history or ask an agent to remember what happened.
+Software work rarely runs in one uninterrupted session. An API can time out, a check can fail or an approval can take several hours. SuperPlane keeps the state of each automation run and the messages produced by each step so the workflow can continue from a known point. It does not need to reconstruct the process from chat history or ask an agent to remember what happened.
 
 Durability also makes retries safer. The Factory can return a failed check to the implementation stage with the relevant output attached. A person can review the same trail before approving a sensitive action. Both continue from recorded evidence.
 
 ## The board is the shared view
 
-The board shows where every task sits and whether it needs attention. Open the task to inspect its source, recent activity, attached artifacts and the run that moved it there.
+The board shows where every task sits and whether it needs attention. Open the task to inspect its source, recent activity, attached artifacts and the automation run that moved it there.
 
 <figure class="sp-media-figure not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/final_done.png" alt="A SuperPlane Factory board with Backlog, Implement, Verify and Done stages and completed tasks recorded in Done." />

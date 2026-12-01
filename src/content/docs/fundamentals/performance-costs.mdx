@@ -32,7 +32,7 @@ Review the affected tasks and their automation runs. Look for:
 
 - repeated agent attempts with unchanged context
 - a larger model used for task classification or summaries
-- prompts that include unrelated repository or run history
+- prompts that include unrelated repository history or past automation runs
 - long machine sessions before a failure is reported
 - verification loops caused by the same missing requirement
 - tasks that closed without an accepted result
@@ -43,7 +43,7 @@ The automation table can show which workflow has high average or total cost. The
 
 Start with workflow design before weakening model quality or tests.
 
-- Filter unsupported tasks before an agent runs.
+- Filter unsupported tasks before an automation starts the agent.
 - Match the model to the stage and task complexity.
 - Use deterministic components for routing, status changes and notifications.
 - Pass focused context between correction attempts.

@@ -10,7 +10,7 @@ A task is one unit of work in a [workspace](/concepts/workspaces/) and the centr
 Automation runs don't share memory with each other directly. The task is that memory. A later automation run can find the original request, the plan, and the pull request an earlier one linked, without anyone passing them along.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="/images/task-context.gif" alt="Automations read from a task and add a plan, a branch, a pull request, and a check to its context." width="1280" height="692" loading="lazy" />
+  <img src="https://docs-assets.superplane.com/images/task-context.gif" alt="Automations read from a task and add a plan, a branch, a pull request, and a check to its context." width="1280" height="692" loading="lazy" />
 </figure>
 
 ## What the task starts with
@@ -82,7 +82,7 @@ A check records a judgment about the task. It has a score and a summary of why. 
 Checks on a pull request, such as correctness, security, and blast radius, add up to the task's merge confidence.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="/images/task-checks.webp" alt="A task card with its merge confidence broken down into correctness, performance, security, blast radius, and reversibility checks." width="1600" height="900" loading="lazy" />
+  <img src="https://docs-assets.superplane.com/images/task-checks.webp" alt="A task card with its merge confidence broken down into correctness, performance, security, blast radius, and reversibility checks." width="1600" height="900" loading="lazy" />
 </figure>
 
 A later automation run can read the summary, open the linked pull request, and focus on what the check found. After the fix is updated, a review automation can test again and update the check.
@@ -92,7 +92,7 @@ A later automation run can read the summary, open the linked pull request, and f
 Each stage shows the automations that ran on the task and their automation runs. An automation can run more than once on the same task, for example after a failed check. Open an automation run to see its steps and output.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="/images/task-view.webp" alt="A task with its source request, the automation runs on each stage, and the artifacts and pull request they added." width="3200" height="1800" loading="lazy" />
+  <img src="https://docs-assets.superplane.com/images/task-view.webp" alt="A task with its source request, the automation runs on each stage, and the artifacts and pull request they added." width="3200" height="1800" loading="lazy" />
 </figure>
 
 ## Usage

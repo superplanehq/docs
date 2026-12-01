@@ -10,7 +10,7 @@ An automation is one job in your [workspace](/concepts/workspaces/). It starts a
 Each automation run works on a [task](/concepts/tasks/). It reads what earlier automation runs left there and adds what it produces, such as a check, an artifact, or a pull request.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="/images/automation-hero.gif" alt="A pull request update starts the Checkout review automation. Its Bash, Prompt, and Bash steps run in order, and the step settings panel shows each step's commands or prompt." width="1280" height="692" loading="lazy" />
+  <img src="https://docs-assets.superplane.com/images/automation-hero.gif" alt="A pull request update starts the Checkout review automation. Its Bash, Prompt, and Bash steps run in order, and the step settings panel shows each step's commands or prompt." width="1280" height="692" loading="lazy" />
 </figure>
 
 ## How automations work together
@@ -22,7 +22,7 @@ Automations never call each other. The [task](/concepts/tasks/) carries the work
 Moving the task is the handoff. When a task enters a stage, that stage's automations start. For example, an automation in **Implement** opens a pull request. When the task moves to **Verify**, automations there review each revision of that pull request. See [Moving work forward](#moving-work-forward) for when a task moves on.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="/images/automations-together.png" alt="A workspace with Backlog, Implement, Verify, and Done stages, each holding its automations. One task moves from stage to stage, and the automations in the active stage read the task and add to it." width="1280" height="616" loading="lazy" />
+  <img src="https://docs-assets.superplane.com/images/automations-together.png" alt="A workspace with Backlog, Implement, Verify, and Done stages, each holding its automations. One task moves from stage to stage, and the automations in the active stage read the task and add to it." width="1280" height="616" loading="lazy" />
 </figure>
 
 ## What starts an automation

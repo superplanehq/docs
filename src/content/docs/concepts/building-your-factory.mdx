@@ -1,0 +1,91 @@
+---
+title: Building your factory
+description: Design a workspace around your team's process, from intake to completion, and manage its stages and automations in Git.
+---
+
+import FactoryMap from "../../../components/FactoryMap.astro";
+import FactoryBoards from "../../../components/FactoryBoards.astro";
+
+A software factory is the process your team uses to turn incoming work into a result with the help of AI agents. SuperPlane is a framework for teams that want to build their own. It handles incoming events, runs agents in sandboxes, and keeps a record of each task across runs. Your team decides which work to accept, what each automation does, and where an engineer makes the call.
+
+## Two example factories
+
+Suppose a new release causes some payment requests to fail. The on-call team needs a diagnosis and an engineer to own the follow-up. The release team needs a fix that works in production. The same error can lead to two tasks with different definitions of **Done**.
+
+<FactoryBoards />
+
+The handoff between these teams can be a GitHub issue. The on-call engineer includes the failing request, the suspected cause, and a link to the investigation. When the release team accepts the issue, its implementation agent has a concrete failure to reproduce.
+
+## The SuperPlane stack
+
+You can build a software factory from a coding agent, CI jobs, and scripts. You then own the connections between them. When a pull request changes, which job should run? Where will the next agent find the failed check and the request that led to the change?
+
+SuperPlane gives you a framework for those connections. You supply the workflow and the tools your team already uses. SuperPlane starts jobs from events, prepares a sandbox for each run, and keeps the results with the work they belong to.
+
+<FactoryMap />
+
+Take the payment fix above. The release team can set up a review automation that runs the checkout tests whenever the pull request changes. If a test fails, the automation records a check on the task. The next agent can open the same task and find the original error, the pull request, and the reason the test failed.
+
+The team decides what that failure means. It might ask an agent to revise the fix or keep the task in **Verify** until an engineer reviews it. Either policy uses the same sandbox, event handling, and task history. Changing the review policy means changing the workflow your team owns.
+
+## Your factory as code
+
+The release team wants someone to confirm the payment fix in production before closing the task. Two YAML files capture that decision in Git.
+
+The workspace manifest defines the handoff. This entry in its `stages` list puts **Deploy** before **Done**. With `auto_advance: false`, finishing the checklist leaves the task in **Deploy** for the release owner.
+
+```yaml title=".superplane/main.yml · entry in stages, before Done"
+- id: deploy
+  name: Deploy
+  auto_advance: false
+  automations:
+    - id: prepare-release
+      uses: automations/prepare-release.yml
+```
+
+The `uses` path points to the automation file below. Its trigger starts a run when the task enters **Deploy**. Its prompt tells the agent what to leave for the release owner.
+
+```yaml title=".superplane/automations/prepare-release.yml"
+apiVersion: v2
+kind: Automation
+name: Prepare release
+triggers:
+  - uses: task_enters_stage
+steps:
+  - name: Prepare the checklist
+    prompt: |
+      Read the task and its linked pull request.
+      Attach a release checklist to the task. Include the failed
+      payment case and how to confirm the fix in production.
+```
+
+If the owner also needs the deployed version in the checklist, change the prompt. If another team needs a separate sign-off stage, change the manifest. You can review both files in one pull request. See [Workspace as code](/concepts/workspaces/#workspace-as-code) for how to preview and apply the change.
+
+## Set up your workspace
+
+For the release board, start with the repository you ship and the issue tracker your team already uses.
+
+1. **Choose a model provider.** In the workspace, open **Settings → Models**. Choose the provider your automations can use for Prompt steps.
+2. **Prepare the agent.** Under **Agent**, connect the application repository. Give it write access if the agent will open pull requests. Add the setup commands it needs to run the project's tests. Add tools or skills when a step needs them.
+3. **Choose incoming work.** In **Backlog**, add a GitHub issues intake for that repository. Select the `superplane` label if you want a maintainer to decide which issues enter the board.
+
+For the incident board, choose the relevant Sentry project as the source. Give the investigating agent read access to the code and the tools it needs to understand an error. See [Set up your workspace](/get-started/quickstart/) for the GitHub walkthrough.
+
+## Design your workflow
+
+Suppose the release team wants to display the deployed build number on its status page. Once the pull request merges, the code is ready to ship. The team still needs to confirm that production displays the expected number.
+
+Add **Deploy** immediately before **Done**. If your workspace uses **Pull request closure** to complete tasks on merge, remove that automation for this workflow. Configure the handoff from review so the approved task moves into **Deploy**. See [Customize stages](/fundamentals/custom-stages/) for stage settings and explicit moves.
+
+When the task enters **Deploy**, start a release-preparation automation. Give its agent the job of reading the task and linked pull request, then attaching a short release checklist. Your existing deployment system ships the change. Keep **Auto-advance** off in **Deploy** so the task waits there until the release owner checks production and moves it to **Done**.
+
+The incident team can use the same pattern at **Handoff**. Its automation can attach the suspected cause, evidence, and suggested next action. The on-call engineer decides whether the findings are sufficient to close the task.
+
+## Try one task
+
+Use an issue with an outcome you can check, such as “Show the deployed build number on the status page.”
+
+1. Add the intake label. Open the new task in **Backlog** and follow its source link back to the issue.
+2. Start the task. When the implementation agent opens a pull request, review it against the issue. After approval and merge, move the task into **Deploy**.
+3. Open the release-preparation run from the task. Read the attached checklist and confirm that the task stays in **Deploy** after the run succeeds.
+4. After deployment, open the production status page. Compare the displayed build number with the release you shipped. If they match, record the result and move the task to **Done**. If they differ, leave the task in **Deploy** with the finding for the next attempt.

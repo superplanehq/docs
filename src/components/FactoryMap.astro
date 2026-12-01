@@ -1,0 +1,47 @@
+<figure class="stack not-content" aria-label="The five parts of the SuperPlane stack">
+  <div class="workspace">
+    <div class="bar">
+      <a href="/concepts/workspaces/">Workspace</a>
+      <code>.superplane/main.yml</code>
+    </div>
+    <p>Define the stages on the board, the automations assigned to each stage, and where a person takes over.</p>
+    <dl>
+      <div>
+        <dt><a href="/concepts/automations/">Automations</a></dt>
+        <dd>Define a job in YAML. A trigger starts a run. Its steps can run Bash or ask an agent to do work. An intake is an automation that creates tasks.</dd>
+      </div>
+      <div>
+        <dt><a href="/concepts/agents/">Agent</a></dt>
+        <dd>The coding agent uses the model and harness for your provider. Give it repository access, skills, and external tools through MCP servers. Built-in tools let it update the task.</dd>
+      </div>
+      <div>
+        <dt><a href="/concepts/agents/#where-each-automation-run-happens">Sandbox</a></dt>
+        <dd>Each run gets a fresh environment on a cloud runner or your own runner. Your setup commands prepare it. Steps in the same run share its files.</dd>
+      </div>
+    </dl>
+  </div>
+  <div class="task">
+    <a href="/concepts/tasks/">Task</a>
+    <p>The unit of work and the shared memory across runs. It keeps the request, artifacts, pull requests, checks, run history, and cost together.</p>
+  </div>
+</figure>
+
+<style>
+  .stack { margin: 1.5rem 0; border: 1px solid #45524a; border-radius: .65rem; overflow: hidden; background: #131816; color: #c6cfc8; }
+  .workspace, .task { padding: 1rem 1.15rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; }
+  a { color: #edcc80; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; text-decoration-color: #8a7952; }
+  a:hover, a:focus-visible { color: #fff2be; }
+  code { color: #c6cfc8; font-size: .8rem; overflow-wrap: anywhere; }
+  p, dd { margin: .3rem 0 0; font-size: .92rem; line-height: 1.5; }
+  dl { margin: 1rem 0 0; padding-left: 1rem; border-left: 2px solid #52685f; }
+  dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .35rem .8rem; padding-block: .65rem; border-bottom: 1px solid #344038; }
+  dl > div:first-child { padding-top: 0; }
+  dl > div:last-child { padding-bottom: 0; border: 0; }
+  dt, dd { margin: 0; }
+  .task { border-top: 1px solid #45524a; background: #1d2824; }
+  .task a { color: #a0ddc8; text-decoration-color: #719c8d; }
+  @media (max-width: 42rem) {
+    dl > div { grid-template-columns: 1fr; }
+  }
+</style>

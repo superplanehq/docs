@@ -7,7 +7,7 @@ Use intakes to bring work from your existing tools into a Factory. Start with a 
 
 ## Choose a source
 
-For your first GitHub repository, follow the [Quickstart](/get-started/quickstart/). For other sources, use the integration components in a custom automation.
+For your first GitHub repository, follow the [Quickstart](/get-started/quickstart/). See [Intakes](/concepts/automations/#intakes) for the ways to bring work into your workspace.
 
 | Source | Reference |
 | --- | --- |

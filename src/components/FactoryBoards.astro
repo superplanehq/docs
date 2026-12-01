@@ -1,0 +1,50 @@
+---
+const boards = [
+  {
+    name: "Incident triage",
+    stages: [
+      ["Backlog", "Import the payment error from Sentry."],
+      ["Investigate", "An agent traces the error and records which requests fail."],
+      ["Handoff", "An engineer reviews the evidence and accepts the follow-up."],
+      ["Done", "The diagnosis and owner are on the task."],
+    ],
+  },
+  {
+    name: "Release delivery",
+    stages: [
+      ["Backlog", "Accept the issue with steps to reproduce the failed payment."],
+      ["Implement", "An agent reproduces the failure and opens a pull request."],
+      ["Verify", "Run the regression test. A reviewer approves the change."],
+      ["Deploy", "The release owner checks the failing case in production."],
+      ["Done", "The payment succeeds on the deployed version."],
+    ],
+  },
+];
+---
+<div class="boards not-content">
+  {boards.map(({ name, stages }) => (
+    <section aria-label={name}>
+      <h3>{name}</h3>
+      <ol>
+        {stages.map(([stage, outcome]) => (
+          <li><strong>{stage}</strong><span>{outcome}</span></li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<style>
+  .boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
+  section { --accent: #edcc80; background: #131816; border: 1px solid #39433d; border-radius: .65rem; overflow: hidden; }
+  section + section { --accent: #93d0c0; }
+  h3 { margin: 0; padding: .85rem 1rem; background: #1d2622; border-bottom: 1px solid #39433d; color: #f3f1e9; font-size: 1rem; }
+  ol { margin: 0; padding: .95rem 1rem; list-style: none; }
+  li { position: relative; display: grid; gap: .12rem; padding: 0 0 .8rem 1.1rem; line-height: 1.4; }
+  li::before { content: ""; position: absolute; top: .4rem; left: 0; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); }
+  li:not(:last-child)::after { content: ""; position: absolute; top: .9rem; bottom: -.28rem; left: .16rem; width: 1px; background: #45524a; }
+  li:last-child { padding-bottom: 0; }
+  strong { color: var(--accent); font-size: .88rem; }
+  span { color: #c6cfc8; font-size: .88rem; }
+  @media (max-width: 34rem) { .boards { grid-template-columns: 1fr; } }
+</style>

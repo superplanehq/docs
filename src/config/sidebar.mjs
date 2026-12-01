@@ -12,6 +12,7 @@ export const sidebar = [
   {
     label: "Concepts",
     items: [
+      { label: "Building your factory", slug: "concepts/building-your-factory", attrs: { class: "nav-box" } },
       { label: "Workspaces", slug: "concepts/workspaces", attrs: { class: "nav-workflow" } },
       { label: "Agents", slug: "concepts/agents", attrs: { class: "nav-code" } },
       { label: "Tasks", slug: "concepts/tasks", attrs: { class: "nav-check" } },

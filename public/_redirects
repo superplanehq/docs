@@ -123,8 +123,8 @@
 /components/octopus-deploy/ /components/octopusdeploy/ 301
 /components/teams /components/microsoftteams/ 301
 /components/teams/ /components/microsoftteams/ 301
-/concepts /concepts/workspaces/ 301
-/concepts/ /concepts/workspaces/ 301
+/concepts /concepts/building-your-factory/ 301
+/concepts/ /concepts/building-your-factory/ 301
 /concepts/access-control /get-started/legacy-docs/#security-and-organization-settings 301
 /concepts/access-control/ /get-started/legacy-docs/#security-and-organization-settings 301
 /concepts/agent /fundamentals/automations/#edit-an-automation 301
@@ -219,3 +219,5 @@
 /billing/bring-your-own-key/ /billing/model-sources/ 301
 /fundamentals/one-shot-engineering /fundamentals/how-a-software-factory-works/ 301
 /fundamentals/one-shot-engineering/ /fundamentals/how-a-software-factory-works/ 301
+/concepts/intakes /concepts/automations/#intakes 301
+/concepts/intakes/ /concepts/automations/#intakes 301

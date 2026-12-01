@@ -92,7 +92,7 @@ Okta fills **Sign-in redirect URIs** with `/authorization-code/callback`. Replac
 2. Enter a **Name**, such as `SuperPlane`. In **Supported account types**, select **Accounts in this organizational directory only**.
 3. In **Redirect URI**, select **Web** and paste the **Redirect URI** from SuperPlane. Click **Register**.
 4. Open **Authentication**. In **Web** > **Redirect URIs**, click **Add URI**, paste the **Post-logout redirect URI**, and click **Save**. Entra signs a person out only when the return URL is a registered redirect URI.
-5. Open **Token configuration**, click **Add optional claim**, select **ID** and **email**, and click **Add**. Accept the prompt that adds the Microsoft Graph `email` permission.
+5. Open **Token configuration**, click **Add optional claim**, select **ID**, select **email** and **xms_edov**, and click **Add**. Accept the prompt that adds the Microsoft Graph `email` permission.
 6. Open **Certificates & secrets** > **Client secrets** and click **New client secret**. Copy the **Value**, not the **Secret ID**. Entra shows the value only once.
 7. Open **Branding & properties** and paste the **Initiate login URI** in **Home page URL**. The SuperPlane tile in My Apps then starts the sign-in.
 
@@ -101,6 +101,8 @@ Okta fills **Sign-in redirect URIs** with `/authorization-code/callback`. Replac
 To limit access, open **Enterprise applications**, select the application, set **Assignment required?** to **Yes** in **Properties**, and add people or groups in **Users and groups**.
 
 SuperPlane uses the `oid` claim as the stable user ID with this preset. The `email` claim comes from the **Email** property of the user in Entra. A person without an email address cannot sign in.
+
+Entra does not send `email_verified`. The `xms_edov` claim is `true` when the tenant verified the domain of the email address. Without `xms_edov`, the first sign-in of each person fails.
 
 </TabItem>
 <TabItem label="Generic OIDC">
@@ -113,7 +115,7 @@ Create a confidential OIDC client, such as a Keycloak client with **Client authe
 - **Post-logout redirect URI:** the **Post-logout redirect URI** from SuperPlane.
 - **Initiate login URI**, if the provider supports it: the **Initiate login URI** from SuperPlane.
 
-The ID token must contain `sub`, `email` and `name`. SuperPlane uses `sub` as the stable user ID.
+The ID token must contain `sub`, `email`, `email_verified` and `name`. SuperPlane uses `sub` as the stable user ID. If the ID token has no `email`, SuperPlane reads `email` and `email_verified` from the UserInfo endpoint.
 
 </TabItem>
 </Tabs>
@@ -164,7 +166,7 @@ You cannot activate the connection before a test passes. After you activate it, 
 
 In **Provisioning**, **Create members on first sign-in** is on by default. A person with an email address on a verified domain becomes a member with the **Default role** when they first sign in. Turn it off to add members only through SCIM or invitations.
 
-SuperPlane links the sign-in to an existing SuperPlane account with the same email address only when the email domain is verified. The seat limit of the organization applies.
+The first sign-in of a person needs a verified email address from the identity provider: `email_verified` set to `true`, or `xms_edov` set to `true` for Microsoft Entra ID. Then SuperPlane links the sign-in to an existing SuperPlane account with the same email address, but only when the email domain is verified. Later sign-ins use the stable user ID. The seat limit of the organization applies.
 
 ### Connect SCIM
 
@@ -287,6 +289,7 @@ When the provider ends a session, SuperPlane ends the matching SuperPlane sessio
 | The identity provider reports that the `redirect_uri` is not valid. | Paste the **Redirect URI** from SuperPlane in the application. In Okta, remove the default `/authorization-code/callback` value. |
 | The test fails before the identity provider opens. | Check the **Issuer URL**. It must be the issuer in the discovery document. In Okta, do not use the `-admin` URL. |
 | "This email belongs to an existing account. Ask an administrator to verify the email domain." | Verify the email domain of that person. |
+| "Your identity provider did not confirm your email address. Ask your administrator to check the SSO setup." | In Entra, add the optional claim `xms_edov` to the ID token. In Okta and other providers, confirm that the person has a verified email address and that the ID token or UserInfo contains `email_verified`. The connection test shows the same message. |
 | "This organization has no seat for a new member." | Add seats or remove a member. |
 | "Single Sign-On is not licensed for a new member." | Ask the installation admin to turn on Single Sign-On for the organization. |
 | The identity provider reports "The SCIM token is not valid." | Create a token again. In Okta, enter `Bearer ` before the token in **API Token**. |

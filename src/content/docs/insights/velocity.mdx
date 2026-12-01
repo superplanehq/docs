@@ -1,0 +1,116 @@
+---
+title: Velocity
+description: Read delivery, task time, and cost for the work your workspace completed.
+---
+
+import DocsImage from "../../../components/DocsImage.astro";
+
+Velocity shows what a workspace delivered over a period: how many tasks closed, how long they took, and what they cost. Use it to see where your process needs attention, then open the tasks behind a number to find out why.
+
+<figure class="sp-media-figure not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/factory_performance.webp" alt="Velocity showing tasks closed, task waste, median cycle time, cost per task, and merged pull requests." />
+</figure>
+
+## Choose a period and repository
+
+Pick a period of **7**, **14**, or **30** days. Every number and chart covers that period, and the headline metrics compare it with the period before it. Read that comparison as a direction, not as a fixed baseline.
+
+The **Repository** filter narrows delivery and manual work to one repository. Tasks, task time, costs, and automations always cover the whole workspace.
+
+A new workspace may have only a few closed tasks. In that case, read the tasks themselves before drawing conclusions, since one failed task can dominate a small sample.
+
+## Headline metrics
+
+| Metric | What it tells you | What it doesn't tell you |
+| --- | --- | --- |
+| **Tasks closed** | How many tasks closed in the period | Whether every result was useful |
+| **Task waste** | The share of closed tasks that closed without a merge | Why the work failed, or whether it was worth trying |
+| **Median cycle time** | The middle time from task start to close | Where the time went |
+| **Cost per task** | Recorded spend per closed task | The value of the change, or charges from your own providers |
+
+Read the four together. More closed tasks can hide more waste. Lower cost is a poor trade if it causes more attempts. Faster automation runs can still leave tasks waiting for review.
+
+## Delivery
+
+The merged pull requests chart shows what reached your repositories. Group it to answer a specific question:
+
+- **Who created:** pull requests SuperPlane created next to pull requests people opened themselves.
+- **Outcome:** merged pull requests next to SuperPlane pull requests that closed without a merge.
+- **Intake source:** how the tasks behind merged pull requests reached the workspace. This grouping appears once an intake has produced a merge.
+
+These views describe the shape of delivery. They aren't a contest between people and agents. Manual work often includes larger changes, emergency fixes, or work outside what the workspace is set up for.
+
+## Task time
+
+Cycle time is the elapsed time for tasks that closed in the period. The median keeps one stalled task from pulling the headline the way an average would. Check how many tasks it's based on before you compare periods.
+
+<figure class="sp-media-figure not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/fsctory_performance_time.webp" alt="Task time showing median cycle time, time running, and time in Waiting across the period." />
+</figure>
+
+Cycle time splits into two parts, and each points to a different fix:
+
+- **Time running:** automation runs actively working on the task. If this is high, look for a long test suite, a broad task, a slow runner, or a slow external service.
+- **Time in Waiting:** review time or a pause before the next stage starts. It isn't agent time. If this is high, look for review delays, stages where a person decides, or tasks that need attention.
+
+When a period gets slower, open the tasks that closed on the slow days. Check whether one task waited much longer than the rest, whether a review or check came back for another attempt, and whether a pull request review stayed open.
+
+Don't remove a useful check just to shorten cycle time. Clarify incoming tasks, send focused failure output back to the agent, and ask a person before another attempt when the next step is a decision.
+
+## Cost
+
+Cost covers the spend recorded for tasks that closed in the period:
+
+- **Tokens:** model usage for SuperPlane-provided models.
+- **Compute:** runner time for automation runs.
+
+<figure class="sp-media-figure not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/factory_performance_cost.webp" alt="Costs showing total spend split between tokens and compute across the period." />
+</figure>
+
+Charges from your own model, cloud, or CI providers aren't included, so use their budgets alongside this view.
+
+Cost per task, by day, is the median spend of one closed task. It's more useful than the total when the number of tasks changes between periods. A higher value isn't automatically a problem, since the period may include broader tasks or stricter checks. When it rises, open the affected tasks and their automation runs. Look for repeated attempts with unchanged context, prompts that include unrelated history, long automation runs before a failure, and tasks that closed without a merge.
+
+For credits, spend limits, and billing, see [Costs and budgets](/billing/costs-budgets/).
+
+## People and automations
+
+<figure class="sp-media-figure not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/people_and_cost.webp" alt="People and Automations tables with merged pull requests, cycle time, automation runs, failures, duration, and cost." />
+</figure>
+
+The **People** table shows each workspace member's part in the period.
+
+| Column | What it shows |
+| --- | --- |
+| **Via SuperPlane** | Merged pull requests from SuperPlane tasks the member opened |
+| **Task waste** | The member's SuperPlane tasks that closed without a merge |
+| **Manual work** | Pull requests the member created without SuperPlane |
+| **Median cycle** | Median time from task start to close for the member's tasks |
+| **Costs** | Tracked model spend of the member's SuperPlane tasks |
+| **Merged PRs** | Via SuperPlane plus manual work |
+
+Manual work fills in after SuperPlane collects merges from your repositories. The table gives context, not a productivity score. It doesn't measure effort, difficulty, or code quality.
+
+The **Automations** table shows how each automation behaved in the period.
+
+| Column | What to look for |
+| --- | --- |
+| **Runs** | Whether the number of automation runs matches the tasks and events you expected |
+| **Failed** | Whether one automation has an unusual share of automation runs that ended with an error |
+| **Average duration** | Whether automation runs got slower after a change to the automation or an integration |
+| **Average cost** | Whether the model spend of one automation run went up |
+| **Total cost** | Which automation drives most of the workspace's model spend |
+
+Compare an automation with its own purpose and history. An automation that starts on every new issue runs far more often than one that starts on a single stage. When one looks wrong, open its recent automation runs and separate three cases:
+
+- **System failure:** a credential, provider, network call, or runner stopped the automation run.
+- **Task failure:** the automation run finished, but the result didn't pass its checks.
+- **Expected outcome:** the automation turned the work away by design.
+
+## Review it as a team
+
+Pick one improvement with a named owner, such as narrowing what an intake brings in, fixing a failing repository connection, or changing the prompt of one automation. Review the same numbers in the next period and open the tasks behind them before you call the change a success.
+
+Compare like with like. A documentation fix, a dependency upgrade, and a production repair have different checks, so mixing them can make a healthy workflow look slow or a risky one look efficient.

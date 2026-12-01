@@ -15,7 +15,13 @@ Automation runs don't share memory with each other directly. The task is that me
 
 ## What the task starts with
 
-The title and description set the outcome every automation run works toward. A title such as "Add a dark mode toggle to settings" names the change. The description can say where the change goes and what done looks like.
+The title and description set the outcome every automation run works toward. A title such as "Add a dark mode toggle to settings" names the change. A description that an automation run can finish without guessing covers:
+
+- **The problem:** what is wrong or missing today.
+- **The expected behavior:** what should be true after the change.
+- **The scope:** which part of the product or repository the change touches.
+- **The evidence:** the test, check, or observation that proves the result.
+- **The constraints:** anything the change must keep, such as compatibility or design rules.
 
 You can create a task yourself or use an [intake](/concepts/automations/#intakes) to create it from an issue or event.
 

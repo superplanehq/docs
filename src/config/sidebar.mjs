@@ -20,60 +20,15 @@ export const sidebar = [
     ],
   },
   {
-    label: "Software factory fundamentals",
+    label: "Guides",
     items: [
-      { label: "How a software factory works", slug: "fundamentals/how-a-software-factory-works", attrs: { class: "nav-workflow" } },
-      {
-        label: "The Factory pipeline",
-        collapsed: true,
-        items: [
-          { label: "Pipeline overview", slug: "fundamentals/factory-pipeline", attrs: { class: "nav-workflow" } },
-          { label: "Customize stages", slug: "fundamentals/custom-stages", attrs: { class: "nav-sliders" } },
-          { label: "Work intake and backlog", slug: "fundamentals/work-intake", attrs: { class: "nav-inbox" } },
-          {
-            label: "Intakes",
-            collapsed: true,
-            items: [
-              { label: "Intakes overview", slug: "intakes/overview", attrs: { class: "nav-book" } },
-              { label: "Source control and work intake", slug: "integrations/source-control", attrs: { class: "nav-inbox" } },
-              {
-                label: "Intake component references",
-                collapsed: true,
-                items: [
-                  { label: "GitHub", slug: "components/github", attrs: { class: "nav-box" } },
-                  { label: "Jira", slug: "components/jira", attrs: { class: "nav-box" } },
-                  { label: "Linear", slug: "components/linear", attrs: { class: "nav-box" } },
-                  { label: "Sentry", slug: "components/sentry", attrs: { class: "nav-box" } },
-                ],
-              },
-            ],
-          },
-          { label: "Implement", slug: "fundamentals/implement", attrs: { class: "nav-code" } },
-          { label: "Verify", slug: "fundamentals/verify", attrs: { class: "nav-check" } },
-          { label: "Done", slug: "fundamentals/done", attrs: { class: "nav-check" } },
-        ],
-      },
-      {
-        label: "Automations",
-        collapsed: true,
-        items: [
-          { label: "Automation overview", slug: "fundamentals/automations", attrs: { class: "nav-workflow" } },
-          { label: "Backlog automation", slug: "fundamentals/automation-backlog", attrs: { class: "nav-inbox" } },
-          { label: "Implement automation", slug: "fundamentals/automation-implement", attrs: { class: "nav-sliders" } },
-          { label: "Verify automation", slug: "fundamentals/automation-verify", attrs: { class: "nav-check" } },
-          { label: "Done automation", slug: "fundamentals/automation-done", attrs: { class: "nav-check" } },
-        ],
-      },
-      {
-        label: "Factory performance",
-        collapsed: true,
-        items: [
-          { label: "Performance overview", slug: "fundamentals/factory-performance", attrs: { class: "nav-activity" } },
-          { label: "Task time", slug: "fundamentals/performance-task-time", attrs: { class: "nav-activity" } },
-          { label: "Costs", slug: "fundamentals/performance-costs", attrs: { class: "nav-wallet" } },
-          { label: "People and automations", slug: "fundamentals/performance-people-automations", attrs: { class: "nav-users" } },
-        ],
-      },
+      { label: "Customize stages", slug: "guides/custom-stages", attrs: { class: "nav-sliders" } },
+    ],
+  },
+  {
+    label: "Insights",
+    items: [
+      { label: "Velocity", slug: "insights/velocity", attrs: { class: "nav-activity" } },
     ],
   },
   {

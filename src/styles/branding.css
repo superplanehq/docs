@@ -927,17 +927,6 @@
 }
 
 @layer starlight.user {
-  .sl-markdown-content a[href="/intakes/overview"] {
-    color: #d6b83c;
-    text-decoration-color: #d6b83c80;
-  }
-  .sl-markdown-content a[href="/intakes/overview"]:is(:hover, :focus-visible) {
-    color: #f3f3ea;
-    text-decoration-color: #d6b83c;
-  }
-}
-
-@layer starlight.user {
   .sp-glossary { margin: 1.5rem 0 2rem; }
   .sp-glossary > div {
     display: grid;

@@ -33,16 +33,16 @@ In Conductor, a workspace holds a checkout and agent sessions for a piece of wor
 | Conductor | SuperPlane | Notes |
 | --- | --- | --- |
 | Repository | [Repository](/get-started/quickstart/) | Connect your existing GitHub repository. |
-| Workspace | [Task](/fundamentals/factory-pipeline/) | Track each piece of work on the Factory board. |
+| Workspace | [Task](/concepts/tasks/) | Track each piece of work on the workspace board. |
 | Branch | Branch | Keep saved changes and branches in GitHub. |
 | Prompt and chat | [Task description](#5-create-your-first-superplane-task) | Summarize decisions and remaining work. |
 | Setup scripts | [Agent setup](#3-transfer-your-repository-setup) | Reuse setup commands from your repository. |
 | Conductor variables | Runner settings | Update paths, variables and ports for the runner. |
 | Environment files and secrets | Credentials | Reconnect services and supply required environment values. |
 | Agent logins | [Model source](#2-choose-your-model-source) | Use SuperPlane models, an API key or ChatGPT for Codex. |
-| GitHub or Linear issues | [Intakes](/intakes/overview/) | Import matching requests into Backlog. |
-| Create a pull request | [Implement](/fundamentals/implement/) | Create or update a pull request for the task. |
-| Checks and feedback | [Verify](/fundamentals/verify/) | Run required checks and address pull request feedback. |
+| GitHub or Linear issues | [Intakes](/concepts/automations/#intakes) | Import matching requests into Backlog. |
+| Create a pull request | [Implement](/concepts/automations/) | Create or update a pull request for the task. |
+| Checks and feedback | [Verify](/concepts/tasks/#checks) | Run required checks and address pull request feedback. |
 | Conductor Cloud | [Hosted app](https://app.superplane.com/) or [self-hosted](/self-hosting/overview/) | Use the hosted app or your own infrastructure. |
 | API access | [API](https://superplane.com/api/), [CLI](/cli/) and [MCP](/agents/mcp/) | Connect scripts, terminals and editors. |
 
@@ -133,7 +133,7 @@ Choose a focused issue that has not entered implementation, such as a small bug 
 - The commands or checks that confirm success.
 - Relevant decisions from your Conductor sessions and links to any saved work.
 
-Open **Backlog** and confirm that the intake has imported the issue with the right repository and context. Follow [Intakes](/intakes/overview/) if you need to review which requests enter the backlog.
+Open **Backlog** and confirm that the intake has imported the issue with the right repository and context. Follow [Intakes](/concepts/automations/#intakes) if you need to review which requests enter the backlog.
 
 Keep existing pull requests under review in GitHub while you test the first Factory task. A branch or pull request link gives the agent context; it does not select that branch for the new automation run. Confirm the repository and base branch before handing off unfinished work.
 
@@ -171,10 +171,10 @@ After the move, follow work through the Factory board and review the evidence at
 
 | Area | Conductor | SuperPlane |
 | --- | --- | --- |
-| Unit of work | A [workspace](https://www.conductor.build/docs/concepts/workflow) contains a branch, working files and agent sessions. | A [task](/fundamentals/factory-pipeline/) moves through Backlog, Implement, Verify and Done. |
-| Starting work | Create a workspace from a branch, issue or pull request. | [Intakes](/intakes/overview/) bring requests into Backlog. Review a task before starting it. |
+| Unit of work | A [workspace](https://www.conductor.build/docs/concepts/workflow) contains a branch, working files and agent sessions. | A [task](/concepts/tasks/) moves through Backlog, Implement, Verify and Done. |
+| Starting work | Create a workspace from a branch, issue or pull request. | [Intakes](/concepts/automations/#intakes) bring requests into Backlog. Review a task before starting it. |
 | Project setup | Local setup scripts, or a shared [Cloud Computer](https://www.conductor.build/docs/cloud/cloud-computer) with repository setup scripts. | Save setup commands per workspace in [Agent setup](#3-transfer-your-repository-setup). Tasks run on configured runners. |
-| Checks and review | Run tests and inspect changes through workspace tools and GitHub checks. | [Verify](/fundamentals/verify/) evaluates checks and pull request feedback, then returns failures to the agent for correction. Your team reviews the result. |
+| Checks and review | Run tests and inspect changes through workspace tools and GitHub checks. | [Verify](/concepts/tasks/#checks) evaluates checks and pull request feedback, then returns failures to the agent for correction. Your team reviews the result. |
 | Work history | Chats, diffs and branch state belong to the workspace. | The task record links the original request, automation runs, check results and pull request. |
 | Model access | Connect coding-agent accounts, subscriptions or API keys. | Choose a workspace [model source](#2-choose-your-model-source): SuperPlane models, a provider key or ChatGPT for Codex. |
 | Deployment | Use the local Mac app or Conductor Cloud. | Use the [hosted web app](https://app.superplane.com/) or [run SuperPlane on your infrastructure](/self-hosting/overview/). |

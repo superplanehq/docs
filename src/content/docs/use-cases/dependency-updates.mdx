@@ -15,7 +15,7 @@ Common dependencies include:
 - **Container images**
 - **Language runtimes**
 
-Before you start, connect your repository with the [Quickstart](/get-started/quickstart/) and review how the [factory workflow](/fundamentals/factory-pipeline/) uses continuous integration (CI) checks.
+Before you start, connect your repository with the [Quickstart](/get-started/quickstart/) and review how your [workspace](/concepts/workspaces/) uses continuous integration (CI) checks.
 
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
@@ -128,19 +128,19 @@ Use these four stages for a task like the `fast-uri` update:
 
 1. ### Intake
 
-   Create a GitHub issue naming one package, the exact target version and acceptance checks. Include the relevant release notes, allowed compatibility changes and stopping rules. Use an [intake](/intakes/overview/) to import the issue into **Backlog**. Confirm the repository and scope before selecting **Start**.
+   Create a GitHub issue naming one package, the exact target version and acceptance checks. Include the relevant release notes, allowed compatibility changes and stopping rules. Use an [intake](/concepts/automations/#intakes) to import the issue into **Backlog**. Confirm the repository and scope before selecting **Start**.
 
 2. ### Implement
 
-   Configure the [Implement automation](/fundamentals/implement/) to run the agent with the issue and repository instructions. Have the agent update the manifest and lockfile where needed, make only the permitted compatibility changes and create or update a pull request. In the `fast-uri` example, only the lockfile needed to change.
+   Configure the [automation](/concepts/automations/) in **Implement** to start the agent with the issue and repository instructions. Have the agent update the manifest and lockfile where needed, make only the permitted compatibility changes and create or update a pull request. In the `fast-uri` example, only the lockfile needed to change.
 
 3. ### Verify
 
-   Run the build, tests and relevant security checks configured for the repository. Use [Verify](/fundamentals/verify/) to evaluate their results and pull request feedback. Route a failing check's command and output back to the agent for another attempt, <span class="dependency-key-point">with a retry limit</span>. Pause for attention when credentials are missing, attempts are exhausted or the fix requires a broader scope decision.
+   Run the build, tests and relevant security checks configured for the repository. Use **Verify** to evaluate their results, recorded as [checks](/concepts/tasks/#checks) on the task, and pull request feedback. Route a failing check's command and output back to the agent for another attempt, <span class="dependency-key-point">with a retry limit</span>. Pause for attention when credentials are missing, attempts are exhausted or the fix requires a broader scope decision.
 
 4. ### Human review
 
-   Open the linked pull request and review its diff, version resolution, required checks and remaining findings. Merge when the <span class="dependency-key-point">checks and your team's review requirements are satisfied</span>. **Done** follows the factory's [configured completion rule](/fundamentals/done/).
+   Open the linked pull request and review its diff, version resolution, required checks and remaining findings. Merge when the <span class="dependency-key-point">checks and your team's review requirements are satisfied</span>. **Done** follows how your [workspace](/concepts/workspaces/) defines completion.
 
 </Steps>
 

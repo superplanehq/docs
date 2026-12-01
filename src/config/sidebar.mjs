@@ -128,6 +128,7 @@ export const sidebar = [
   {
     label: "Release notes",
     items: [
+      { label: "Changelog", link: "https://superplane.com/changelog/", attrs: { class: "nav-update" } },
       { label: "Latest release", slug: "release-notes/latest", attrs: { class: "nav-update" } },
       { label: "Product & Integration updates", slug: "release-notes/product-updates", attrs: { class: "nav-update" } },
     ],

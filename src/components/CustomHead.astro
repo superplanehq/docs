@@ -1,11 +1,35 @@
 ---
-const { head, entry } = Astro.locals.starlightRoute;
+import { docsBreadcrumbs, docsBreadcrumbSchema } from '../lib/breadcrumbs';
+const { head: generatedHead, entry, lastUpdated } = Astro.locals.starlightRoute;
 // Frontmatter descriptions remain the source of truth for agency-supplied copy.
-const description = entry.data.description || `${entry.data.title} reference and guides for SuperPlane Factory.`;
-const pageTitle = head.find((item) => item.tag === 'title')?.content || entry.data.title;
+const description = entry.data.seoDescription ?? entry.data.description ?? `${entry.data.title} reference and guides for SuperPlane Factory.`;
+const pageTitle = entry.data.seoTitle ?? entry.data.title;
+// Replace framework defaults so search and social copy use the exact page values.
+const titleKeys = ['og:title', 'twitter:title'];
+const descriptionKeys = ['description', 'og:description', 'twitter:description'];
+const head = generatedHead.filter((item) => item.tag !== 'title').map((item) => {
+  const key = item.attrs?.name ?? item.attrs?.property;
+  if (item.tag !== 'meta' || typeof key !== 'string') return item;
+  if (titleKeys.includes(key)) return { ...item, attrs: { ...item.attrs, content: pageTitle } };
+  if (descriptionKeys.includes(key)) return { ...item, attrs: { ...item.attrs, content: description } };
+  return item;
+});
 const canonical = new URL(Astro.url.pathname, Astro.site);
 canonical.pathname = `${canonical.pathname.replace(/\/+$/, '')}/`;
 const socialImage = new URL(entry.data.socialImage || 'https://superplane.com/og/superplane-brand-2026.png', Astro.site).href;
+const indexable = entry.slug !== '404';
+const breadcrumbs = docsBreadcrumbs(entry.slug, entry.data.title);
+const websiteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://docs.superplane.com/#website', name: 'SuperPlane documentation', url: 'https://docs.superplane.com/get-started/overview/', inLanguage: 'en' };
+const articleSchema = {
+  '@context': 'https://schema.org', '@type': 'TechArticle',
+  '@id': canonical.href + '#article', headline: entry.data.title,
+  description, url: canonical.href, mainEntityOfPage: canonical.href,
+  image: socialImage, inLanguage: 'en',
+  isPartOf: { '@id': websiteSchema['@id'] },
+  author: { '@type': 'Organization', name: 'SuperPlane', url: 'https://superplane.com/' },
+  publisher: { '@type': 'Organization', name: 'SuperPlane', url: 'https://superplane.com/' },
+  ...(lastUpdated ? { dateModified: lastUpdated.toISOString() } : {}),
+};
 const defaults = [
   { name: 'description', content: description },
   { property: 'og:title', content: pageTitle },
@@ -26,12 +50,16 @@ const missing = defaults.filter((attrs) => !head.some((item) => item.tag === 'me
 import PostHog from "./posthog.astro";
 ---
 
+<title>{pageTitle}</title>
 {
   head.map(({ tag: Tag, attrs, content }) => (
     <Tag {...attrs} set:html={content} />
   ))
 }
 {missing.map((attrs) => <meta {...attrs} />)}
+<script type="application/ld+json" set:html={JSON.stringify(websiteSchema).replace(/</g, '\\u003c')} />
+{indexable && <script type="application/ld+json" set:html={JSON.stringify(docsBreadcrumbSchema(breadcrumbs)).replace(/</g, '\\u003c')} />}
+{indexable && <script type="application/ld+json" set:html={JSON.stringify(articleSchema).replace(/</g, '\\u003c')} />}
 <meta name="theme-color" content="#08090a" />
 <link rel="describedby" href="/llms.txt" type="text/plain" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,0 +1,13 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/10i1MysKFDLY6n3-HvZItV_A2ZfOPM3i2i0qLXxOBDb4/edit?gid=2122247430#gid=2122247430",
+  "redirects": {
+    "/components/octopus-deploy/": "/components/octopusdeploy/",
+    "/components/teams/": "/components/microsoftteams/",
+    "/components/jfrog-artifactory/": "/components/jfrogartifactory/",
+    "/components/hetzner-cloud/": "/components/hetznercloud/",
+    "/components/azure/": "/components/microsoftazure/",
+    "/installation/cli": "/cli/",
+    "/get-started/": "/get-started/overview/"
+  },
+  "livePages": ["/components/"]
+}

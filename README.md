@@ -123,3 +123,18 @@ description: Approved description for this page.
 socialImage: https://superplane.com/og/superplane-brand-2026.png
 ---
 ```
+
+## Exact page titles and descriptions
+
+Set `seoTitle` and `seoDescription` in any docs page frontmatter when agency copy should differ from the visible title or introduction:
+
+```yaml
+---
+title: Visible page heading
+description: Visible page introduction.
+seoTitle: Exact search title
+seoDescription: Exact search description supplied for this page.
+---
+```
+
+These SEO fields are used verbatim in the HTML title, meta description, Open Graph and X card tags. No site-name suffix or length limit is applied. Without an SEO override, `title` and `description` are used unchanged. A generated description is used only when neither description field is supplied. Include any desired branding in the title itself.

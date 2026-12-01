@@ -41,24 +41,24 @@ Open **Agent** in your workspace sidebar to set what every automation run can us
 
 <dl class="sp-glossary not-content">
   <div>
-    <dt>Setup steps</dt>
+    <dt><a href="/agent-environment/setup-steps/">Setup steps</a></dt>
     <dd>Shell commands that prepare the sandbox before the agent starts, one per line. For example, <code>npm ci</code> to install dependencies.</dd>
   </div>
   <div>
-    <dt>Repositories</dt>
+    <dt><a href="/agent-environment/repositories/">Repositories</a></dt>
     <dd>The repositories the agent clones on each automation run, and the branch for each one. Tasks start from the <strong>Primary</strong> repository's branch, and pull requests target it. Give other repositories <strong>Read</strong> access for context, or <strong>Read &amp; Write</strong> access so the agent can change them and open a pull request.</dd>
   </div>
   <div>
-    <dt>MCP servers</dt>
+    <dt><a href="/agent-environment/mcp-servers/">MCP servers</a></dt>
     <dd>External tools the agent can call during an automation run, connected through the Model Context Protocol (MCP). Choose which of each server's tools agents can use.</dd>
   </div>
   <div>
-    <dt>Skills</dt>
+    <dt><a href="/agent-environment/skills/">Skills</a></dt>
     <dd>Procedures written as a <code>SKILL.md</code> file. Agents call a skill by its command, such as <code>/release-notes</code>. SuperPlane provides system skills. You can edit their instructions or restore the latest version.</dd>
   </div>
 </dl>
 
-Instructions in your repositories still apply. Agents read `AGENTS.md`, `CLAUDE.md`, contribution guides, and `SKILL.md` files in the repositories they check out.
+Bash steps can also use your organization's [secrets](/agent-environment/secrets/). Instructions in your repositories still apply. Agents read `AGENTS.md`, `CLAUDE.md`, contribution guides, and `SKILL.md` files in the repositories they check out.
 
 ### Built-in tools
 

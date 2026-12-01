@@ -22,14 +22,64 @@ export const sidebar = [
   {
     label: "Guides & reference",
     items: [
-      { label: "Customize stages", slug: "guides/custom-stages", attrs: { class: "nav-sliders" } },
-      { label: "Connect your repositories", slug: "integrations/source-control", attrs: { class: "nav-code" } },
-      { label: "Connect intake sources", slug: "guides/intake-sources", attrs: { class: "nav-inbox" } },
-      { label: "Velocity", slug: "insights/velocity", attrs: { class: "nav-activity" } },
-      { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
-      { label: "Install and connect the CLI", slug: "cli", attrs: { class: "nav-terminal" } },
-      { label: "Connect an MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
-    ],
+      {
+        label: "Workspaces",
+        collapsed: true,
+        items: [
+          { label: "Stages", slug: "workspaces/stages", attrs: { class: "nav-sliders" } },
+          { label: "Workspace as code", slug: "workspaces/workspace-as-code", attrs: { class: "nav-code" } },
+        ],
+      },
+      {
+        label: "Automations",
+        collapsed: true,
+        items: [
+          { label: "Triggers", slug: "automations/triggers", attrs: { class: "nav-workflow" } },
+          { label: "Steps", slug: "automations/steps", attrs: { class: "nav-terminal" } },
+          { label: "Schedules", slug: "automations/schedules", attrs: { class: "nav-update" } },
+          { label: "Webhooks", slug: "automations/webhooks", attrs: { class: "nav-inbox" } },
+        ],
+      },
+      {
+        label: "Agent environment",
+        collapsed: true,
+        items: [
+          { label: "Repositories", slug: "agent-environment/repositories", attrs: { class: "nav-code" } },
+          { label: "Setup steps", slug: "agent-environment/setup-steps", attrs: { class: "nav-terminal" } },
+          { label: "Skills", slug: "agent-environment/skills", attrs: { class: "nav-book" } },
+          { label: "MCP servers", slug: "agent-environment/mcp-servers", attrs: { class: "nav-server" } },
+          { label: "Secrets", slug: "agent-environment/secrets", attrs: { class: "nav-check" } },
+        ],
+      },
+      {
+        label: "Integrations",
+        collapsed: true,
+        items: [
+          { label: "Connect your repositories", slug: "integrations/source-control", attrs: { class: "nav-code" } },
+          { label: "Connect intake sources", slug: "guides/intake-sources", attrs: { class: "nav-inbox" } },
+        ],
+      },
+      {
+        label: "Models & spend",
+        collapsed: true,
+        items: [
+          { label: "Overview", slug: "billing/overview", attrs: { class: "nav-wallet" } },
+          { label: "Model sources", slug: "billing/model-sources", attrs: { class: "nav-sliders" } },
+          { label: "Models", slug: "billing/models", attrs: { class: "nav-sliders" } },
+          { label: "Bring your own subscription", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
+          { label: "Costs and budgets", slug: "billing/costs-budgets", attrs: { class: "nav-wallet" } },
+          { label: "Velocity", slug: "insights/velocity", attrs: { class: "nav-activity" } },
+        ],
+      },
+      {
+        label: "Reference",
+        collapsed: true,
+        items: [
+          { label: "CLI", slug: "cli", attrs: { class: "nav-terminal" } },
+          { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
+          { label: "MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
+        ],
+      },    ],
   },
   {
     label: "Use cases",
@@ -38,15 +88,6 @@ export const sidebar = [
       { label: "Fix a GitHub issue", slug: "use-cases/fix-github-issue", attrs: { class: "nav-issue" } },
       { label: "Update dependencies", slug: "use-cases/dependency-updates", attrs: { class: "nav-box" } },
       { label: "Make small code improvements", slug: "use-cases/small-code-improvements", attrs: { class: "nav-code" } },
-    ],
-  },
-  {
-    label: "Billing",
-    items: [
-      { label: "Overview", slug: "billing/overview", attrs: { class: "nav-wallet" } },
-      { label: "Costs and budgets", slug: "billing/costs-budgets", attrs: { class: "nav-wallet" } },
-      { label: "Model sources", slug: "billing/model-sources", attrs: { class: "nav-sliders" } },
-      { label: "Bring your own subscription", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
     ],
   },
   {

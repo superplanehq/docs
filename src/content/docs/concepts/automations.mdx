@@ -56,9 +56,7 @@ A trigger is the event that starts an automation run. It also decides whether th
   </div>
 </dl>
 
-In **Verify**, work follows the pull request, so automations there use **Pull request updated** instead of **Task enters stage**. Automations in a custom stage use **Task enters stage**, **Manual**, or **Webhook**.
-
-An automation can have more than one trigger, and each one starts an automation run on its own. Task triggers and a schedule can't share an automation, because one needs a task and the other runs without one.
+An automation can have more than one trigger, and each one starts an automation run on its own. See [Triggers](/automations/triggers/) for which triggers each stage can use.
 
 ## What an automation runs
 
@@ -75,30 +73,11 @@ An automation is a list of steps. They run in order, in one sandbox, so a later 
   </div>
 </dl>
 
-Any step can set its own working directory. If a step fails, the automation run stops and fails. Use only Bash steps, only Prompt steps, or mix them.
+If a step fails, the automation run stops and fails. Use only Bash steps, only Prompt steps, or mix them. See [Steps](/automations/steps/).
 
 ## What each automation sets for its agent
 
-Every agent starts from the workspace's [Agent settings](/concepts/agents/): repositories, setup steps, MCP servers, and skills. Each automation then sets how the agent works on this job.
-
-<dl class="sp-glossary not-content">
-  <div>
-    <dt>Model</dt>
-    <dd>Any model your workspace's model provider offers. Pick a stronger model for implementation and a lighter one for routine checks.</dd>
-  </div>
-  <div>
-    <dt>Thinking level</dt>
-    <dd>How much reasoning the model does before it acts.</dd>
-  </div>
-  <div>
-    <dt>Timeout</dt>
-    <dd>How long one automation run can take. The default is one hour, and the maximum is 24 hours.</dd>
-  </div>
-  <div>
-    <dt>Skip checkout or setup</dt>
-    <dd>Start without cloning the repositories or running setup steps, for jobs that don't need the code.</dd>
-  </div>
-</dl>
+Every agent starts from the workspace's [Agent settings](/concepts/agents/): repositories, setup steps, MCP servers, and skills. Each automation then sets how the agent works on this job: its model and thinking level, how long an automation run can take, and whether to skip the checkout or the setup steps. Pick a stronger model for implementation and a lighter one for routine checks. See [Automation settings](/automations/steps/#automation-settings).
 
 ## What an automation run adds to the task
 
@@ -145,30 +124,15 @@ The first step saves the status instead of failing, so the agent can still expla
 
 ## Automations as code
 
-Each automation is a YAML file in `.superplane/automations/`. The workspace manifest, `.superplane/main.yml`, places it in a stage:
-
-```yaml
-- id: checkout-review
-  name: Checkout review
-  uses: automations/checkout-review.yaml
-```
-
-Review changes to automations in a pull request, like any other code. Then use the [SuperPlane CLI](/cli/) to preview and apply them:
-
-```bash
-superplane workspace plan --workspace WEB
-superplane workspace apply --workspace WEB
-```
-
-The plan shows every change to stages and automations, including removals. See [Workspaces](/concepts/workspaces/#workspace-as-code) for the manifest.
+Each automation is a YAML file in `.superplane/automations/`, and the workspace manifest places it in a stage. Review changes to automations in a pull request, like any other code, then plan and apply them with the SuperPlane CLI. See [Workspace as code](/workspaces/workspace-as-code/).
 
 ## Intakes
 
 An intake is any automation that creates tasks. It's how work enters your workspace. You can build one in three ways:
 
 - **From a source.** Start the automation from new items in GitHub issues, Linear, Jira, Sentry, Dependabot, or Datadog, and turn each one into a task. When you set one up, it can also import the newest open items, so **Backlog** doesn't start empty.
-- **From the workspace webhook.** Start a custom automation with the **Webhook** trigger. Any tool that can send a request can then create tasks, and the agent reads the request body.
-- **On a schedule.** Let the agent look for work, such as a daily sweep for flaky tests, and create a task for each one it finds.
+- **From a webhook.** Start a custom automation with a [webhook](/automations/webhooks/). Any tool that can send a request can then create tasks, and the agent reads the request body.
+- **On a [schedule](/automations/schedules/).** Let the agent look for work, such as a daily sweep for flaky tests, and create a task for each one it finds.
 
 An agent creates a task with the `create_task` tool, and a Bash step with `superplane task create`. Both take a title, a description, and an optional link to the source item. If a task that isn't closed already has that link, you get that task back instead of a duplicate.
 
@@ -182,7 +146,7 @@ An automation run is one execution of an automation. It records each step's outp
 
 Finishing an automation run and moving the task are separate. With **auto-advance** on, the task moves to the next stage after the stage's automations pass. With it off, the task waits until a person or an automation moves it.
 
-Automations started by a pull request update don't hold up auto-advance. If a task must not move before a check passes, turn auto-advance off and move the task when the check passes. See [Customize stages](/guides/custom-stages/).
+Automations started by a pull request update don't hold up auto-advance. If a task must not move before a check passes, turn auto-advance off and move the task when the check passes. See [Stages](/workspaces/stages/).
 
 ## Next steps
 

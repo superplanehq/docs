@@ -225,8 +225,10 @@
 /fundamentals/how-a-software-factory-works/ /concepts/building-your-factory/ 301
 /fundamentals/factory-pipeline /concepts/workspaces/ 301
 /fundamentals/factory-pipeline/ /concepts/workspaces/ 301
-/fundamentals/custom-stages /guides/custom-stages/ 301
-/fundamentals/custom-stages/ /guides/custom-stages/ 301
+/fundamentals/custom-stages /workspaces/stages/ 301
+/fundamentals/custom-stages/ /workspaces/stages/ 301
+/guides/custom-stages /workspaces/stages/ 301
+/guides/custom-stages/ /workspaces/stages/ 301
 /fundamentals/work-intake /concepts/tasks/#what-the-task-starts-with 301
 /fundamentals/work-intake/ /concepts/tasks/#what-the-task-starts-with 301
 /fundamentals/implement /concepts/automations/ 301

@@ -1,0 +1,22 @@
+---
+import { docsBreadcrumbs } from '../lib/breadcrumbs';
+const { entry } = Astro.locals.starlightRoute;
+const items = docsBreadcrumbs(entry.slug, entry.data.title);
+---
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb">
+  <ol>{items.map((item,index) => (
+    <li>
+      {index > 0 && <span class="docs-breadcrumbs__separator" aria-hidden="true">→</span>}
+      {index === items.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.href}>{item.name}</a>}
+    </li>
+  ))}</ol>
+</nav>
+<style>
+  .docs-breadcrumbs { color:#a9ab9f; font:10px/1.7 'Roboto Mono',monospace; letter-spacing:.04em; margin-bottom:14px; }
+  ol { display:flex; flex-wrap:wrap; gap:4px 10px; list-style:none; margin:0; padding:0; }
+  li { display:flex; align-items:baseline; gap:10px; min-width:0; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:#f2b400; text-decoration:underline; }
+  [aria-current] { color:#e2cf57; overflow-wrap:anywhere; }
+  .docs-breadcrumbs__separator { color:#697570; }
+</style>

@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:redirects": "node scripts/check-redirects.mjs",
-    "test:seo": "node scripts/check-seo.mjs"
+    "test:seo": "node scripts/check-seo.mjs && node scripts/check-meta-copy.mjs",
+    "test:structured-data": "node scripts/check-structured-data.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.37.4",

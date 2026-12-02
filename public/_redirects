@@ -125,8 +125,8 @@
 /components/teams/ /components/microsoftteams/ 301
 /concepts /concepts/building-your-factory/ 301
 /concepts/ /concepts/building-your-factory/ 301
-/concepts/access-control /get-started/overview/ 301
-/concepts/access-control/ /get-started/overview/ 301
+/concepts/access-control /organization/roles-and-groups/ 301
+/concepts/access-control/ /organization/roles-and-groups/ 301
 /concepts/agent /concepts/agents/ 301
 /concepts/agent/ /concepts/agents/ 301
 /concepts/api-reference https://superplane.com/api/ 301
@@ -167,8 +167,8 @@
 /concepts/runs/ /concepts/automations/ 301
 /concepts/secrets /concepts/workspaces/#workspace-settings 301
 /concepts/secrets/ /concepts/workspaces/#workspace-settings 301
-/concepts/service-accounts /get-started/overview/ 301
-/concepts/service-accounts/ /get-started/overview/ 301
+/concepts/service-accounts /organization/api-keys/ 301
+/concepts/service-accounts/ /organization/api-keys/ 301
 /concepts/sharing-apps /concepts/workspaces/ 301
 /concepts/sharing-apps/ /concepts/workspaces/ 301
 /concepts/superplane-apps /concepts/workspaces/ 301
@@ -205,10 +205,10 @@
 /installation/single-host/hetzner/ /self-hosting/single-vm/ 301
 /installation/single-host/linode /self-hosting/single-vm/ 301
 /installation/single-host/linode/ /self-hosting/single-vm/ 301
-/security/access-control /get-started/overview/ 301
-/security/access-control/ /get-started/overview/ 301
-/security/api-keys /cli/#authenticate-with-an-api-token 301
-/security/api-keys/ /cli/#authenticate-with-an-api-token 301
+/security/access-control /organization/roles-and-groups/ 301
+/security/access-control/ /organization/roles-and-groups/ 301
+/security/api-keys /organization/api-keys/ 301
+/security/api-keys/ /organization/api-keys/ 301
 /security/authentication /agents/mcp/ 301
 /security/authentication/ /agents/mcp/ 301
 /security/secrets /concepts/workspaces/#workspace-settings 301
@@ -263,6 +263,8 @@
 /intakes/overview/ /concepts/automations/#intakes 301
 /integrations/ci-cd /concepts/automations/ 301
 /integrations/ci-cd/ /concepts/automations/ 301
+/integrations/single-sign-on /organization/single-sign-on/ 301
+/integrations/single-sign-on/ /organization/single-sign-on/ 301
 /integrations/observability /guides/intake-sources/ 301
 /integrations/observability/ /guides/intake-sources/ 301
 /integrations/cloud-infrastructure /concepts/agents/ 301

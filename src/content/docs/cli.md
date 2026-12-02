@@ -26,7 +26,7 @@ Windows is not supported by the npm distribution. See [the CLI distribution inst
 
 ## Authenticate with an API token
 
-Obtain an API token for the organization you intend to use. Set the installation URL and token in your shell; replace `your_access_token_here` with your token:
+Obtain an API token for the organization you intend to use. For scripts and CI, create an [API key](/organization/api-keys/). For your own terminal, create a [personal API token](/organization/api-keys/#personal-api-tokens). Set the installation URL and token in your shell; replace `your_access_token_here` with your token:
 
 ```bash
 export SUPERPLANE_URL=https://app.superplane.com

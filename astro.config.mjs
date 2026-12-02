@@ -23,6 +23,7 @@ export default defineConfig({
     "/concepts": "/concepts/building-your-factory/",
     "/concepts/intakes": "/concepts/automations/#intakes",
     "/integrations/ci-cd": "/concepts/automations/",
+    "/integrations/single-sign-on": "/organization/single-sign-on/",
     "/integrations/observability": "/guides/intake-sources/",
     "/integrations/cloud-infrastructure": "/concepts/agents/",
     "/integrations/custom-integrations": "/concepts/automations/",

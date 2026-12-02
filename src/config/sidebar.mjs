@@ -60,6 +60,16 @@ export const sidebar = [
         ],
       },
       {
+        label: "Organization",
+        collapsed: true,
+        items: [
+          { label: "Members", slug: "organization/members", attrs: { class: "nav-users" } },
+          { label: "Roles and groups", slug: "organization/roles-and-groups", attrs: { class: "nav-check" } },
+          { label: "API keys", slug: "organization/api-keys", attrs: { class: "nav-terminal" } },
+          { label: "Single Sign-On", slug: "organization/single-sign-on", attrs: { class: "nav-server" } },
+        ],
+      },
+      {
         label: "Models & spend",
         collapsed: true,
         items: [

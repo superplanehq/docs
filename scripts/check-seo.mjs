@@ -66,7 +66,7 @@ for (const file of htmlFiles(dist)) {
 }
 assert(expected.size > 0, 'No indexable docs pages found');
 assert.deepEqual(sitemap, expected, 'Sitemap must contain every indexable page and no other URLs');
-for (const prefix of ['fundamentals/', 'billing/', 'agents/', 'cli/', 'use-cases/']) {
+for (const prefix of ['concepts/', 'workspaces/', 'automations/', 'agent-environment/', 'billing/', 'agents/', 'cli/', 'use-cases/']) {
   assert([...sitemap].some((url) => url.startsWith(`${origin}/${prefix}`)), `Missing docs section: ${prefix}`);
 }
 const redirects = read('_redirects').split(/\r?\n/).filter((line) => line && !line.startsWith('#'));

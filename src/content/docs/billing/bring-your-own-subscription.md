@@ -27,7 +27,7 @@ You can connect your ChatGPT account once per organization and use it in every w
 5. Click **Open ChatGPT** and enter the code.
 6. Wait until ChatGPT is connected.
 
-The usage card shows the last snapshot SuperPlane saved at sign-in or during a Codex run.
+The usage card shows the last snapshot SuperPlane saved at sign-in or during an automation run that uses Codex.
 
 ## Select ChatGPT for the workspace
 
@@ -70,7 +70,7 @@ When the owner has no ChatGPT connection, choose another owner or ask that perso
 
 ## What you pay
 
-The task owner's ChatGPT subscription covers Codex model use, subject to that account's limits. SuperPlane records the run and charges sandbox time separately through your organization's credits. See [Costs and budgets](/billing/costs-budgets/).
+The task owner's ChatGPT subscription covers Codex model use, subject to that account's limits. SuperPlane records the automation run and charges sandbox time separately through your organization's credits. See [Costs and budgets](/billing/costs-budgets/).
 
 ## Related pages
 

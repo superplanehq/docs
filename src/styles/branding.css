@@ -351,35 +351,6 @@
   }
 }
 
-/* Website-style section buttons retain native accordion and keyboard behavior. */
-@layer starlight.user {
-  .sidebar-content .top-level > li + li { margin-top: 12px; }
-  .sidebar-content .top-level > li > details > summary {
-    position: relative; isolation: isolate; overflow: hidden;
-    min-height: 44px; margin-top: 0; padding: 12px 14px;
-    align-items: center; gap: 12px;
-    background: #08090a !important; border: 1px solid #353939;
-    border-radius: 6px; box-shadow: none;
-    transition: border-color .2s ease, color .2s ease;
-  }
-  .sidebar-content .top-level > li > details > summary :is(.group-label,.large) {
-    color: #f3f3ea; font: 400 11px/1.5 var(--sl-font-mono);
-    letter-spacing: .04em; text-transform: uppercase;
-  }
-  .sidebar-content .top-level > li > details > summary .caret {
-    color: #f3f3ea; width: 16px; height: 16px; margin-top: 0;
-  }
-  .sidebar-content .top-level > li > details[open] > summary { border-color: #69776e; }
-  .sidebar-content .top-level > li > details > summary:is(:hover,:focus-visible) {
-    background: #08090a !important;
-    color: #f3f3ea !important;
-  }
-  .sidebar-content .top-level > li > details > summary:is(:hover,:focus-visible) :is(.group-label,.large,.caret) {
-    color: #f3f3ea !important;
-  }
-  .sidebar-content .top-level > li > details > ul { padding-block: 8px 4px; }
-}
-
 /* Header follows the website's logo and rounded navigation group. */
 @layer starlight.user {
   .brand-header .brand-brand { flex: 0 0 auto; }
@@ -610,35 +581,6 @@
   }
 }
 
-/* Quiet teal navigation with a sage selection outline for nested pages. */
-@layer starlight.user {
-  .sidebar-content ul ul li a {
-    border: 1px solid transparent !important; border-radius: 6px;
-    margin-block: 2px; margin-inline: 8px; width: calc(100% - 16px);
-    padding: 6px 10px;
-    background: transparent !important; box-shadow: none;
-    transform: none !important;
-    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-  }
-  .sidebar-content ul ul li a:not([aria-current='page']):is(:hover,:focus-visible) {
-    background: #87ae9d14 !important; border-color: transparent !important;
-    color: #f3f3ea !important; box-shadow: none;
-  }
-  .sidebar-content ul ul li a[aria-current='page'],
-  .sidebar-content ul ul li a[aria-current='page']:hover {
-    background: #87ae9d26 !important; border-color: transparent !important;
-    color: #f3f3ea !important; box-shadow: none;
-  }
-  .sidebar-content ul ul li a:focus-visible { outline-color: #87ae9d !important; outline-offset: 2px; }
-}
-
-@layer starlight.user {
-  .sidebar-content ul ul li a,
-  .sidebar-content ul ul li a[aria-current='page'] {
-    border-radius: 8px !important;
-  }
-}
-
 /* Separate the page introduction from the article at the reading width. */
 @layer starlight.user {
   .brand-title::after {
@@ -730,7 +672,7 @@
 }
 
 @layer starlight.user {
-  .sl-markdown-content :is(#what-superplane-does, #what-you-can-do-with-superplane, #how-a-factory-differs-from-an-interactive-coding-agent, #need-help-share-in-the-community) {
+  .sl-markdown-content :is(#what-superplane-does, .overview-capabilities h3, #how-a-factory-differs-from-an-interactive-coding-agent, #need-help-share-in-the-community) {
     font-family: "Instrument Sans", sans-serif;
     letter-spacing: -0.02em;
     font-size: 28px !important;
@@ -738,7 +680,7 @@
     line-height: 1.35;
   }
   @media(max-width:49.999rem) {
-    .sl-markdown-content :is(#what-superplane-does, #what-you-can-do-with-superplane, #how-a-factory-differs-from-an-interactive-coding-agent, #need-help-share-in-the-community) {
+    .sl-markdown-content :is(#what-superplane-does, .overview-capabilities h3, #how-a-factory-differs-from-an-interactive-coding-agent, #need-help-share-in-the-community) {
       font-size: 24px !important;
     }
   }
@@ -746,7 +688,7 @@
 
 /* Capability labels use the brand yellow accent. */
 @layer starlight.user {
-  .sl-markdown-content .sl-heading-wrapper:has(> #what-you-can-do-with-superplane) + ul strong {
+  .sl-markdown-content .overview-capabilities li > strong {
     color: #d6b83c;
   }
 }
@@ -985,17 +927,6 @@
 }
 
 @layer starlight.user {
-  .sl-markdown-content a[href="/intakes/overview"] {
-    color: #d6b83c;
-    text-decoration-color: #d6b83c80;
-  }
-  .sl-markdown-content a[href="/intakes/overview"]:is(:hover, :focus-visible) {
-    color: #f3f3ea;
-    text-decoration-color: #d6b83c;
-  }
-}
-
-@layer starlight.user {
   .sp-glossary { margin: 1.5rem 0 2rem; }
   .sp-glossary > div {
     display: grid;
@@ -1133,36 +1064,6 @@
 @layer starlight.user {
   .sl-markdown-content .factory-task-overview > ol strong {
     color: #d6b83c;
-  }
-}
-
-/* Align nested accordion labels with sibling links at every sidebar level. */
-@layer starlight.user {
-  .sidebar-content .top-level ul > li > details > summary {
-    margin: 2px 8px;
-    width: calc(100% - 16px);
-    padding: 6px 10px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    align-items: center;
-    gap: 8px;
-    line-height: 1.5;
-  }
-  .sidebar-content .top-level ul > li > details > summary :is(.group-label, .large) {
-    font-family: var(--sl-font);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: #c7cbc5;
-  }
-  .sidebar-content .top-level ul > li > details > summary .caret {
-    width: 16px;
-    height: 16px;
-    margin-top: 0;
-  }
-  .sidebar-content .top-level ul > li > details > ul {
-    margin-inline-start: 14px;
-    padding-block: 2px 4px;
   }
 }
 
@@ -1549,5 +1450,39 @@
     .sl-markdown-content:has(.factory-concepts-intro) .sl-heading-wrapper > h2 {
       font-size: 24px !important;
     }
+  }
+}
+
+
+@layer starlight.user {
+  .workspace-workflows {
+    margin: 1.5rem 0;
+    scroll-margin-top: calc(var(--sl-nav-height) + 2rem);
+  }
+  .workspace-workflows__diagram {
+    padding: clamp(.5rem, 1.8vw, .9rem);
+    border-radius: 12px;
+    background: linear-gradient(125deg, #f1d6a5, #d99b59 20%, #d9d9c7 55%, #477e7e 85%, #205454);
+  }
+  .workspace-workflows .workspace-workflows__diagram pre.mermaid {
+    margin: 0 !important;
+    padding: .8rem .35rem !important;
+    border: 0 !important;
+    border-radius: 7px;
+    background: #161819 !important;
+    text-align: center;
+  }
+  .workspace-workflows pre.mermaid svg {
+    display: block;
+    width: min(100%, 28rem);
+    height: auto;
+    margin-inline: auto;
+    font-family: var(--sl-font);
+  }
+  .workspace-workflows figcaption {
+    margin-top: .65rem;
+    color: var(--sl-color-gray-2);
+    font-size: .875rem;
+    line-height: 1.5;
   }
 }

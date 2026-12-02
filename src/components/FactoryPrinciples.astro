@@ -1,0 +1,29 @@
+---
+const principles = [
+  { label: "Open source", text: "Built on an Apache 2.0 open source engine.", href: "/open-source/why-open-source/" },
+  { label: "Any model", text: "Use SuperPlane's models or your own provider key.", href: "/billing/model-sources/" },
+  { label: "Your runners", text: "Run in SuperPlane's cloud, self-host it, or bring your own runners.", href: "/self-hosting/overview/" },
+  { label: "In Git", text: "Your workspace and automations live in your repository.", href: "/concepts/workspaces/#workspace-as-code" },
+];
+---
+<ul class="principles not-content" aria-label="SuperPlane principles">
+  {principles.map(({ label, text, href }) => (
+    <li>
+      <a href={href}>
+        <span class="label">{label}</span>
+        <span class="text">{text}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+  li { margin: 0; }
+  a { display: grid; align-content: start; gap: .55rem; height: 100%; box-sizing: border-box; padding: 1rem; background: #242425; border: 1px solid #3a3a3c; border-top: 2px solid #b09532; border-radius: .65rem; text-decoration: none; transition: border-color .2s; }
+  a:hover, a:focus-visible { border-color: #b09532; }
+  .label { color: #b09532; font: 500 .72rem var(--sl-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .text { color: #e4e4da; font-size: .9rem; line-height: 1.45; }
+  @media (max-width: 50rem) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 26rem) { .principles { grid-template-columns: 1fr; } }
+</style>

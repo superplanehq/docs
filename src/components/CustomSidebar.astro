@@ -1,0 +1,24 @@
+---
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import '../styles/sidebar.css';
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<SidebarPersister>
+  <div class="docs-nav">
+    {sidebar.map((entry) => entry.type === 'group' ? (
+      <section>
+        <h2>{entry.label}</h2>
+        <SidebarSublist sublist={entry.entries} nested />
+      </section>
+    ) : (
+      <SidebarSublist sublist={[entry]} nested />
+    ))}
+  </div>
+</SidebarPersister>
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>

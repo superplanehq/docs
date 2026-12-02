@@ -1,13 +1,13 @@
 ---
 title: Agent tools
-description: Manage tasks, owners, checks and artifacts from agent prompts or runner Bash steps.
+description: Manage tasks, owners, checks, artifacts and pull requests from agent prompts or runner Bash steps.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-Use SuperPlane tools in your automations to manage tasks, owners, checks and artifacts. Describe the result in an agent prompt, or call `superplane task` from a runner Bash step. The agent receives tool descriptions through Model Context Protocol (MCP) and selects the tools it needs.
+Use SuperPlane tools in your automations to manage tasks, owners, checks, artifacts and pull requests. Describe the result in an agent prompt, or call `superplane task` from a runner Bash step. The agent receives tool descriptions through Model Context Protocol (MCP) and selects the tools it needs.
 
-SuperPlane supplies each run's credentials and adds the Bash command to its `PATH`. Changes apply to the current task; task queries and creation use its workspace. Check queries accept an explicit task. Both interfaces use the same permissions.
+SuperPlane supplies the credentials for each automation run and adds the Bash command to its `PATH`. Changes apply to the current task; task queries and creation use its workspace. Check queries accept an explicit task. Both interfaces use the same permissions.
 
 Select **Prompt (MCP)** or **Bash** in any example to switch all examples on this page.
 
@@ -51,6 +51,49 @@ Repeat `--state` to query multiple states, for example `--state draft --state op
 
 </details>
 
+<span id="get_task"></span>
+
+### Get a task
+
+Find one task in the current workspace by its key, a pull request, a commit or its origin link.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Find the task for https://github.com/acme/web/pull/42.
+Summarize its description and its linked pull requests.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task get --pull-request https://github.com/acme/web/pull/42
+```
+
+To select the task another way, use `--task`, `--number` with `--repository`, `--commit` or `--origin`.
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>get_task</code></summary>
+
+**Input:** exactly one of:
+
+- **task**: A task id, number or key, for example `SP-42`.
+- **pull_request**: A pull request URL.
+- **number**: A pull request number. Add **repository** (`owner/name`) to pick one repository.
+- **commit**: A commit SHA from one of the task's pull requests.
+- **origin**: The origin link passed to `create_task`. Returns the newest task with that link, preferring one that is not closed.
+
+**Output:** **id**, **key**, **title**, **description**, **state**, **url**, **origin** and **pull_requests**. Each pull request has **repository**, **number**, **url**, **state** and **head_sha**. An open task also has **stage**, **next_stage** and **previous_stage**.
+
+A selector that matches more than one task fails and lists the matching task keys.
+
+</details>
+
 <span id="create_task"></span>
 
 ### Create a task
@@ -84,8 +127,9 @@ superplane task create \
 
 - **title** (required): Up to 256 characters.
 - **description** (optional): Up to 20000 characters.
+- **origin** (optional): An http or https link to the source item, such as an issue or alert. If a task that is not closed already has this origin, SuperPlane returns it instead of creating another.
 
-**Output:** The new task with **id**, **key**, **title**, **state** and **url**.
+**Output:** The task with **id**, **key**, **title**, **state**, **url**, **origin** and **created** (`false` when the task already existed).
 
 </details>
 
@@ -93,7 +137,7 @@ superplane task create \
 
 ### Move a task to another stage
 
-Move the current open task to a chosen stage or the next stage on its line. Movement takes effect immediately, without waiting for unfinished source-stage work to pass. SuperPlane removes superseded queued work, requests cancellation of other unfinished source runs, and starts or queues destination automations under existing execution limits.
+Move the current open task to a chosen stage or the next stage on its line. Movement takes effect immediately, without waiting for unfinished source-stage work to pass. SuperPlane removes superseded queued work, requests cancellation of other unfinished automation runs in the source stage, and starts or queues destination automations under existing execution limits.
 
 Use the stage's stable key, not its display name. Destinations must belong to the line recorded when this task started, including custom stages, `backlog` and `done`. Next-stage movement follows that recorded order, even if you edit the line later.
 
@@ -135,9 +179,9 @@ Use exactly one of `--column` or `--next` per command.
 
 Moving to `backlog` ends the active line traversal and returns the task to `draft`; use the existing **Start** action to start it again. Moving to `done` closes the task as completed. Choosing the current stage leaves its work unchanged. Empty destinations follow their existing auto-advance setting, so the returned destination can be a later stage.
 
-Movement requires a task-linked execution or merge-check run with `tasks:move` permission and an active line traversal. Planning and schedule runs cannot move tasks. Existing destination prerequisites still apply, including execution ownership, model access and the default branch required by Implement.
+Movement requires a task-linked execution or merge-check automation run with `tasks:move` permission and an active line traversal. Planning and schedule automation runs cannot move tasks. Existing destination prerequisites still apply, including execution ownership, model access and the default branch required by Implement.
 
-The calling run can receive the response, but loses permission to move or automatically advance the traversal after a successful change. Another movement request from that superseded run fails, even if the task later returns to its original stage. Task and execution history remain available.
+The calling automation run can receive the response, but loses permission to move or automatically advance the traversal after a successful change. Another movement request from it fails, even if the task later returns to its original stage. Task and execution history remain available.
 
 <details>
 <summary>Tool reference: <code>move_task</code></summary>
@@ -149,7 +193,7 @@ The calling run can receive the response, but loses permission to move or automa
 
 **Output:** The task with **id**, **key**, **title**, **state**, **url** and **result** when set, plus **from_column**, **column** (the resulting stage key) and **changed**. A current-stage request returns **changed** as `false`.
 
-Missing or conflicting inputs, unknown destinations and a missing successor fail. Tasks without current line context, superseded runs, closed or archived tasks, and runs without movement permission cannot move. A contention error says `Task stage is changing. Retry the request`; retry only if that run still controls the current stage.
+Missing or conflicting inputs, unknown destinations and a missing successor fail. Tasks without current line context, closed or archived tasks, and automation runs that are superseded or lack movement permission cannot move. A contention error says `Task stage is changing. Retry the request`; retry only if the calling automation run still controls the current stage.
 
 </details>
 
@@ -157,7 +201,7 @@ Missing or conflicting inputs, unknown destinations and a missing successor fail
 
 ### Close a task
 
-Close the current task and stop its other runs.
+Close the current task and stop its other automation runs.
 
 <Tabs syncKey="agent-tool-interface">
   <TabItem label="Prompt (MCP)">
@@ -222,6 +266,43 @@ superplane task members
 **Input:** none.
 
 **Output:** **members**, sorted by name. Each member has **user_id**, **name**, **email**, **github_login**, **roles** (for example `Owner`) and **open_tasks** (the draft and open tasks that the person owns in the workspace).
+
+</details>
+
+<span id="suggest_task_owner"></span>
+
+### Suggest an owner
+
+Rank the members who recently changed the code this task affects.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Find who recently changed pkg/payments and suggest an owner for this task.
+Explain the suggestion in one sentence.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task owner suggest --path pkg/payments
+```
+
+Repeat `--path` to rank several paths, most specific first.
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>suggest_task_owner</code></summary>
+
+**Input:**
+
+- **paths** (optional): Up to 10 repository-relative files or directories, most specific first, for example `pkg/payments`.
+
+**Output:** **members** with their name, roles, GitHub login and **open_tasks**, the task's current **owners**, and **code_owners**: members ranked by their recent commits on the paths. Only members with a linked GitHub account appear in **code_owners**.
 
 </details>
 
@@ -512,7 +593,7 @@ superplane task artifact add-link \
   --key staging
 ```
 
-The stable key replaces the previous staging artifact on later runs.
+The stable key replaces the previous staging artifact in later automation runs.
 
 To attach a Markdown note, read its body from a file:
 
@@ -593,9 +674,88 @@ To remove an artifact without a key, use `--name Staging`.
 
 </details>
 
+## Pull requests
+
+<span id="open_pull_request"></span>
+
+### Open a pull request
+
+Push the current branch of a workspace repository and open its pull request on the current task. If the branch already has an open pull request, SuperPlane updates its title and description.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Commit your changes on a new branch and open a pull request.
+Describe what changed and how you tested it.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task pr open \
+  --title "Keep the postal code on checkout" \
+  --body-file pr-body.md
+```
+
+To open a pull request in another workspace repository, add `--directory context/owner/name`.
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>open_pull_request</code></summary>
+
+**Input:**
+
+- **title** (required): Up to 256 characters.
+- **body** (optional): The description in Markdown. SuperPlane adds the task link and closing keywords.
+- **directory** (optional): `repo` for the primary repository (the default) or `context/<owner>/<name>` for another workspace repository.
+- **base** (optional): The base branch. The default is the task's base branch for `repo` and the repository's default branch for others.
+- **draft** (optional): `true` to open a draft. The workspace's draft setting also creates drafts. Updating a pull request keeps its draft state.
+
+**Output:** The pull request with **repository**, **number**, **url**, **title** and **state**. The Bash command prints the URL.
+
+The tool commits uncommitted changes first. A branch with no commits ahead of the base fails. Call it once for each repository you changed. Available in automation runs that work on a task.
+
+</details>
+
+<span id="list_pull_requests"></span>
+
+### List pull requests
+
+List the pull requests on the current task.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+List the pull requests on this task and report which ones are still open.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task pr list
+```
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>list_pull_requests</code></summary>
+
+**Input:** none.
+
+**Output:** **pull_requests**. Each pull request has **repository**, **number**, **url**, **title** and **state**.
+
+</details>
+
 ## Runner command details
 
-SuperPlane supplies `superplane task` inside the run environment. The separately installed SuperPlane CLI has different commands and does not expose all these tools.
+SuperPlane supplies `superplane task` inside the environment of each automation run. The separately installed SuperPlane CLI has different commands and does not expose all these tools.
 
 List the runner commands:
 
@@ -607,4 +767,4 @@ Most commands print JSON. Artifact creation commands print the link URL or artif
 
 ### Current limits
 
-The runner tools cannot filter tasks by column. Movement and owner assignment apply only to the current task, including when a run creates additional tasks.
+The runner tools cannot filter tasks by column. Movement and owner assignment apply only to the current task, including when an automation run creates additional tasks.

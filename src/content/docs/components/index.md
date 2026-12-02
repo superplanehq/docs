@@ -81,4 +81,4 @@ Workspace agents use one model source. See [Model sources](/billing/model-source
 
 - [LaunchDarkly](/components/launchdarkly/)
 
-Use [Custom integrations](/integrations/custom-integrations/) when a service does not have a dedicated provider component.
+Use the [Core](/components/core/) HTTP, GraphQL, Webhook and SSH components when a service does not have a dedicated provider component.

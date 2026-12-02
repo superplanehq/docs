@@ -1,0 +1,44 @@
+---
+title: Roles and groups
+description: Control what members and API keys can do with the three default roles, and add custom roles and groups on Enterprise.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+A role is a set of permissions. Every member and every API key has one role in the organization. The three default roles, Operator, Maintainer and Admin, are available to everyone. Custom roles and groups are Enterprise only.
+
+<Aside type="caution" title="Enterprise only">
+Custom roles and groups require a SuperPlane Enterprise license. On a self-hosted installation, an installation admin turns on **Custom roles** and **Groups** in the Enterprise features of the organization. The default roles need no license.
+</Aside>
+
+## Default roles
+
+Each role includes the permissions of the role before it.
+
+| Role | What it can do |
+| --- | --- |
+| Operator | View the organization, its members, roles, groups, API keys and workspaces. Create tasks and interact with them. Manage your own notification settings. |
+| Maintainer | Everything an Operator can do, plus create, change and delete workspaces and automations, integrations, and secrets. |
+| Admin | Everything a Maintainer can do, plus manage members, groups, roles and API keys, change organization settings and billing, set up Single Sign-On, and delete the organization. |
+
+The default roles can't be edited. The person who creates an organization is its first Admin and owner. New members get the Operator role unless you choose another when you [invite them](/organization/members/#invite-a-member).
+
+## Custom roles
+
+<Aside type="caution" title="Enterprise only">
+Custom roles require the Enterprise license described above.
+</Aside>
+
+Create a custom role when the default roles don't fit. Give it a name and a description, then select its permissions. Permissions are grouped by area: organization settings, people and groups, roles, workspaces, tasks, notifications, integrations and secrets. Each area separates viewing from creating, changing and deleting.
+
+Assign a custom role to a member in the same way as a default role. You can edit or delete a custom role later.
+
+[API keys](/organization/api-keys/) use only the default roles.
+
+## Groups
+
+<Aside type="caution" title="Enterprise only">
+Groups require the Enterprise license described above.
+</Aside>
+
+A group is a set of members that share a role. Create a group with a name and a role, then add members to it. Members of a group get the group's role in addition to their own, and their permissions add up. Removing a member from a group removes only that role.

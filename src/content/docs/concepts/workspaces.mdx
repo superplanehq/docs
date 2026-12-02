@@ -1,0 +1,101 @@
+---
+title: Workspaces
+description: Design how your team's work moves from Backlog to Done on one shared board.
+---
+
+import DocsImage from "../../../components/DocsImage.astro";
+import { Icon } from "@astrojs/starlight/components";
+
+A workspace is where your team decides how work gets done. It holds one board, the automations that run on each stage, and the settings your agents share. Every board starts in **Backlog** and ends in **Done**. Your team designs the stages in between.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="Workspace board with task cards arranged in Backlog, Implement, Verify, and Done." />
+  <figcaption>Each card is a task. Its column shows the stage the task has reached.</figcaption>
+</figure>
+
+## Design the stages between Backlog and Done
+
+Backlog is where tasks wait to start. Done is where they finish. Everything between them reflects how your team works. A team that writes specs first can add a **Spec** stage before implementation. A team that releases gradually can add **Deploy** and **Observe** stages after review.
+
+<figure id="workflow-examples" class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/images/workspace-boards.gif" width="1280" height="720" loading="lazy" alt="Four workspace boards: Default, Spec-driven, Plan-Build-Verify-Deploy-Observe, and Self-healing. Each starts in Backlog and ends in Done, with different stages and approval gates in between." />
+  <figcaption>Every workspace starts in Backlog and ends in Done. The stages in between reflect how your team works.</figcaption>
+</figure>
+
+A new workspace starts with two stages in between. In **Implement**, an automation starts an agent that changes the code and opens a pull request. In **Verify**, the task waits while your team reviews the pull request. Treat this as a starting point. [Add, rename, and reorder stages](/workspaces/stages/) when your process needs more steps.
+
+## 1. Bring work onto the board
+
+[Intakes](/concepts/automations/#intakes) decide which requests become tasks. By default, SuperPlane creates a task when someone adds the `superplane` label to a GitHub issue. You can also bring in work from Jira, Linear, or Sentry.
+
+Each task gets a number from the workspace key, such as `WEB-42`. The task keeps a link to its original request, so your team can trace every change back to where it started.
+
+## 2. Decide what happens at each stage
+
+[Automations](/concepts/automations/) define the work at each stage. Some start when a task enters the stage. Others start when something happens on the pull request, such as a new comment or a failing check.
+
+An automation can run deterministic steps, start an [agent](/concepts/agents/), or both. Agents only work when an automation starts them. Repositories, MCP servers, skills, and setup steps are set once under **Agent**. Each automation adds its prompts, model, and triggers, and records the automation run on the task card.
+
+## 3. Choose where a person decides
+
+When a stage's automations pass, the task can move to the next stage on its own or wait. Turn **Auto-advance** off on any stage where a person needs to approve the work. In a new workspace, tasks move through Implement on their own and wait in Verify for review.
+
+A person stays responsible for the decisions that matter, such as starting uncertain work or merging the final pull request.
+
+## Workspace as code
+
+You can keep a workspace's workflow in Git. Its manifest, `.superplane/main.yml`, defines the workspace name, the order of its stages, and which automations run in each stage. A pull request then shows exactly where you add a stage or change when work moves forward. Export the workspace, edit the files, and plan and apply the change with the SuperPlane CLI. See [Workspace as code](/workspaces/workspace-as-code/).
+
+## Workspace settings
+
+Open **Settings** in your workspace to manage what applies to the whole board.
+
+<dl class="sp-glossary not-content">
+  <div>
+    <dt>General</dt>
+    <dd>Set the workspace name, description, and key. The key is 2 to 5 uppercase letters and prefixes every task number, such as <code>WEB-42</code>. You can also delete the workspace here.</dd>
+  </div>
+  <div>
+    <dt>Models</dt>
+    <dd>Choose where agents get their models: SuperPlane models, your provider API key, or members' ChatGPT subscriptions for Codex. See <a href="/billing/model-sources/">Model sources</a>.</dd>
+  </div>
+  <div>
+    <dt>MCP Server</dt>
+    <dd>Connect an external client such as Cursor or Claude Code through the Model Context Protocol (MCP). All clients use one shared endpoint. During authorization, you choose which workspaces the client can access. See <a href="/agents/mcp/">Connect an MCP client</a>.</dd>
+  </div>
+  <div>
+    <dt>Webhooks</dt>
+    <dd>Receive events from external tools at a workspace webhook URL. Use a webhook as the trigger of an automation. See <a href="/automations/webhooks/">Webhooks</a>.</dd>
+  </div>
+  <div>
+    <dt>Usage</dt>
+    <dd>Review LLM tokens, VM seconds, and estimated spend, broken down by model and machine. Set a hosted spend limit for the workspace.</dd>
+  </div>
+</dl>
+
+Members, roles, API keys, integrations, secrets, and billing are organization settings. See [Members](/organization/members/), [Roles and groups](/organization/roles-and-groups/) and [API keys](/organization/api-keys/). Setup steps, repositories, MCP servers, and skills are under **Agent** in your workspace.
+
+## Next steps
+
+<div class="help-grid not-content">
+  <a class="help-card brand-card--brass" href="/get-started/quickstart/">
+    <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Set up your workspace</strong>
+    <span>Connect a repository, choose which issues to import, and open your board.</span>
+  </a>
+  <a class="help-card brand-card--teal" href="/workspaces/stages/">
+    <span class="help-card__top"><Icon name="setting" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Stages</strong>
+    <span>Add stages and choose where tasks wait for a decision.</span>
+  </a>
+  <a class="help-card brand-card--mist" href="/concepts/automations/">
+    <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Learn how automations work</strong>
+    <span>See how automations start agents and run each stage.</span>
+  </a>
+  <a class="help-card brand-card--graphite" href="/get-started/demo-project/">
+    <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Demo project</strong>
+    <span>Follow one task from a GitHub issue to a reviewed pull request.</span>
+  </a>
+</div>

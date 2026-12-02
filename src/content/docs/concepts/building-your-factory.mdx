@@ -1,0 +1,126 @@
+---
+title: Build your own software factory
+description: SuperPlane gives your team the building blocks of a software factory. You decide how work moves through it.
+---
+
+import { Icon } from "@astrojs/starlight/components";
+import FactoryMap from "../../../components/FactoryMap.astro";
+import FactoryBoards from "../../../components/FactoryBoards.astro";
+import FactoryPrinciples from "../../../components/FactoryPrinciples.astro";
+import FactorySplit from "../../../components/FactorySplit.astro";
+
+A software factory is how your team turns incoming work into shipped results with AI agents. Every team's process is different, so a fixed factory fits nobody for long. SuperPlane is a framework for building your own. You start from a proven stack, and your team defines the workflow on top of it. The definition stays yours, in your repository.
+
+## One error, two factories
+
+Suppose a new release makes some payment requests fail. The on-call team needs a diagnosis and an engineer who owns the follow-up. The release team needs a fix that works in production. The same error leads to two tasks with different definitions of **Done**.
+
+<FactoryBoards />
+
+Both boards are built from the same building blocks. Only the workflow differs.
+
+## Built on open foundations
+
+A factory sits under everything your team builds on it, so it shouldn't lock you in. SuperPlane keeps the choices that change over time in your hands.
+
+<FactoryPrinciples />
+
+## What you'd build yourself
+
+You can assemble a factory from a coding agent, CI jobs, and scripts. Then you own every connection between them. When a pull request changes, which job runs? Where does the next agent find the failed check and the request behind the change?
+
+### What SuperPlane gives you, what your team decides
+
+SuperPlane handles those connections, so your team can spend its time on the decisions that make the factory yours.
+
+<FactorySplit />
+
+## The SuperPlane stack
+
+<FactoryMap />
+
+**Workspace.** The workflow definition: the stages on the board, which automations run at each stage, and the LLM provider. See [Workspaces](/concepts/workspaces/).
+
+**Automations.** Each automation is one job. It starts an agent with its own prompts, or runs Bash steps. Intakes are the automations that create tasks, so they decide what work enters the factory. See [Automations](/concepts/automations/) and [Intakes](/concepts/automations/#intakes).
+
+**Agent.** The settings every automation run shares: repositories, setup steps, MCP servers, and skills. See [Agents](/concepts/agents/).
+
+**Sandbox.** Each automation run gets a fresh environment on SuperPlane's cloud runners or your own. See [Where each automation run happens](/concepts/agents/#where-each-automation-run-happens).
+
+**Task.** The unit of work and its shared memory. Every automation run reads from it and adds to it. See [Tasks](/concepts/tasks/).
+
+## How the pieces work together
+
+Follow the payment fix through the release board. An intake creates the task from the GitHub issue. In **Implement**, an automation starts the agent, which reproduces the failure and opens a pull request. In **Verify**, a review automation runs the regression test and records a failed check on the task.
+
+The next automation run opens the same task and finds the original error, the pull request, and the reason the test failed. The workspace decides which automation runs next, and an engineer decides when the fix is ready. See [How automations work together](/concepts/automations/#how-automations-work-together).
+
+## Where your team stays in control
+
+Agents do the routine work. The calls that need judgment stay with your team.
+
+<dl class="sp-glossary not-content">
+  <div>
+    <dt>Stages that wait</dt>
+    <dd>A stage can hold the task until an engineer moves it on, so a person approves the work before it goes further. See <a href="/concepts/workspaces/#3-choose-where-a-person-decides">Choose where a person decides</a>.</dd>
+  </div>
+  <div>
+    <dt>Checks</dt>
+    <dd>Checks on a pull request add up to the task's merge confidence, so the reviewer decides with evidence. See <a href="/concepts/tasks/#checks">Checks</a>.</dd>
+  </div>
+  <div>
+    <dt>Scoped access</dt>
+    <dd>Agents work with the repositories, MCP servers, and skills you set up for them, and with the access you grant. See <a href="/concepts/agents/">Agents</a>.</dd>
+  </div>
+  <div>
+    <dt>Spend limit</dt>
+    <dd>A hosted spend limit caps what the workspace spends. See <a href="/concepts/workspaces/#workspace-settings">Workspace settings</a>.</dd>
+  </div>
+</dl>
+
+## Start small, then grow
+
+You don't need to design the whole factory on day one. A new workspace starts with **Backlog**, **Implement**, **Verify**, and **Done**, and an intake for your issues. Add a stage when a team needs its own step, more intakes as work arrives from other tools, and a second board when another team joins.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/images/factory-growth.webp" alt="One factory in three steps. A starter board with one GitHub issues intake. The same board with a Deploy stage where an engineer signs off. The board with Sentry, webhook, and schedule intakes added, and a second incident board behind it." width="3200" height="1800" loading="lazy" />
+</figure>
+
+## Change the factory, not the stack
+
+When your process changes, you change one building block. The rest of the stack stays the same.
+
+| When your process changes | What you change |
+| --- | --- |
+| A team needs a sign-off before **Done** | Add a stage in the workspace |
+| Work should also come from Sentry or a webhook | Add an intake automation |
+| Reviews should check something new | Edit that automation's prompt or steps |
+| You switch LLM provider | Change the workspace setting |
+| Agents need another tool | Add an MCP server or skill to the agent |
+
+Your workspace and its automations are defined in Git, so each change is a pull request your team can review and roll back. See [Workspace as code](/workspaces/workspace-as-code/) and [Automations as code](/concepts/automations/#automations-as-code).
+
+## Next steps
+
+<div class="help-grid not-content">
+  <a class="help-card brand-card--brass" href="/concepts/workspaces/">
+    <span class="help-card__top"><Icon name="star" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Workspaces</strong>
+    <span>Define your stages and which automations run in each.</span>
+  </a>
+  <a class="help-card brand-card--teal" href="/concepts/automations/">
+    <span class="help-card__top"><Icon name="rocket" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Automations</strong>
+    <span>See what starts an automation and what it adds to the task.</span>
+  </a>
+  <a class="help-card brand-card--mist" href="/concepts/agents/">
+    <span class="help-card__top"><Icon name="setting" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Agents</strong>
+    <span>Set up what every automation run uses and where it runs.</span>
+  </a>
+  <a class="help-card brand-card--graphite" href="/concepts/tasks/">
+    <span class="help-card__top"><Icon name="open-book" size="1.5rem" /><Icon name="right-arrow" size="0.9rem" /></span>
+    <strong>Tasks</strong>
+    <span>See what a task holds and how automation runs add to it.</span>
+  </a>
+</div>

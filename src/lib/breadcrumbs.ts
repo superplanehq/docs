@@ -1,6 +1,7 @@
 export type Breadcrumb = { name: string; href: string };
 const home = '/get-started/overview/';
 const sections: Record<string, Breadcrumb> = {
+  concepts: { name: 'Concepts', href: '/concepts/building-your-factory/' },
   components: { name: 'Components', href: '/components/' },
   fundamentals: { name: 'Software factory fundamentals', href: '/fundamentals/how-a-software-factory-works/' },
   billing: { name: 'Billing', href: '/billing/overview/' },

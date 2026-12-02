@@ -1,0 +1,116 @@
+---
+title: Demo project
+description: "Try SuperPlane end to end: take a GitHub issue on a sample Next.js app to a verified, review-ready pull request, then merge and deploy it."
+head:
+  - tag: title
+    content: "SuperPlane Demo Project: From GitHub Issue to Merged Pull Request"
+---
+
+import DocsImage from "../../../components/DocsImage.astro";
+
+import { Aside, CardGrid, LinkCard, TabItem, Tabs } from "@astrojs/starlight/components";
+
+Try SuperPlane end to end on a sample Next.js app. You'll file a GitHub issue, let an agent implement it, check the pull request in your browser and merge it. Work in your own copy of the [demo repository](https://github.com/pixawna/SuperPlane_Demo), so every change is yours to review.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_three_steps.png" alt="Three steps: define GitHub issues, run them through SuperPlane, then merge and deploy the application" />
+</figure>
+
+By the end, your work will have followed this path:
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/superplane_task_flow.png" alt="Task flow from Backlog through implementation and verification to a review-ready pull request and Done, with failed checks returning for another attempt" />
+</figure>
+
+## What you’ll do
+
+<div class="factory-task-overview">
+
+Choose a focused improvement for the demo homepage:
+
+1. **Update the text:** Introduce the SuperPlane demo in place of the default Next.js instructions.
+2. **Fix dark mode:** Make text readable and give the page and content area distinct background colors.
+3. **Fit buttons on mobile:** Keep buttons from overflowing on narrow screens.
+4. **Highlight keyboard focus:** Show a visible outline when users tab to a link.
+
+Create one GitHub issue per change. The walkthrough below uses the mobile button layout.
+
+</div>
+
+## 1. Prepare your copy of the repository
+
+Make your own copy of the [demo repository](https://github.com/pixawna/SuperPlane_Demo) and enable **Issues** if needed. Create an issue titled **Make the home page CTAs fit narrow screens**. Ask the agent to keep both buttons visible at a 320-pixel viewport width without horizontal scrolling and preserve their desktop layout. If the buttons already fit in your copy, choose another of the improvements above and give it a specific acceptance check.
+
+<figure class="sp-media-figure not-content">
+  <DocsImage src="https://docs-assets.superplane.com/images/github_issues_framed.png" alt="SuperPlane Demo repository on GitHub" />
+</figure>
+
+## 2. Connect the repository to SuperPlane
+
+Follow [Set up your workspace](/get-started/quickstart/) using your copy of the demo. Choose **GitHub issues** and enable **Import existing issues** for the issue you just created.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/videos/superplane_account_setup_1280.gif" alt="Setting up a SuperPlane account and connecting a GitHub repository" />
+</figure>
+
+Open **Backlog** and confirm that the imported task links to your copy of the repository.
+
+## 3. Start the first issue
+
+Open the task for your issue and read its confidence score and the reason behind it. Check that the task names the change, the repository, and how you’ll verify the result.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/videos/superplane_plan_confidence_1280.gif" alt="SuperPlane reviewing a task plan and assessing confidence before implementation" />
+</figure>
+
+Review the task context. When the scope and expected result look right, select **Start**.
+
+## 4. Follow the implementation automation run
+
+Starting the task moves it to **Implement** on the default board. Open the automation run to follow the agent’s progress. The implementation automation defines the steps the agent takes and records the resulting pull request.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/videos/superplane_start_run_1280.gif" alt="Starting a SuperPlane task and following its progress from Backlog to Implement" />
+</figure>
+
+The same automation runs for the next issue. Your team can change its steps or model in the workspace.
+
+## 5. Verify the first change
+
+In **Verify**, open the linked pull request and inspect the diff and build results. Open a deployment preview if your repository creates one, or check out the pull request branch and run the app locally:
+
+```bash
+npm ci
+npm run build
+npm run dev
+```
+
+Open the local address printed by Next.js. Set the browser viewport to 320 pixels and confirm both buttons fit without scrolling sideways. Widen the viewport and check the desktop layout. If the result misses either requirement, leave a review comment and inspect the revised change before merging.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/videos/superplane_verify_to_merge_1280.gif" alt="Reviewing a SuperPlane task in Verify and merging its pull request" />
+</figure>
+
+<div class="sp-first-project-note">
+  <Aside type="note" title="NOTE">
+    For a second task, try the keyboard focus issue. Tab through the homepage links and confirm that each focused link has a visible outline.
+
+  </Aside>
+</div>
+
+## Deploy the reviewed change
+
+If your demo repository is connected to Vercel, merge the approved pull request into the branch Vercel uses for production. Open the deployment for that commit and repeat the mobile and desktop checks on the deployed homepage. For a new Vercel project, follow the [Next.js deployment guide](https://vercel.com/docs/frameworks/full-stack/nextjs).
+
+<CardGrid>
+  <LinkCard
+    title="Example codebase"
+    href="https://github.com/pixawna/SuperPlane_Demo"
+    description="Explore the SuperPlane Demo source code and example issues on GitHub."
+  />
+  <LinkCard
+    title="Try SuperPlane"
+    href="https://app.superplane.com/"
+    description="Connect your repository and open your workspace board."
+  />
+</CardGrid>

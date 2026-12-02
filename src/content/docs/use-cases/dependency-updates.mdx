@@ -15,7 +15,7 @@ Common dependencies include:
 - **Container images**
 - **Language runtimes**
 
-Before you start, connect your repository with the [Quickstart](/get-started/quickstart/) and review how the [factory workflow](/fundamentals/factory-pipeline/) uses continuous integration (CI) checks.
+Before you start, connect your repository with the [Quickstart](/get-started/quickstart/) and review how your [workspace](/concepts/workspaces/) uses continuous integration (CI) checks.
 
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
@@ -66,7 +66,7 @@ Bring the relevant release notes, CI logs and application requirements into the 
 
 ## Why can dependency updates still get stuck with a coding agent?
 
-A coding agent can investigate a Dependabot pull request that fails CI, fix affected code and rerun tests. Specify the <span class="dependency-key-point">target version, expected application behavior and required checks</span> before starting a run.
+A coding agent can investigate a Dependabot pull request that fails CI, fix affected code and rerun tests. Specify the <span class="dependency-key-point">target version, expected application behavior and required checks</span> before an automation run starts.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img
@@ -83,11 +83,11 @@ For example, a newer HTTP client version might change timeout behavior. State wh
 
 Define <span class="dependency-key-point">which compatibility changes are allowed and when the agent must stop</span>. Return each failed CI check to the next attempt with its command and output attached. Route changes that require a broader application decision to a person.
 
-If an engineer copies CI logs into a chat, restarts the agent and inspects every attempt, the update still requires manual coordination. A shared workflow connects the dependency issue, agent run and verification results so failures reach the next attempt and reviewers can inspect the resulting change.
+If an engineer copies CI logs into a chat, restarts the agent and inspects every attempt, the update still requires manual coordination. A shared workflow connects the dependency issue, automation run and verification results so failures reach the next attempt and reviewers can inspect the resulting change.
 
 ## How does SuperPlane turn dependency updates into a repeatable workflow?
 
-SuperPlane coordinates <span class="dependency-key-point">the dependency issue, coding agent, CI feedback and human review</span> in one workflow. A task moves through **Backlog**, **Implement**, **Verify** and **Done** while its source, runs and pull request stay attached. Configure the checks and approval rules for your repository.
+SuperPlane coordinates <span class="dependency-key-point">the dependency issue, coding agent, CI feedback and human review</span> in one workflow. A task moves through **Backlog**, **Implement**, **Verify** and **Done** while its source, automation runs and pull request stay attached. Configure the checks and approval rules for your repository.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage
@@ -118,7 +118,7 @@ A maintainer merged the pull request after two GitHub checks passed. Its notes r
   />
 </figure>
 
-If you run into setup issues, follow [Build your first Factory](/get-started/build-first-factory/) to connect a repository and complete your first run. Confirm that the agent can install dependencies and run the required checks, including access to any private package registry.
+If you run into setup issues, follow [Demo project](/get-started/demo-project/) to connect a repository and complete your first run. Confirm that the agent can install dependencies and run the required checks, including access to any private package registry.
 
 ### Run a dependency issue through the factory
 
@@ -128,19 +128,19 @@ Use these four stages for a task like the `fast-uri` update:
 
 1. ### Intake
 
-   Create a GitHub issue naming one package, the exact target version and acceptance checks. Include the relevant release notes, allowed compatibility changes and stopping rules. Use an [intake](/intakes/overview/) to import the issue into **Backlog**. Confirm the repository and scope before selecting **Start**.
+   Create a GitHub issue naming one package, the exact target version and acceptance checks. Include the relevant release notes, allowed compatibility changes and stopping rules. Use an [intake](/concepts/automations/#intakes) to import the issue into **Backlog**. Confirm the repository and scope before selecting **Start**.
 
 2. ### Implement
 
-   Configure the [Implement automation](/fundamentals/implement/) to run the agent with the issue and repository instructions. Have the agent update the manifest and lockfile where needed, make only the permitted compatibility changes and create or update a pull request. In the `fast-uri` example, only the lockfile needed to change.
+   Configure the [automation](/concepts/automations/) in **Implement** to start the agent with the issue and repository instructions. Have the agent update the manifest and lockfile where needed, make only the permitted compatibility changes and create or update a pull request. In the `fast-uri` example, only the lockfile needed to change.
 
 3. ### Verify
 
-   Run the build, tests and relevant security checks configured for the repository. Use [Verify](/fundamentals/verify/) to evaluate their results and pull request feedback. Route a failing check's command and output back to the agent for another attempt, <span class="dependency-key-point">with a retry limit</span>. Pause for attention when credentials are missing, attempts are exhausted or the fix requires a broader scope decision.
+   Run the build, tests and relevant security checks configured for the repository. Use **Verify** to evaluate their results, recorded as [checks](/concepts/tasks/#checks) on the task, and pull request feedback. Route a failing check's command and output back to the agent for another attempt, <span class="dependency-key-point">with a retry limit</span>. Pause for attention when credentials are missing, attempts are exhausted or the fix requires a broader scope decision.
 
 4. ### Human review
 
-   Open the linked pull request and review its diff, version resolution, required checks and remaining findings. Merge when the <span class="dependency-key-point">checks and your team's review requirements are satisfied</span>. **Done** follows the factory's [configured completion rule](/fundamentals/done/).
+   Open the linked pull request and review its diff, version resolution, required checks and remaining findings. Merge when the <span class="dependency-key-point">checks and your team's review requirements are satisfied</span>. **Done** follows how your [workspace](/concepts/workspaces/) defines completion.
 
 </Steps>
 
@@ -149,7 +149,7 @@ Keep environment failures separate from compatibility failures. If installation 
 ## Start small today but Automate more tomorrow
 
 
-Start with dependency updates and use each run to improve setup, checks and feedback. Once the workflow handles those updates reliably, expand to failing tests, small bugs and routine fixes with clear acceptance checks.
+Start with dependency updates and use each automation run to improve setup, checks and feedback. Once the workflow handles those updates reliably, expand to failing tests, small bugs and routine fixes with clear acceptance checks.
 
 Track the results before increasing automation:
 

@@ -42,5 +42,4 @@ Ask the agent for a limit, such as at most three tasks, so one automation run do
 ## Rules
 
 - An automation can have several schedules.
-- Schedules can't share an automation with task triggers, such as **Task enters stage**.
-- Schedule automations run in the workspace, without a task. See [Triggers](/automations/triggers/).
+- A schedule starts a workspace run without a task. For example, a **Backlog** automation can run on a schedule and also run on a task when it enters the stage. See [Triggers](/automations/triggers/).

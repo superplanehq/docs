@@ -7,7 +7,7 @@ import { Icon } from "@astrojs/starlight/components";
 
 An automation is one job in your [workspace](/concepts/workspaces/). It starts an [agent](/concepts/agents/) with its own prompts and instructions, runs Bash steps, or does both. You define the job once, and every matching event starts a new automation run.
 
-Each automation run works on a [task](/concepts/tasks/). It reads what earlier automation runs left there and adds what it produces, such as a check, an artifact, or a pull request.
+When a trigger starts a run on a [task](/concepts/tasks/), the automation can read earlier results and add a check, an artifact, or a pull request. A workspace trigger can start a run without a task.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/images/automation-hero.gif" alt="A pull request update starts the Checkout review automation. Its Bash, Prompt, and Bash steps run in order, and the step settings panel shows each step's commands or prompt." width="1280" height="692" loading="lazy" />
@@ -94,17 +94,17 @@ See [Tasks](/concepts/tasks/) for what a task holds, and the [Agent tools refere
 
 ## Example: review checkout on every revision
 
-This automation runs in **Verify** each time the task's pull request changes. Bash runs the checkout tests, the agent records the result as a check, and the last step returns the test status.
+In **Verify**, the `pull_request_updated` trigger runs on the task by default. On GitHub, the trigger skips draft pull requests. The first Bash step runs the repository's `test:checkout` npm script. The agent records the result on the task before the last step returns the test status.
 
 ```yaml
 apiVersion: v2
 kind: Automation
 name: Checkout review
-run_context: task
 triggers:
   - uses: pull_request_updated
 steps:
   - name: Run checkout tests
+    working_directory: repo
     bash: |
       status=0
       npm run test:checkout > /tmp/checkout.log 2>&1 || status=$?
@@ -124,7 +124,7 @@ The first step saves the status instead of failing, so the agent can still expla
 
 ## Automations as code
 
-Each automation is a YAML file in `.superplane/automations/`, and the workspace manifest places it in a stage. Review changes to automations in a pull request, like any other code, then plan and apply them with the SuperPlane CLI. See [Workspace as code](/workspaces/workspace-as-code/).
+In a workspace export, each custom automation has a YAML file in `.superplane/automations/`. The workspace manifest places custom and built-in automations in stages. Review changes to automations in a pull request, like any other code, then plan and apply them with the SuperPlane CLI. See [Workspace as code](/workspaces/workspace-as-code/).
 
 ## Intakes
 

@@ -10,11 +10,12 @@ An automation runs a list of steps. They run in order, in one sandbox, so a late
 
 ## Write steps
 
+This **Verify** automation runs the `lint` script from the repository's `web/` directory. It saves the output so the agent can report findings even if the linter fails.
+
 ```yaml
 apiVersion: v2
 kind: Automation
 name: Lint review
-run_context: task
 timeout: 30m
 agent:
   thinking_level: low
@@ -22,7 +23,7 @@ triggers:
   - uses: pull_request_updated
 steps:
   - name: Run the linter
-    working_directory: web
+    working_directory: repo/web
     bash: |
       npm run lint > /tmp/lint.log 2>&1 || true
   - name: Summarize the findings
@@ -31,7 +32,7 @@ steps:
       Record a check on this task with the key lint, and explain each finding.
 ```
 
-Each step has a `name` and either `bash` or `prompt`. `working_directory` sets where the step runs. A Bash step can also list `secrets` by name. See [Secrets](/agent-environment/secrets/).
+Each step has a `name` and either `bash` or `prompt`. Relative `working_directory` paths start at the task launch directory. Use `repo` for the root of the checked-out repository. A Bash step can also list `secrets` by name. See [Secrets](/agent-environment/secrets/).
 
 ## Automation settings
 
@@ -39,7 +40,7 @@ Each step has a `name` and either `bash` or `prompt`. `working_directory` sets w
 | --- | --- |
 | `timeout` | How long one automation run can take, from `0s` to `24h` in whole seconds. The default is one hour. |
 | `agent.model` | The model for Prompt steps. Choose one from the workspace's [model list](/billing/models/). |
-| `agent.thinking_level` | How much the model reasons before it acts: `minimal`, `low`, `medium`, `high`, or `xhigh`. |
+| `agent.thinking_level` | How much the model reasons before it acts. Use `low`, `medium`, or `high`. The Codex runner also accepts `minimal` and `xhigh`. |
 | `agent.skip_repository_checkout` | Start without cloning the [repositories](/agent-environment/repositories/), for jobs that don't need the code. |
 | `agent.skip_setup_commands` | Start without running the workspace's [setup steps](/agent-environment/setup-steps/). |
 

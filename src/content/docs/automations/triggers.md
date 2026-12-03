@@ -24,10 +24,10 @@ List triggers under `triggers` in the automation file. Each trigger starts its o
 apiVersion: v2
 kind: Automation
 name: Prepare release
-run_context: task
 triggers:
   - uses: task_enters_stage
   - uses: manual
+    run_context: [task]
 steps:
   - name: Prepare the release checklist
     prompt: |
@@ -35,15 +35,16 @@ steps:
       Attach a Markdown note titled "Release checklist" to the task.
 ```
 
-`run_context` sets where the automation runs: `task` or `workspace`. If you leave it out, an automation with a schedule, or with only webhook triggers, runs in the workspace. Apply the file with [Workspace as code](/workspaces/workspace-as-code/), or pick the trigger when you create the automation on the board.
+Each trigger has its own `run_context` list. Schedule and webhook triggers default to `[workspace]`. All other triggers default to `[task]`.
+
+In **Backlog** and **Verify**, a manual trigger also accepts `[workspace]` or `[task, workspace]`. Other stages allow only `[task]` for manual runs. Apply the automation with [Workspace as code](/workspaces/workspace-as-code/).
 
 An automation run in the workspace has no task, but it can create tasks. An automation that creates tasks is an [intake](/concepts/automations/#intakes).
 
 ## Rules
 
 - An automation can have one each of `manual`, `task_enters_stage`, `task_leaves_stage`, and `pull_request_updated`. It can have several schedules and several webhooks, each webhook once.
-- Task triggers need `run_context: task`. Schedule and webhook triggers need `run_context: workspace`.
-- Task triggers and schedules can't share an automation.
+- Task events run on their task. A schedule or webhook can share the automation and start a separate workspace run in a stage that supports both triggers.
 - In **Verify**, use `pull_request_updated` instead of `task_enters_stage`. `pull_request_updated` works only in **Verify**.
 - In a stage you added, automations use **Task enters stage**, **Manual**, or **Webhook**.
 - Give each trigger a unique `id` if you set one.

@@ -34,10 +34,11 @@ List the secret under `secrets` in a Bash step. This example runs the primary re
 ```yaml
 steps:
   - name: Publish a preview
-    working_directory: repo
     secrets:
       - preview-service
-    bash: npm run preview:publish
+    bash: |
+      cd repo || exit 1
+      npm run preview:publish
 ```
 
 The publish script reads `PREVIEW_API_TOKEN` from the environment.

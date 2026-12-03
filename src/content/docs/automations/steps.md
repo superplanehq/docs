@@ -23,8 +23,8 @@ triggers:
   - uses: pull_request_updated
 steps:
   - name: Run the linter
-    working_directory: repo/web
     bash: |
+      cd repo/web || exit 1
       npm run lint > /tmp/lint.log 2>&1 || true
   - name: Summarize the findings
     prompt: |
@@ -32,7 +32,9 @@ steps:
       Record a check on this task with the key lint, and explain each finding.
 ```
 
-Each step has a `name` and either `bash` or `prompt`. Relative `working_directory` paths start at the task launch directory. Use `repo` for the root of the checked-out repository. A Bash step can also list `secrets` by name. See [Secrets](/agent-environment/secrets/).
+Each step has a `name` and either `bash` or `prompt`. Every step starts in the task launch directory, including the Prompt step after `cd repo/web`. To refer to a repository file in a prompt, use its path from the launch directory, such as `repo/web/package.json`.
+
+A Bash step can also list `secrets` by name. See [Secrets](/agent-environment/secrets/).
 
 ## Automation settings
 

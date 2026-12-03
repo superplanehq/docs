@@ -25,7 +25,7 @@ Use the same columns on both pages: **Field path**, **Type and allowed values**,
 
 ### Custom automation
 
-- Cover the header, icon, fleet, timeouts, agent, triggers, and steps. Include nested fields for model and credentials, thinking level, setup, checkout, schedules, webhooks, working directories, and secrets.
+- Cover the header, icon, fleet, timeouts, agent, triggers, and steps. Include nested fields for model and credentials, thinking level, setup, checkout, schedules, webhooks, and secrets.
 - Give each of the six trigger types one row. Show allowed stages, default and allowed contexts, required configuration, and how many times it can appear. Explain mixed triggers and the separate manual-trigger rule for phase runners.
 - Show the dependencies a field table cannot express alone. Examples include one action per step, Bash-only secrets, compatible harness and credential choices, and which values must exist in the selected workspace or organization.
 - Inventory field names and types from the v2 schema. Check defaults, semantic validation, stage rules, and workspace-specific validation in Go. [Automation schema](https://github.com/superplanehq/superplane/blob/main/pkg/automationspec/automation-v2.schema.json) · [Semantic rules](https://github.com/superplanehq/superplane/blob/main/pkg/automationspec/validate.go) · [Defaults and placement](https://github.com/superplanehq/superplane/blob/main/pkg/automationspec/definition.go) · [Workspace validation](https://github.com/superplanehq/superplane/blob/main/pkg/grpc/actions/factories/factory_configuration_custom.go)

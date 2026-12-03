@@ -104,8 +104,8 @@ triggers:
   - uses: pull_request_updated
 steps:
   - name: Run checkout tests
-    working_directory: repo
     bash: |
+      cd repo || exit 1
       status=0
       npm run test:checkout > /tmp/checkout.log 2>&1 || status=$?
       cat /tmp/checkout.log

@@ -62,6 +62,11 @@ export default defineConfig({
       plugins: [starlightImageZoom()],
       title: "SuperPlane Factory Docs",
       customCss: ["./src/styles/custom.css", "./src/styles/branding.css"],
+      // The branded docs surfaces stay dark under either system preference.
+      expressiveCode: {
+        useDarkModeMediaQuery: false,
+        themeCssSelector: false,
+      },
       editLink: {
         base: "https://github.com/superplanehq/docs/edit/main/",
       },

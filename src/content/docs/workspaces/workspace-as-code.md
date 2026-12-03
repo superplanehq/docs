@@ -3,7 +3,7 @@ title: Workspace as code
 description: Keep your workspace's stages and automations in Git, and change them with the SuperPlane CLI.
 ---
 
-Workspace as code keeps your workspace's workflow in files you can review in a pull request. The manifest, `.superplane/main.yml`, defines the workspace name, its stages in order, and which automations run in each stage. Each automation is its own file in `.superplane/automations/`.
+Workspace as code keeps your workspace's workflow in files you can review in a pull request. The manifest, `.superplane/main.yml`, defines the workspace name, its stages in order, and which automations run in each stage. The export gives each custom automation a file in `.superplane/automations/`. Built-in automations use an `@superplane/` alias.
 
 You need the [SuperPlane CLI](/cli/), connected to your organization.
 
@@ -19,25 +19,23 @@ The export writes the `.superplane/` folder with the manifest and every automati
 
 ## The manifest
 
+An exported manifest has `apiVersion: v2`, `kind: Factory`, a workspace `name`, and a `stages` list. Keep the exported IDs and any existing `run` bindings. Keep **Backlog** first and **Done** last.
+
+To add **Deploy**, save the [Prepare release automation](/automations/triggers/#add-a-trigger) as `.superplane/automations/prepare-release.yml`. Insert the following entry in the exported `stages` list immediately before **Done**. Match the indentation of the other stage entries.
+
 ```yaml
-apiVersion: v2
-kind: Factory
-name: Checkout
-stages:
-  # Keep Backlog and the other exported stages here.
-  - id: deploy
-    name: Deploy
-    auto_advance: false
-    automations:
-      - id: prepare-release
-        name: Prepare release
-        uses: automations/prepare-release.yml
-  # Keep the exported Done stage last.
+- id: deploy
+  name: Deploy
+  auto_advance: false
+  automations:
+    - id: prepare-release
+      name: Prepare release
+      uses: automations/prepare-release.yml
 ```
 
-The manifest uses `kind: Factory` for a workspace. Each stage has an `id`, a `name`, an optional `auto_advance` setting, and its `automations`. Each automation entry points to its file with a `uses` path relative to the manifest. See [Stages](/workspaces/stages/) and [Steps](/automations/steps/) for what goes in each.
+For a custom automation, `uses` is a path relative to the manifest. For a built-in automation, keep the exported alias, such as `@superplane/implement`. Use `automations: []` for an empty stage.
 
-When you edit an export, keep the existing stages and automations with their IDs, and keep the fields you don't change, such as `run`. The `repositories` section describes the workspace's current repository connections. Change repositories in the workspace's [Agent settings](/agent-environment/repositories/) and export again.
+Manage repository connections in the workspace's [Agent settings](/agent-environment/repositories/). SuperPlane rejects a top-level `repositories` field in the manifest.
 
 ## Plan and apply changes
 
@@ -67,10 +65,10 @@ Each workspace keeps its own tasks, automation run history, and repository conne
 
 ## Rules
 
-- Existing automations stay in their current stage. To move one, remove it and add a new one in the other stage.
+- To move a custom automation, move its entry to a board stage that supports its triggers. Keep its `id` to preserve its history.
 - Removing a stage you added also removes its automations. **Backlog**, **Done**, and the stages a workspace starts with stay.
 - Automation names are unique in the workspace.
 - YAML anchors and aliases aren't supported.
 - Secrets that a step names must already exist in your organization. See [Secrets](/agent-environment/secrets/).
 
-GitHub push sync is planned. [Track GitHub sync support](https://github.com/superplanehq/superplane/issues/9568).
+To sync workspace changes from GitHub, open **Agent** > **GitHub sync** and select the repository, branch, and manifest path.

@@ -4,11 +4,11 @@
       <a href="/concepts/workspaces/">Workspace</a>
       <code>.superplane/main.yml</code>
     </div>
-    <p>The workflow definition: the stages on the board, which automations run at each stage, where a person takes over, and the LLM provider.</p>
+    <p>The manifest lists the stages in board order, the automations in each stage, and where tasks wait for a person to move them.</p>
     <dl>
       <div>
         <dt><a href="/concepts/automations/">Automations</a></dt>
-        <dd>One job each, defined in YAML. A trigger starts an automation run, which starts an agent with its own prompts or runs Bash steps. An intake is an automation that creates tasks.</dd>
+        <dd>Each automation does one job. A trigger starts an automation run, which starts an agent with its own prompts or runs Bash steps. An intake is an automation that creates tasks.</dd>
       </div>
       <div>
         <dt><a href="/concepts/agents/">Agent</a></dt>

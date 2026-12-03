@@ -11,17 +11,16 @@ Each stage holds its own [automations](/concepts/automations/). When a task ente
 
 ## Add a stage
 
-Add the stage to the `stages` list in your [workspace manifest](/workspaces/workspace-as-code/). Its position in the list is its position on the board.
+Insert this entry in your exported `stages` list before **Done** to add an empty **Deploy** stage. Match the indentation of the other stage entries.
 
 ```yaml
-stages:
-  # Keep Backlog and the other exported stages here.
-  - id: deploy
-    name: Deploy
-    auto_advance: false
-    automations: []
-  # Keep the exported Done stage last.
+- id: deploy
+  name: Deploy
+  auto_advance: false
+  automations: []
 ```
+
+To run an automation in this stage, see the [workspace manifest example](/workspaces/workspace-as-code/#the-manifest).
 
 Then plan and apply the change. You can also add, rename, reorder, and delete stages from **Edit stages** on the board.
 

@@ -29,14 +29,16 @@ Keep the file out of Git.
 
 ## Use a secret in a step
 
-List the secret under `secrets` in a Bash step. Each key in the secret becomes an environment variable:
+List the secret under `secrets` in a Bash step. This example runs the primary repository’s `preview:publish` script with each secret key available as an environment variable.
 
 ```yaml
 steps:
   - name: Publish a preview
     secrets:
       - preview-service
-    bash: npm run preview:publish
+    bash: |
+      cd repo || exit 1
+      npm run preview:publish
 ```
 
 The publish script reads `PREVIEW_API_TOKEN` from the environment.

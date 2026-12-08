@@ -72,6 +72,46 @@ The app belongs to the GitHub account that created it. Manage it in **Settings**
 Do not delete the app. Do not delete its private key or change its webhook URL or webhook secret. SuperPlane uses the values that it stored when it created the app. SuperPlane has no setting to replace the stored app.
 </Aside>
 
+## Use your own GitHub App
+
+You can give SuperPlane a GitHub App that you created and configured yourself. We do not recommend it. Use **Create GitHub App** unless you must control every app setting.
+
+When you set your own app, three things change:
+
+- SuperPlane uses your app instead of the stored app. **Create GitHub App** no longer appears.
+- SuperPlane checks repository access with the GitHub account of each member. Each member must link a GitHub account before they can select a repository.
+- Members can link a GitHub account only when the [GitHub OAuth App](/self-hosting/github-oauth/) is configured. Without it, no member can select a repository.
+
+<Steps>
+
+1. Create a GitHub App with the [permissions and events](#permissions-and-events) on this page. Set these URLs:
+
+   | Setting | Value |
+   | --- | --- |
+   | **Setup URL** | `https://superplane.example.com/api/v1/github/app/setup` |
+   | **Webhook URL** | `https://superplane.example.com/api/v1/github/app/webhook` |
+
+2. Set a webhook secret. Generate a private key and download it.
+
+3. Add these values to `superplane.env`. Write the private key on one line, with `\n` between the lines of the key:
+
+   ```bash
+   SUPERPLANE_GITHUB_APP_ID=123456
+   SUPERPLANE_GITHUB_APP_SLUG=your-app-slug
+   SUPERPLANE_GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"
+   SUPERPLANE_GITHUB_APP_WEBHOOK_SECRET=your_webhook_secret
+   GITHUB_CLIENT_ID=your_client_id
+   GITHUB_CLIENT_SECRET=your_client_secret
+   ```
+
+   With the Helm chart, put the four `SUPERPLANE_GITHUB_APP_*` values in a Kubernetes Secret and set `githubApp.secretName`. The API and the workers both read that Secret. Set the OAuth App in `authentication.github.clientId` and `authentication.github.clientSecret`.
+
+4. Apply the change with `docker compose up -d`.
+
+</Steps>
+
+SuperPlane ignores your app if one of the four `SUPERPLANE_GITHUB_APP_*` values is missing.
+
 ## Confirm the setup
 
 1. In workspace setup, the repository list must show the repositories where you installed the app.

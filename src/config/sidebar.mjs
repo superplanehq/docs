@@ -106,6 +106,7 @@ export const sidebar = [
       { label: "Overview", slug: "self-hosting/overview", attrs: { class: "nav-book" } },
       { label: "Install on a single VM", slug: "self-hosting/single-vm", attrs: { class: "nav-server" } },
       { label: "Install on your cloud", slug: "self-hosting/install", attrs: { class: "nav-server" } },
+      { label: "Member sign-in", slug: "self-hosting/member-sign-in", attrs: { class: "nav-users" } },
       { label: "GitHub App", slug: "self-hosting/github-app", attrs: { class: "nav-code" } },
       { label: "GitHub sign-in", slug: "self-hosting/github-oauth", attrs: { class: "nav-users" } },
       { label: "Troubleshooting", slug: "self-hosting/troubleshooting", attrs: { class: "nav-terminal" } },

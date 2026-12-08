@@ -11,7 +11,7 @@ Configure a GitHub OAuth App on a self-hosted installation to show **Continue wi
 
 SuperPlane uses two separate GitHub credentials:
 
-- **GitHub App.** Workspace setup creates it on **Connect**. SuperPlane uses it to read repositories, open pull requests, and receive webhooks. You do not configure it on this page.
+- **GitHub App.** Workspace setup creates it on **Connect**. SuperPlane uses it to read repositories, open pull requests, and receive webhooks. See [Create the installation GitHub App](/self-hosting/github-app/).
 - **GitHub OAuth App.** You create it and give SuperPlane its client ID and client secret. SuperPlane uses it only to confirm the identity of a member. It requests the `user:email` scope and stores the GitHub user ID and username. It does not use the OAuth token for repositories or automations.
 
 ## What changes when you enable it

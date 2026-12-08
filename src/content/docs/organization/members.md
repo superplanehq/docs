@@ -7,7 +7,7 @@ Members are the people who can sign in to your organization and use its workspac
 
 ## Invite a member
 
-Enter the person's email address and choose a role. The role defaults to Operator. SuperPlane emails the invitation, and you can copy the invitation link to share it yourself.
+Enter the person's email address and choose a role. The role defaults to Operator. SuperPlane emails the invitation, and you can copy the invitation link to share it yourself. A self-hosted installation without SMTP does not send the email, so copy the link. See [Let members sign in](/self-hosting/member-sign-in/).
 
 An invitation is valid for 7 days. Pending and expired invitations appear in the members list, and you can resend either one. On a self-hosted installation, an installation admin can change the number of days.
 

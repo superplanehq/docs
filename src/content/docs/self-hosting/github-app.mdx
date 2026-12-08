@@ -1,0 +1,120 @@
+---
+title: Create the installation GitHub App
+description: Create the GitHub App that a self-hosted SuperPlane installation uses to read repositories, open pull requests, and receive webhooks.
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+A self-hosted installation does not use the SuperPlane Cloud GitHub App. It uses its own GitHub App. You create this app one time, during workspace setup. You own the app in GitHub. SuperPlane stores its credentials. This page is for installation administrators.
+
+For GitHub Enterprise Cloud (`ghe.com`), SuperPlane creates a separate private app in each organization. See [Connect your repositories](/integrations/source-control/#github-enterprise-cloud).
+
+## What SuperPlane uses the app for
+
+- List repositories and clone them in automation runs.
+- Create branches, commits, and pull requests.
+- Read checks and commit statuses, and write check results.
+- Receive webhooks for repository, organization, and team changes.
+
+The app does not let members sign in. To turn on GitHub sign-in and account linking, also [configure a GitHub OAuth App](/self-hosting/github-oauth/).
+
+## Requirements
+
+- An installation administrator account in SuperPlane. Other members cannot create the app.
+- A public HTTPS hostname, such as `superplane.example.com`. GitHub sends webhooks to `https://superplane.example.com/api/v1/github/app/webhook`.
+- A GitHub account that will own the app.
+
+## Create the app
+
+<Steps>
+
+1. Sign in to GitHub with the account that will own the app.
+
+2. In SuperPlane, start workspace setup. On **Connect SuperPlane to GitHub**, select **Create GitHub App**.
+
+3. GitHub opens a form with the app settings from SuperPlane. GitHub app names are unique. If GitHub reports that the name is in use, enter another name, such as `SuperPlane Acme`.
+
+4. Select **Create GitHub App**. GitHub returns to SuperPlane. SuperPlane stores the app ID, the private key, and the webhook secret.
+
+5. Install the app on the GitHub account or organization that owns your repository. Choose the repository.
+
+</Steps>
+
+SuperPlane stores one GitHub App for each installation. After you create it, **Create GitHub App** no longer appears.
+
+## Permissions and events
+
+SuperPlane requests these permissions when it creates the app:
+
+| Permission | Access |
+| --- | --- |
+| Actions | Read and write |
+| Checks | Read and write |
+| Commit statuses | Read and write |
+| Contents | Read and write |
+| Deployments | Read and write |
+| Issues | Read and write |
+| Pull requests | Read and write |
+| Webhooks | Read and write |
+| Organization administration | Read |
+| Members | Read |
+
+The app subscribes to these events: **Member**, **Membership**, **Organization**, **Team**, **Team add**, **Repository**, and **Create**.
+
+## Manage the app in GitHub
+
+The app belongs to the GitHub account that created it. Manage it in **Settings** > **Developer settings** > **GitHub Apps**.
+
+- **Move the app to an organization.** Open the app, then **Advanced** > **Transfer ownership**. SuperPlane keeps working after the transfer.
+- **Install the app on more organizations.** The app is public, so other GitHub accounts and organizations can install it. GitHub Marketplace does not list it.
+
+<Aside type="caution">
+Do not delete the app. Do not delete its private key or change its webhook URL or webhook secret. SuperPlane uses the values that it stored when it created the app. SuperPlane has no setting to replace the stored app.
+</Aside>
+
+## Use your own GitHub App
+
+You can give SuperPlane a GitHub App that you created and configured yourself. We do not recommend it. Use **Create GitHub App** unless you must control every app setting.
+
+When you set your own app, three things change:
+
+- SuperPlane uses your app instead of the stored app. **Create GitHub App** no longer appears.
+- SuperPlane checks repository access with the GitHub account of each member. Each member must link a GitHub account before they can select a repository.
+- Members can link a GitHub account only when the [GitHub OAuth App](/self-hosting/github-oauth/) is configured. Without it, no member can select a repository.
+
+<Steps>
+
+1. Create a GitHub App with the [permissions and events](#permissions-and-events) on this page. Set these URLs:
+
+   | Setting | Value |
+   | --- | --- |
+   | **Setup URL** | `https://superplane.example.com/api/v1/github/app/setup` |
+   | **Webhook URL** | `https://superplane.example.com/api/v1/github/app/webhook` |
+
+2. Set a webhook secret. Generate a private key and download it.
+
+3. Add these values to `superplane.env`. Write the private key on one line, with `\n` between the lines of the key:
+
+   ```bash
+   SUPERPLANE_GITHUB_APP_ID=123456
+   SUPERPLANE_GITHUB_APP_SLUG=your-app-slug
+   SUPERPLANE_GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"
+   SUPERPLANE_GITHUB_APP_WEBHOOK_SECRET=your_webhook_secret
+   GITHUB_CLIENT_ID=your_client_id
+   GITHUB_CLIENT_SECRET=your_client_secret
+   ```
+
+   With the Helm chart, put the four `SUPERPLANE_GITHUB_APP_*` values in a Kubernetes Secret and set `githubApp.secretName`. The API and the workers both read that Secret. Set the OAuth App in `authentication.github.clientId` and `authentication.github.clientSecret`.
+
+4. Apply the change with `docker compose up -d`.
+
+</Steps>
+
+SuperPlane ignores your app if one of the four `SUPERPLANE_GITHUB_APP_*` values is missing.
+
+## Confirm the setup
+
+1. In workspace setup, the repository list must show the repositories where you installed the app.
+2. In GitHub, open the app, then **Advanced** > **Recent Deliveries**. Each delivery must show a successful response.
+
+If deliveries fail, GitHub cannot reach the installation. Make sure that the hostname resolves to the installation and that port 443 accepts connections from the internet.

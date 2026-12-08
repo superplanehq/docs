@@ -1,0 +1,76 @@
+---
+title: Enable GitHub sign-in and account linking
+description: Configure a GitHub OAuth App so members of a self-hosted SuperPlane installation can sign in with GitHub and link their GitHub accounts.
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+Configure a GitHub OAuth App on a self-hosted installation to show **Continue with GitHub** on the login page and **Link GitHub** in account settings. This page is for installation administrators. The setting is optional. Without it, SuperPlane does not show GitHub sign-in or GitHub account linking.
+
+## How the OAuth App differs from the GitHub App
+
+SuperPlane uses two separate GitHub credentials:
+
+- **GitHub App.** Workspace setup creates it on **Connect**. SuperPlane uses it to read repositories, open pull requests, and receive webhooks. You do not configure it on this page.
+- **GitHub OAuth App.** You create it and give SuperPlane its client ID and client secret. SuperPlane uses it only to confirm the identity of a member. It requests the `user:email` scope and stores the GitHub user ID and username. It does not use the OAuth token for repositories or automations.
+
+## What changes when you enable it
+
+After you set the OAuth App credentials and restart SuperPlane:
+
+- The login page shows **Continue with GitHub**.
+- **Account settings** > **Profile** > **Associated accounts** shows **Link GitHub**. Velocity uses the linked account to credit pull requests to the member.
+- Workspace setup asks each member to link a GitHub account. The repository list then shows only the repositories that the linked account can access.
+
+<Aside type="caution">
+The last change also applies to existing workspaces. A member who has not linked a GitHub account cannot select a repository until they link one.
+</Aside>
+
+## Create the GitHub OAuth App
+
+<Steps>
+
+1. In GitHub, open **Settings** > **Developer settings** > **OAuth Apps** and select **New OAuth App**. To make the app belong to an organization, open the organization settings instead.
+
+2. Set **Homepage URL** to the installation URL, such as `https://superplane.example.com`.
+
+3. Set **Authorization callback URL** to the installation URL followed by `/auth/github/callback`:
+
+   ```text
+   https://superplane.example.com/auth/github/callback
+   ```
+
+4. Select **Register application**.
+
+5. Copy the **Client ID**. Select **Generate a new client secret** and copy the secret. GitHub shows the secret only once.
+
+</Steps>
+
+## Configure a single-VM installation
+
+Add the two values to `superplane.env` in the installation directory. Replace the placeholders with the values from GitHub:
+
+```bash
+GITHUB_CLIENT_ID=your_client_id
+GITHUB_CLIENT_SECRET=your_client_secret
+```
+
+Apply the change. Compose recreates the services that read `superplane.env`:
+
+```bash
+docker compose up -d
+```
+
+`./install.sh` keeps the existing `superplane.env`, so an upgrade does not remove these values.
+
+## Configure a cloud installation
+
+The Terraform installers in [Install on your cloud](/self-hosting/install/) turn off GitHub sign-in and do not expose a variable for the OAuth App yet. GitHub sign-in and account linking are not available on those installations.
+
+## Confirm the setup
+
+1. Sign out and open the login page. **Continue with GitHub** must appear.
+2. Sign in with another method, then open **Account settings** > **Profile**. Select **Link GitHub** and approve the app in GitHub.
+3. The **Associated accounts** card must show **Linked as** and your GitHub username.
+
+If GitHub reports that the redirect URI is not associated with the application, the **Authorization callback URL** does not match the installation URL. Correct it in the OAuth App settings and try again.

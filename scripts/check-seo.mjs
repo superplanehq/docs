@@ -92,3 +92,20 @@ for (const file of htmlFiles(dist)) {
   }
 }
 console.log('Verified complete social metadata, final navigation URLs and the custom non-redirecting 404 page.');
+
+// The human-readable directory must cover the same indexable pages as XML.
+const directory = read('sitemap/index.html');
+const directoryContent = directory.match(/<div class="documentation-sitemap"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+assert(directoryContent, 'Missing server-rendered documentation directory');
+const directoryUrls = new Set([...directoryContent.matchAll(/<a\b[^>]*href="([^"]+)"/g)]
+  .map((match) => new URL(match[1], origin).href));
+assert.deepEqual(directoryUrls, new Set([...sitemap].filter((url) => url !== `${origin}/sitemap/`)),
+  'HTML directory must list every indexable docs page exactly by its final URL');
+for (const url of sitemap) {
+  const pathname = new URL(url).pathname;
+  const html = read(pathname.slice(1) + 'index.html');
+  assert.match(html, /<nav[^>]*aria-label="Documentation resources"[^>]*>[\s\S]*?<a[^>]*href="\/sitemap\/"/,
+    `Missing footer sitemap link: ${pathname}`);
+}
+assert.match(read('get-started/overview/index.html'), /<h1\b[^>]*>SuperPlane documentation<\/h1>/);
+console.log(`Verified HTML sitemap coverage for ${directoryUrls.size} docs pages, footer discovery and documentation H1.`);

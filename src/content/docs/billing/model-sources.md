@@ -13,7 +13,7 @@ Choose one model source for each workspace: SuperPlane-provided models, your pro
 | --- | --- | --- |
 | Managed models | All plans. | SuperPlane credits at provider API rates plus 10% on Pay-as-you-go and Team; custom rates on Enterprise. |
 | Your API key | Team and Enterprise. | Your Anthropic, OpenAI or OpenRouter account pays for tokens. SuperPlane adds no charge. |
-| Your subscription | All plans. | Each task uses its owner's connected ChatGPT subscription for Codex. SuperPlane adds no charge. Grok Build support is coming soon. |
+| Your subscription | All plans. | Each task uses its owner's connected ChatGPT subscription for Codex. SuperPlane adds no charge. |
 
 </div>
 

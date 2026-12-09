@@ -14,7 +14,7 @@ Bring your own subscription (BYOS) runs Codex on a personal ChatGPT subscription
   />
 </figure>
 
-SuperPlane adds no token markup to model use through your connected ChatGPT account. Sandbox time still uses SuperPlane credits. See [SuperPlane pricing](https://superplane.com/pricing/) for current plan terms.
+SuperPlane adds no charge for model use through your connected ChatGPT account. Hosted machines are still billed at SuperPlane machine rates from your credits, unless you run on your own machines. Grok Build support is coming soon. See [SuperPlane pricing](https://superplane.com/pricing/) for current plan terms.
 
 ## Connect your ChatGPT account
 
@@ -70,7 +70,7 @@ When the owner has no ChatGPT connection, choose another owner or ask that perso
 
 ## What you pay
 
-The task owner's ChatGPT subscription covers Codex model use, subject to that account's limits. SuperPlane records the automation run and charges sandbox time separately through your organization's credits. See [Costs and budgets](/billing/costs-budgets/).
+The task owner's ChatGPT subscription covers Codex model use, subject to that account's limits. SuperPlane records the automation run and bills hosted machines separately through your organization's credits. See [Costs and budgets](/billing/costs-budgets/).
 
 ## Related pages
 

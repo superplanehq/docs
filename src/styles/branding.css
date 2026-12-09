@@ -64,8 +64,8 @@
   .sl-markdown-content :is(h2,h3) { font-weight: 400 !important; color: #f3f3ea; letter-spacing: -.025em; text-wrap: balance; }
   .sl-markdown-content h2:not(:where(.not-content *)) { font-size: 28px !important; line-height: 1.25; margin-top: 3.8rem; padding-top: 2.5rem; border-top: 1px solid #252a28; margin-bottom: 1.4rem; }
   .sl-markdown-content h3:not(:where(.not-content *)) { font-size: 20px !important; margin-top: 2rem; margin-bottom: 1rem; }
-  .sl-markdown-content a:not(:where(.not-content *)) { color: #d7ddd5; text-decoration-color: #626d64; text-underline-offset: 4px; transition: text-decoration-color .2s; }
-  .sl-markdown-content a:not(:where(.not-content *)):hover { text-decoration-color: #ed8e09; }
+  .sl-markdown-content a:not(:where(.not-content *, .sl-anchor-link)) { color: #d6b83c; text-decoration-color: #d6b83c80; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+  .sl-markdown-content a:not(:where(.not-content *, .sl-anchor-link)):is(:hover, :focus-visible) { color: #f3f3ea; text-decoration-color: #d6b83c; }
   .sl-markdown-content li + li { margin-top: .5rem; }
   .sl-markdown-content .card-grid { gap: 14px; margin: 1.7rem 0 2.5rem; }
   .sl-link-card { background: #111314 !important; border: 1px solid #282d2b !important; border-radius: 6px !important; padding: 22px !important; box-shadow: none !important; min-height: 140px; transition: border-color .2s, background .2s !important; }

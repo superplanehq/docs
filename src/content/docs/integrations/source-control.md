@@ -15,15 +15,19 @@ Connect GitHub during workspace setup to list your repositories and open pull re
 
 SuperPlane connects to GitHub Enterprise Cloud organizations on a `ghe.com` subdomain, such as `acme.ghe.com`. GitHub Enterprise Server isn't supported yet.
 
-GitHub Enterprise Cloud needs a SuperPlane Enterprise license. See [Compare plan features](/billing/overview/#compare-plan-features).
+GitHub Enterprise Cloud needs a SuperPlane Enterprise license and the GitHub Enterprise feature enabled for your organization. See [Compare plan features](/billing/overview/#compare-plan-features).
 
-The onboarding host chooser does not offer GitHub Enterprise Cloud. Set it up through your SuperPlane organization's integrations:
+On SuperPlane Cloud, the onboarding host chooser hides **GitHub Enterprise Cloud** if the feature is off. On self-hosted installations, the chooser shows a disabled option with an **Enterprise** badge until you enable the feature.
 
-1. Open **Organization settings > Integrations** and start setup for **GitHub**.
-2. Choose **GitHub Enterprise Cloud** when GitHub setup asks where your GitHub is hosted.
-3. Enter your GitHub hostname, such as `acme.ghe.com`. SuperPlane checks that it can reach the host.
-4. Enter the GitHub organization that will own the GitHub App, such as `acme`.
-5. Create and install the GitHub App in that organization. SuperPlane creates a private app for your host.
+To connect during workspace setup:
+
+1. Choose **GitHub Enterprise Cloud** as the Git host.
+2. Enter your GitHub hostname, such as `acme.ghe.com`. SuperPlane checks that it can reach the host.
+3. Enter the GitHub organization that will own the GitHub App, such as `acme`.
+4. Create and install the GitHub App in that organization. SuperPlane creates a private app for your host.
+5. Choose the repository. SuperPlane opens pull requests there.
+
+You can also start GitHub setup from **Organization settings > Integrations** and choose **GitHub Enterprise Cloud** as the host.
 
 ### IP allow list
 

@@ -3,7 +3,7 @@ title: Connect your repositories
 description: Connect GitHub, GitHub Enterprise Cloud, or Bitbucket Cloud so agents can work in your repositories and open pull requests.
 ---
 
-A workspace's code lives on one Git host. Agents work on its repositories in each automation run and open pull requests there. You connect the host when you set up a workspace. The [Quickstart](/get-started/quickstart/) walks through it for GitHub. Which repositories agents can read and change is an [agent setting](/concepts/agents/).
+A workspace's code lives on one Git host. Agents work on its repositories in each automation run and open pull requests there. The [Quickstart](/get-started/quickstart/) shows how to connect GitHub during onboarding. Which repositories agents can read and change is an [agent setting](/concepts/agents/).
 
 SuperPlane supports GitHub, GitHub Enterprise Cloud, and Bitbucket Cloud. GitLab isn't supported yet.
 
@@ -15,15 +15,15 @@ Connect GitHub during workspace setup to list your repositories and open pull re
 
 SuperPlane connects to GitHub Enterprise Cloud organizations on a `ghe.com` subdomain, such as `acme.ghe.com`. GitHub Enterprise Server isn't supported yet.
 
-GitHub Enterprise Cloud needs a SuperPlane Enterprise license. Without one, the option is marked **Enterprise** and can't be selected. See [Compare plan features](/billing/overview/#compare-plan-features).
+GitHub Enterprise Cloud needs a SuperPlane Enterprise license. See [Compare plan features](/billing/overview/#compare-plan-features).
 
-To connect it during workspace setup:
+The onboarding host chooser does not offer GitHub Enterprise Cloud. Set it up through your SuperPlane organization's integrations:
 
-1. Choose **GitHub Enterprise Cloud** as the Git host.
-2. Enter your GitHub hostname, such as `acme.ghe.com`. SuperPlane checks that it can reach the host.
-3. Enter the GitHub organization that will own the GitHub App, such as `acme`.
-4. Create and install the GitHub App in that organization. SuperPlane creates a private app for your host, so you don't register one by hand.
-5. Choose the repository. SuperPlane opens pull requests there.
+1. Open **Organization settings > Integrations** and start setup for **GitHub**.
+2. Choose **GitHub Enterprise Cloud** when GitHub setup asks where your GitHub is hosted.
+3. Enter your GitHub hostname, such as `acme.ghe.com`. SuperPlane checks that it can reach the host.
+4. Enter the GitHub organization that will own the GitHub App, such as `acme`.
+5. Create and install the GitHub App in that organization. SuperPlane creates a private app for your host.
 
 ### IP allow list
 

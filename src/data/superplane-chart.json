@@ -1,11 +1,11 @@
 {
-  "chartVersion": "1.1.0",
-  "imageTag": "v1.1.0",
+  "chartVersion": "1.1.1",
+  "imageTag": "v1.1.1",
   "token": "@@SUPERPLANE_CHART_VERSION@@",
-  "fleetManagerVersion": "v0.1.7",
-  "fleetManagerChartVersion": "0.1.7",
+  "fleetManagerVersion": "v0.2.0",
+  "fleetManagerChartVersion": "0.2.0",
   "fleetManagerToken": "@@FLEET_MANAGER_VERSION@@",
   "fleetManagerChartToken": "@@FLEET_MANAGER_CHART_VERSION@@",
-  "runnerVersion": "v0.2.1",
+  "runnerVersion": "v0.3.0",
   "runnerToken": "@@RUNNER_VERSION@@"
 }

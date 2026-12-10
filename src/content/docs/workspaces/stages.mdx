@@ -20,7 +20,7 @@ Insert this entry in your exported `stages` list before **Done** to add an empty
   automations: []
 ```
 
-To run an automation in this stage, see the [workspace manifest example](/workspaces/workspace-as-code/#the-manifest).
+To run an automation in this stage, see the [Factory YAML example](/reference/workspace-yaml/#example-bundle).
 
 Then plan and apply the change. You can also add, rename, reorder, and delete stages from **Edit stages** on the board.
 
@@ -83,5 +83,5 @@ Deleting a stage deletes the automations in it and cancels their unfinished auto
 
 - A workspace can have up to 64 stages.
 - Stage names are unique within the workspace and 1 to 64 characters long.
-- In a custom stage, automations use the **Task enters stage**, **Manual**, or **Webhook** trigger. See [Triggers](/automations/triggers/).
+- Custom stages support a subset of automation triggers. See [trigger compatibility](/reference/automation-yaml/#triggers).
 - The workspace manifest can remove only the stages you added.

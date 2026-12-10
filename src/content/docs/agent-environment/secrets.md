@@ -47,7 +47,7 @@ SuperPlane hides secret values in the automation run output.
 
 ## Rules
 
-- Only Bash steps can name secrets.
+- Bash steps can name secrets. Versions with JavaScript steps also support them in [JavaScript steps](/reference/automation-yaml/#steps).
 - Key names must be valid environment variable names. Two secrets in one automation can't share a key.
 - A secret must exist before you apply an automation that names it.
 - Secrets belong to the organization, so every workspace can use them.

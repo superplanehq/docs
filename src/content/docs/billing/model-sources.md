@@ -11,13 +11,13 @@ Choose one model source for each workspace: SuperPlane-provided models, your pro
 
 | Source | Available plans | How model use is paid for |
 | --- | --- | --- |
-| SuperPlane | All plans. | SuperPlane credits at provider API rates plus 10% on Pay-as-you-go, Starter and Team; custom rates on Enterprise. |
-| Your API key | Team and Enterprise. | Your Anthropic, OpenAI or OpenRouter account pays for tokens. SuperPlane adds no token markup. |
-| ChatGPT subscriptions | All plans. | Each task uses its owner's connected ChatGPT subscription for Codex. SuperPlane adds no token markup. |
+| Managed models | All plans. | SuperPlane credits at provider API rates plus 10% on Pay-as-you-go and Team; custom rates on Enterprise. |
+| Your API key | Team and Enterprise. | Your Anthropic, OpenAI or OpenRouter account pays for tokens. SuperPlane adds no charge. |
+| Your subscription | All plans. | Each task uses its owner's connected ChatGPT subscription for Codex. SuperPlane adds no charge. |
 
 </div>
 
-Sandbox time uses SuperPlane credits with every source. A connected provider key or Codex subscription does not cover sandbox charges. Read [Costs and budgets](/billing/costs-budgets/) to plan usage and [SuperPlane pricing](https://superplane.com/pricing/) for current plan terms.
+Hosted machines are billed at SuperPlane machine rates from your credits with every source, unless you run on your own machines on Team or Enterprise. A connected provider key or subscription does not cover hosted machine charges. Read [Costs and budgets](/billing/costs-budgets/) to plan usage and [SuperPlane pricing](https://superplane.com/pricing/) for current plan terms.
 
 Enterprise can also connect your organization's inference infrastructure, such as AWS Bedrock. [Contact the SuperPlane team](https://superplane.com/demo/) to discuss that setup.
 

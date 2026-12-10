@@ -26,7 +26,7 @@
   .brand-top-nav a { text-transform: uppercase; font: 10px var(--sl-font-mono); letter-spacing: .035em; color: #969d9c; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 10px; white-space: nowrap; transition: color .2s, text-decoration-color .2s; }
   .brand-top-nav a:hover, .brand-top-nav a[aria-current] { color: #f3f3ea; text-decoration-color: #f3f3ea; }
   .brand-search { margin-left: auto; width: clamp(13rem, 20vw, 21rem); }
-  .brand-search site-search button { border: 1px solid #292c2c !important; background: #101213; height: 37px; font-size: 12px; width: 100%; }
+  .brand-search site-search button[data-open-modal] { border: 1px solid #292c2c !important; background: #101213; height: 37px; font-size: 12px; width: 100%; }
   .brand-social { display: flex; gap: .8rem; }
   .brand-social svg { width: 16px; }
   .brand-button { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 1.6rem; border: 1px solid #f3f3ea; border-radius: 5px; background: #f3f3ea; color: #11110e; padding: 15px 20px; font: 500 10px var(--sl-font-mono); letter-spacing: .035em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
@@ -64,8 +64,8 @@
   .sl-markdown-content :is(h2,h3) { font-weight: 400 !important; color: #f3f3ea; letter-spacing: -.025em; text-wrap: balance; }
   .sl-markdown-content h2:not(:where(.not-content *)) { font-size: 28px !important; line-height: 1.25; margin-top: 3.8rem; padding-top: 2.5rem; border-top: 1px solid #252a28; margin-bottom: 1.4rem; }
   .sl-markdown-content h3:not(:where(.not-content *)) { font-size: 20px !important; margin-top: 2rem; margin-bottom: 1rem; }
-  .sl-markdown-content a:not(:where(.not-content *)) { color: #d7ddd5; text-decoration-color: #626d64; text-underline-offset: 4px; transition: text-decoration-color .2s; }
-  .sl-markdown-content a:not(:where(.not-content *)):hover { text-decoration-color: #ed8e09; }
+  .sl-markdown-content a:not(:where(.not-content *, .sl-anchor-link)) { color: #d6b83c; text-decoration-color: #d6b83c80; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+  .sl-markdown-content a:not(:where(.not-content *, .sl-anchor-link)):is(:hover, :focus-visible) { color: #f3f3ea; text-decoration-color: #d6b83c; }
   .sl-markdown-content li + li { margin-top: .5rem; }
   .sl-markdown-content .card-grid { gap: 14px; margin: 1.7rem 0 2.5rem; }
   .sl-link-card { background: #111314 !important; border: 1px solid #282d2b !important; border-radius: 6px !important; padding: 22px !important; box-shadow: none !important; min-height: 140px; transition: border-color .2s, background .2s !important; }
@@ -397,7 +397,7 @@
     .brand-header .brand-brand .site-logo { width: 220px; max-width: 220px; height: 66px; }
     .brand-header-controls { margin-inline-start: auto; flex-shrink: 0; }
     .brand-header .brand-search { width: clamp(160px, 20vw, 280px); min-width: 0; margin: 0; }
-    .brand-header .brand-search site-search button { height: 40px; }
+    .brand-header .brand-search site-search button[data-open-modal] { height: 40px; }
     .brand-header-controls .brand-website { background: #08090a; border-color: #353939; }
     .brand-header-controls .brand-button { padding-inline: 14px; }
   }
@@ -451,19 +451,19 @@
     :root, :root[data-theme] { --sl-nav-height: 5rem; }
     .brand-header-controls { padding: 4px; min-height: 44px; border-radius: 10px; }
     .brand-header-controls .brand-button { box-sizing: border-box; width: 96px; height: 34px; min-height: 34px; padding: 7px 12px; border-radius: 6px; }
-    .brand-header .brand-search site-search button { height: 34px; }
+    .brand-header .brand-search site-search button[data-open-modal] { height: 34px; }
   }
   @media(max-width:49.999rem) {
     .brand-header { gap: 8px; }
     .brand-more-button { margin-inline-end: 0; }
     .brand-header-controls { min-height: 36px; }
-    .brand-header .brand-search site-search button {
+    .brand-header .brand-search site-search button[data-open-modal] {
       display: inline-flex; align-items: center; justify-content: center;
       width: 36px; height: 36px; padding: 0; border: 0 !important;
       background: transparent; border-radius: 6px;
     }
-    .brand-header .brand-search site-search button svg { width: 18px; height: 18px; margin: 0; }
-    .brand-header .brand-search site-search button:hover { background: #242425; }
+    .brand-header .brand-search site-search button[data-open-modal] svg { width: 18px; height: 18px; margin: 0; }
+    .brand-header .brand-search site-search button[data-open-modal]:hover { background: #242425; }
     starlight-menu-button button {
       top: calc(var(--sl-nav-height) + 8px); inset-inline-start: 16px; inset-inline-end: auto;
       display: inline-flex; align-items: center; justify-content: center;
@@ -1484,5 +1484,92 @@
     color: var(--sl-color-gray-2);
     font-size: .875rem;
     line-height: 1.5;
+  }
+}
+
+/* Keep search controls separate from the scrolling results on small screens. */
+@layer starlight.user {
+  body[data-search-modal-open] { overflow: hidden; }
+
+  site-search #starlight__search .pagefind-ui__search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  site-search #starlight__search .pagefind-ui__search-clear::before {
+    width: 24px;
+    height: 24px;
+    mask-size: contain;
+    -webkit-mask-size: contain;
+  }
+  site-search #starlight__search .pagefind-ui__search-clear:focus-visible {
+    outline-offset: -4px;
+  }
+
+  @media (max-width: 49.999rem) {
+    site-search dialog {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+    site-search .dialog-frame {
+      --search-top: max(12px, env(safe-area-inset-top));
+      --search-side: max(12px, env(safe-area-inset-right));
+      padding: var(--search-top) var(--search-side) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+    }
+    site-search .search-container,
+    site-search .pagefind-ui {
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+    }
+    site-search #starlight__search { height: 100%; --sl-search-cancel-space: 72px; }
+    site-search .pagefind-ui__form {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 52px minmax(0, 1fr);
+      min-width: 0;
+    }
+    site-search #starlight__search .pagefind-ui__search-input {
+      grid-row: 1;
+      min-width: 0;
+      height: 52px;
+      font-size: 16px;
+      padding-inline-end: 48px;
+      border-radius: 8px;
+    }
+    site-search #starlight__search .pagefind-ui__search-clear {
+      top: 4px;
+      height: 44px;
+      width: 44px;
+    }
+    site-search button[data-close-modal] {
+      top: var(--search-top);
+      inset-inline-end: var(--search-side);
+      height: 52px;
+      min-width: 64px;
+      justify-content: center;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+    site-search .pagefind-ui__drawer {
+      grid-row: 2;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      min-width: 0;
+      min-height: 0;
+      align-content: start;
+    }
+    site-search .pagefind-ui__results-area { min-width: 0; }
+    site-search .pagefind-ui__result-link { overflow-wrap: anywhere; }
   }
 }

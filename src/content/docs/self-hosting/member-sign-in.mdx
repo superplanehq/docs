@@ -1,0 +1,42 @@
+---
+title: Let members sign in
+description: Choose how invited members sign in to a self-hosted SuperPlane installation, and configure email for invitations.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+The owner account signs in with a password. Other people need a way to sign in before you invite them. Configure one before you add members. This page is for installation administrators.
+
+<Aside type="caution">
+We do not recommend an installation where only the owner can sign in. Invited members cannot join, and nothing tells you that the invitation failed.
+</Aside>
+
+## Sign-in methods
+
+| Method | What you configure | What members get |
+| --- | --- | --- |
+| Password | Nothing | Invited members create a password account from the invitation link. |
+| Email | SMTP | SuperPlane emails invitations and verification codes. |
+| GitHub | [GitHub OAuth App](/self-hosting/github-oauth/) | **Continue with GitHub** and **Link GitHub**. |
+
+We recommend SMTP. Without SMTP, SuperPlane does not send invitation emails.
+
+## Configure SMTP
+
+1. Sign in as an installation administrator and open **Installation Admin** > **Settings**.
+2. Select the **Email** tab.
+3. In **SMTP configuration**, enter the host, port, username, password, and from address. Save the settings.
+
+SMTP in the [SMTP component](/components/smtp/) is a different setting. It sends email from automations only. It does not send invitations.
+
+## Invite members without SMTP
+
+Without SMTP, SuperPlane creates the invitation but does not send an email.
+
+1. Invite the member in **Settings** > **Members**.
+2. Select **Copy link** on the invitation and send the link to the member yourself.
+3. The member opens the link, then creates a password account with the invited email address. SuperPlane adds the member to the organization.
+
+The link opens the login page first. This is expected. The member signs up there.
+
+If sign-up asks for an email code that does not arrive, configure SMTP.

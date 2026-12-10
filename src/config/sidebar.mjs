@@ -86,6 +86,8 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "CLI", slug: "cli", attrs: { class: "nav-terminal" } },
+          { label: "Factory YAML", slug: "reference/workspace-yaml", attrs: { class: "nav-code" } },
+          { label: "Custom automation YAML", slug: "reference/automation-yaml", attrs: { class: "nav-code" } },
           { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
           { label: "MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
         ],
@@ -106,6 +108,9 @@ export const sidebar = [
       { label: "Overview", slug: "self-hosting/overview", attrs: { class: "nav-book" } },
       { label: "Install on a single VM", slug: "self-hosting/single-vm", attrs: { class: "nav-server" } },
       { label: "Install on your cloud", slug: "self-hosting/install", attrs: { class: "nav-server" } },
+      { label: "Member sign-in", slug: "self-hosting/member-sign-in", attrs: { class: "nav-users" } },
+      { label: "GitHub App", slug: "self-hosting/github-app", attrs: { class: "nav-code" } },
+      { label: "GitHub sign-in", slug: "self-hosting/github-oauth", attrs: { class: "nav-users" } },
       { label: "Troubleshooting", slug: "self-hosting/troubleshooting", attrs: { class: "nav-terminal" } },
       { label: "Upgrade and uninstall", slug: "self-hosting/upgrade-and-uninstall", attrs: { class: "nav-update" } },
     ],

@@ -1,9 +1,9 @@
 ---
 title: Install and connect the CLI
-description: Install the SuperPlane CLI, authenticate with an API token and inspect workspace tasks.
+description: Install the SuperPlane CLI, authenticate with an API token, and inspect or update workspaces.
 ---
 
-Use the SuperPlane command-line interface (CLI) to inspect workspaces and tasks from your terminal or scripts. This guide covers installation, API token authentication and read-only commands for users who already have access to a SuperPlane organization.
+Use the SuperPlane command-line interface (CLI) to inspect tasks and manage workspace configuration from your terminal or scripts. Install it and connect it to a SuperPlane organization before running commands.
 
 ## Install the CLI
 
@@ -76,6 +76,18 @@ Use command help to inspect the options supported by your installed version:
 superplane workspace --help
 superplane tasks --help
 ```
+
+## Change a workspace with YAML
+
+Use `workspace export` to save the workspace's name, stages, and automations. After editing the files, use `workspace plan` to preview changes and `workspace apply` to write them. These commands require an explicit `--workspace` key or UUID, even if you have selected an active workspace.
+
+```bash
+superplane workspace export --workspace WEB
+superplane workspace plan --workspace WEB
+superplane workspace apply --workspace WEB
+```
+
+Replace `WEB` with the key or UUID from `workspace list`. Run the commands from the repository root. The default manifest is `.superplane/main.yml`. For the full workflow, including an example edit and GitHub sync, see [Workspace as code](/workspaces/workspace-as-code/).
 
 ## Connect to a self-hosted installation
 

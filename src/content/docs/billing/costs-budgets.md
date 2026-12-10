@@ -3,7 +3,7 @@ title: Costs and budgets
 description: Estimate plan and usage charges, fund credits and control software factory spending.
 ---
 
-Plan for the monthly subscription, sandbox time and model use separately. Fund your organization's usage with credits, then review spending as you run tasks. Team and Enterprise include budget limits for groups, users, workspaces and individual tasks.
+Plan for seats, hosted machines and model use separately. Fund your organization's usage with credits, then review spending as you run tasks. Team and Enterprise include budget limits for groups, users, workspaces and individual tasks.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img
@@ -14,7 +14,7 @@ Plan for the monthly subscription, sandbox time and model use separately. Fund y
   />
 </figure>
 
-Use [Billing overview](/billing/overview/) to compare plans, and check [SuperPlane pricing](https://superplane.com/pricing/) for current rates and commercial terms.
+Use [Billing overview](/billing/overview/) to compare plans, and check [SuperPlane pricing](https://superplane.com/pricing/) for current plan terms.
 
 ## Know what contributes to cost
 
@@ -22,27 +22,28 @@ Use [Billing overview](/billing/overview/) to compare plans, and check [SuperPla
 
 | Cost | How it is charged | Where you pay |
 | --- | --- | --- |
-| Monthly plan | No monthly fee on Pay-as-you-go; per organization on Starter; per user on Team; custom on Enterprise. | SuperPlane subscription. |
-| Sandbox time | Compute used by automation runs, including those on your own model account. | SuperPlane credits. |
-| SuperPlane-provided tokens | Provider API rate plus 10% on Pay-as-you-go, Starter and Team; custom rates on Enterprise. | SuperPlane credits. |
-| Your provider API key | Your provider's token charges, with no SuperPlane token markup. Available on Team and Enterprise. | Your provider account. |
-| Your Codex subscription | Model use through the task owner's connected ChatGPT subscription. Available on all plans. | Your ChatGPT account. |
+| Seats | $20 per seat per month on Team. No monthly fee on Pay-as-you-go; custom on Enterprise. | SuperPlane subscription. |
+| Hosted machines | Machine time at SuperPlane machine rates with no markup. See [Hosted machines](/billing/overview/#hosted-machines). | SuperPlane credits. |
+| Managed models | Provider API rate plus 10% on Pay-as-you-go and Team; custom rates on Enterprise. | SuperPlane credits. |
+| Your provider API key | Your provider's token charges. SuperPlane adds no charge. Available on Team and Enterprise. | Your provider account. |
+| Your subscription | Model use through the task owner's connected ChatGPT subscription. Available on all plans. | Your ChatGPT account. |
+| Your own machines | Run on your infrastructure. SuperPlane bills no hosted machine time. Available on Team and Enterprise. | Your infrastructure. |
 
 </div>
 
-External services you connect can bill you separately. A retry can consume more sandbox time and model usage, so include repeated attempts when you estimate the cost of completing a task.
+External services you connect can bill you separately. A retry can consume more machine time and model usage, so include repeated attempts when you estimate the cost of completing a task.
 
 ## Estimate monthly spending
 
-Start with the subscription for your plan, then add expected sandbox charges and SuperPlane-provided model usage. Track charges to external model accounts separately so you can see the full cost of your workflow.
+Start with seats if you are on Team, then add expected hosted machine time and managed model usage. For machine time, multiply expected minutes by the [machine rate](/billing/overview/#hosted-machines). Track charges to external model accounts separately so you can see the full cost of your workflow.
 
-Run a small set of similar tasks before increasing volume. Record sandbox time, model usage, retry count and cost for each completed result. Use that baseline to estimate the credits you need for your expected task volume.
+Run a small set of similar tasks before increasing volume. Record machine time, model usage, retry count and cost for each completed result. Use that baseline to estimate the credits you need for your expected task volume.
 
 ## Keep credits available
 
-Buy credits for sandbox time and SuperPlane-provided model tokens. Top up when needed or schedule automatic purchases through your organization's billing settings. Review the credit balance alongside recent consumption before starting more work.
+Prepaid credits cover hosted machines and managed models. Top up when needed or schedule automatic purchases through your organization's billing settings. Review the credit balance alongside recent consumption before starting more work.
 
-Connecting your own provider key or ChatGPT subscription changes how model use is paid for. Sandbox time still draws from SuperPlane credits.
+Connecting your own provider key or ChatGPT subscription changes how model use is paid for. Hosted machines still draw from SuperPlane credits unless you run on your own machines.
 
 ## Set budget limits
 

@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+
+const labels: Record<string, string> = {
+  'get-started': 'Getting started', concepts: 'Concepts', workspaces: 'Workspaces',
+  automations: 'Automations', 'agent-environment': 'Agent environment',
+  integrations: 'Integrations', organization: 'Organization', guides: 'Guides',
+  insights: 'Insights', billing: 'Billing', 'use-cases': 'Use cases',
+  components: 'Components', 'self-hosting': 'Self-hosting',
+  'open-source': 'Open source', troubleshooting: 'Support and troubleshooting',
+  agents: 'Agent tools', cli: 'Command-line interface',
+};
+const pages = await getCollection('docs', ({ id, data }) =>
+  id !== '404' && id !== 'sitemap' && !data.draft &&
+  !data.head.some(({ tag, attrs }) => tag === 'meta' && attrs?.name === 'robots' && /noindex/i.test(String(attrs.content)))
+);
+const groups = new Map<string, { title: string; href: string }[]>();
+for (const page of pages) {
+  const slug = page.id.replace(/\/index$/, '');
+  const section = slug.split('/')[0];
+  const title = labels[section] ?? 'Other documentation';
+  if (!groups.has(title)) groups.set(title, []);
+  groups.get(title)!.push({ title: page.data.title, href: `/${slug}/` });
+}
+const sections = [...groups].sort(([a], [b]) => a.localeCompare(b));
+---
+<div class="documentation-sitemap">
+  {sections.map(([title, links]) => (
+    <section aria-labelledby={`sitemap-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+      <h2 id={`sitemap-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{title}</h2>
+      <ul>{links.sort((a, b) => a.title.localeCompare(b.title)).map((link) => <li><a href={link.href}>{link.title}</a></li>)}</ul>
+    </section>
+  ))}
+</div>

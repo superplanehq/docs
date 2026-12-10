@@ -1,9 +1,7 @@
 ---
-title: Welcome to SuperPlane
+title: SuperPlane documentation
 description: "SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes, and build your own software factory."
-head:
-  - tag: title
-    content: "SuperPlane Docs: Build Your Software Factory with Coding Agents"
+seoTitle: "SuperPlane Docs: Build Your Software Factory with Coding Agents"
 ---
 
 import DocsImage from "../../../components/DocsImage.astro";
@@ -51,7 +49,7 @@ For example, an issue says **“Add the YouTube channel to the Community page”
 - **Your own stages and automations:** Add or remove stages. Write automations with prompts, Bash commands or both, and set the approval points for every task, no matter who starts it.
 - **Your own verification loops:** Run CI, test a preview deployment if your repository creates one, and score merge confidence. Failures go back to an agent with their output for a fix and another automation run.
 - **Rules for what ships:** Publish your own checks on the pull request. Make the ones you need required in your Git host, so a failing check blocks the merge.
-- **Your factory in Git:** List stages and their automations in `.superplane/main.yml`. Define custom automations in separate YAML files. Review changes in a pull request and apply them with the SuperPlane CLI.
+- **Your factory in Git:** [Manage your workspace with YAML](/workspaces/workspace-as-code/). Review stage and automation changes in a pull request, then apply them with the CLI or sync them from GitHub.
 - **A process that outlasts your tools:** Switch models, move agents to your own runners or change CI providers. Your factory still follows the stages, checks and approvals your team defined.
 - **One record per task:** Every automation run, artifact, pull request and its cost stays on the task.
 

@@ -166,7 +166,7 @@ function buildLlmsTxt(sections) {
   const lines = [
     "# SuperPlane Docs",
     "",
-    "> SuperPlane documentation for building and operating an AI software factory.",
+    "> SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes and build your own software factory.",
     "",
     "This file provides a structured index of documentation pages for LLM-based tools.",
     "",
@@ -185,7 +185,7 @@ function buildLlmsFullTxt(sections) {
     "",
     "> Comprehensive companion to `/llms.txt` with full page content for the current docs table of contents.",
     "",
-    "SuperPlane Factory turns approved software tasks into tracked agent work.",
+    "SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes and build your own software factory.",
     "",
   ];
 

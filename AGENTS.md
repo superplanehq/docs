@@ -5,8 +5,7 @@ This document provides guidelines for AI agents working with the SuperPlane docu
 ## Repository Overview
 
 This repository contains the documentation for
-[SuperPlane Factory](https://github.com/superplanehq/superplane), an AI software
-factory for tracked agent work. The documentation site is built with
+[SuperPlane](https://github.com/superplanehq/superplane). SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes and build your own software factory. The documentation site is built with
 [Starlight](https://starlight.astro.build), a documentation framework built on
 [Astro](https://astro.build).
 

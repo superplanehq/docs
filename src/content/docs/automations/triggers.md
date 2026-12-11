@@ -11,7 +11,8 @@ A trigger is the event that starts an automation run. It also decides whether th
 | --- | --- | --- | --- |
 | Task enters stage | `task_enters_stage` | A task arrives in the automation's stage. | The task |
 | Task leaves stage | `task_leaves_stage` | A task leaves the automation's stage. | The task |
-| Pull request updated | `pull_request_updated` | The task's pull request changes. Only in **Verify**. | The task |
+| On PR opened | `pull_request_opened` | A pull request opens in a workspace repository. | The workspace |
+| Every pull request commit | `pull_request_updated` | A new pull request revision qualifies for the task's current stage. | The task |
 | Manual | `manual` | A person starts the automation. | A task or the workspace |
 | Schedule | `schedule` | A cron schedule fires. See [Schedules](/automations/schedules/). | The workspace |
 | Webhook | `webhook` | Another tool sends a request to a workspace webhook. See [Webhooks](/automations/webhooks/). | The workspace |
@@ -39,11 +40,19 @@ steps:
 
 An automation run in the workspace has no task, but it can create tasks. An automation that creates tasks is an [intake](/concepts/automations/#intakes).
 
+## Pull request triggers
+
+You can use both pull request triggers in any board column or custom stage that supports custom automations. Both use the workspace's GitHub or Bitbucket connection.
+
+**On PR opened** starts a workspace run even if no task tracks the pull request. To include draft pull requests, set `config.include_drafts: true` on the trigger. The trigger itself does not create or move tasks.
+
+**Every pull request commit** runs with the task that tracks the pull request. The task must be in the automation's stage. In **Verify**, the task must also be waiting after its line stage passed.
+
 ## Rules
 
-- An automation can have one each of `manual`, `task_enters_stage`, `task_leaves_stage`, and `pull_request_updated`. It can have several schedules and several webhooks, each webhook once.
-- Task triggers need `run_context: task`. Schedule and webhook triggers need `run_context: workspace`.
+- An automation can have one each of `manual`, `task_enters_stage`, `task_leaves_stage`, `pull_request_opened`, and `pull_request_updated`. It can have several schedules and several webhooks, each webhook once.
+- Task triggers and pull request updates need `run_context: task`. Schedules, webhooks, and pull request openings need `run_context: workspace`.
 - Task triggers and schedules can't share an automation.
-- In **Verify**, use `pull_request_updated` instead of `task_enters_stage`. `pull_request_updated` works only in **Verify**.
-- In a stage you added, automations use **Task enters stage**, **Manual**, or **Webhook**.
+- **Verify** does not support `task_enters_stage`.
+- In a stage you added, automations can use **Task enters stage**, **Manual**, **Webhook**, or either pull request trigger.
 - Give each trigger a unique `id` if you set one.

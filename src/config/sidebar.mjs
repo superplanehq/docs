@@ -86,6 +86,8 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "CLI", slug: "cli", attrs: { class: "nav-terminal" } },
+          { label: "Factory YAML", slug: "reference/workspace-yaml", attrs: { class: "nav-code" } },
+          { label: "Custom automation YAML", slug: "reference/automation-yaml", attrs: { class: "nav-code" } },
           { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
           { label: "MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
         ],

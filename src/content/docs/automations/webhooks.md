@@ -19,7 +19,7 @@ SuperPlane shows the secret once, after you create the webhook. Copy it into the
 
 ## Use the webhook in an automation
 
-Add a `webhook` trigger with the webhook's ID from the workspace settings:
+Add a `webhook` trigger. Replace the example UUID in `webhook_id` with the ID from **Settings** → **Webhooks** in your workspace.
 
 ```yaml
 apiVersion: v2
@@ -28,7 +28,7 @@ name: Feature requests
 triggers:
   - uses: webhook
     config:
-      webhook_id: <webhook-id>
+      webhook_id: 3ab1d0a2-9143-4f27-8eac-1eec21324cf1
 steps:
   - name: Turn the request into a task
     prompt: |

@@ -11,6 +11,8 @@ SuperPlane supports GitHub, GitHub Enterprise Cloud, and Bitbucket Cloud. GitLab
 
 Connect GitHub during workspace setup to list your repositories and open pull requests. The same connection powers the [GitHub issues and Dependabot intakes](/guides/intake-sources/).
 
+To apply workspace YAML when a branch changes, [set up GitHub sync](/workspaces/workspace-as-code/#set-up-github-sync) in **Agent** settings. The sync source has its own repository and branch selection.
+
 ## GitHub Enterprise Cloud
 
 SuperPlane connects to GitHub Enterprise Cloud organizations on a `ghe.com` subdomain, such as `acme.ghe.com`. GitHub Enterprise Server isn't supported yet.

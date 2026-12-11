@@ -13,15 +13,15 @@ You can view the list when you can read the workspace. You can change it when yo
 
 ## Set the model for an automation
 
-Each automation sets its model and thinking level in its `agent` settings:
+For a custom automation, add this `agent` section to its YAML file. Replace `your_model_id` with a model ID available in the workspace.
 
 ```yaml
 agent:
-  model: <model-id>
+  model: your_model_id
   thinking_level: high
 ```
 
-Use a model from the workspace's list. Export the workspace to see the model IDs your automations use today. See [Workspace as code](/workspaces/workspace-as-code/).
+For a built-in automation that runs an agent, set `with.agent.model` and `with.agent.thinking_level` on its entry in the [workspace manifest](/workspaces/workspace-as-code/). The export includes built-in settings that differ from their defaults.
 
 Match the model to the job. A stronger model with more thinking suits implementation. A lighter model with less thinking suits routine checks and costs less per automation run.
 

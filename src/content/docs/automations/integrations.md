@@ -46,7 +46,7 @@ steps:
       console.log(`Linked GitHub #${issue.number} to Jira ${ticket.key}`);
 ```
 
-In this example, `github.getIssue` reads from GitHub, while `jira.createIssue` and `github.createIssueComment` create data in Jira and GitHub.
+In this example, `github.getIssue` reads from GitHub, while `jira.createIssue` and `github.createIssueComment` write data to Jira and GitHub.
 
 ### Connection binding rules
 
@@ -56,54 +56,41 @@ In this example, `github.getIssue` reads from GitHub, while `jira.createIssue` a
 - **Deletions:** Deleting a connection stops calls from automations pinned to it. Creating a new connection with the same name does not switch existing automations automatically; republish the automation to bind the replacement.
 - **Capabilities:** Each selected connection enables every catalog action that the connection's configured capabilities permit. Unselected connections, non-ready connections, or revoked capabilities fail with `SuperPlaneError` (`code: "forbidden"`).
 
-## GitHub actions (`superplane.github.*`)
+## Discover actions and schemas
 
-The synchronous catalog includes 28 GitHub actions. Issue, pull request, comment, deployment, and release identifiers are passed as strings (`issueNumber`, `pullNumber`, `commentId`, `deploymentId`, `releaseId`). Methods return the GitHub response directly, including arrays for label actions and `null` when `findPullRequest` or `getRepositoryPermission` finds no match. Unknown provider fields have the TypeScript type `unknown`.
+Every JavaScript method, runner CLI action, and Prompt MCP tool is generated from one shared action catalog. Because the catalog grows as providers opt in, discover exact action inputs and outputs from the live catalog rather than hardcoding schemas from memory:
 
-Partial-update actions (`updateIssue`, `updateIssueComment`, `updatePullRequest`, `updateRelease`) keep current values for omitted fields and preserve explicit `false` values or empty arrays (`labels: []`, `assignees: []`).
+| Where you work | How to discover available actions and schemas |
+| --- | --- |
+| **Automation editor (JavaScript)** | Autocomplete on `superplane.github.` and `superplane.jira.` shows generated TypeScript method names, required fields, optional fields, and return types. |
+| **Bash step (runner CLI)** | Run `superplane integrations list` to see the actions permitted for the current run, then `superplane integrations describe <provider>.<method>` for its JSON input and output schemas. |
+| **Prompt step (MCP)** | The agent receives only the snake_case tools permitted by the run's selected connections (such as `github_get_issue` and `jira_update_issue`), each with its typed schema and `readOnlyHint` flag. |
+| **Component reference docs** | Read [GitHub component actions](/components/github/#actions) and [Jira component actions](/components/jira/#actions) for field-by-field parameter descriptions and example payloads. |
 
-Actions marked **External write** create, modify, or delete data in GitHub.
+## Exposed catalog actions
 
-| Method | Effect | Required inputs (and optional inputs) | Returns |
-| --- | --- | --- | --- |
-| `addIssueAssignee` | **External write** | `repository`, `issueNumber`, `assignees` (`string[]`) | `GitHubIssue` |
-| `addIssueLabel` | **External write** | `repository`, `issueNumber`, `labels` (`string[]`) | `GitHubLabel[]` |
-| `addPullRequestReviewers` | **External write** | `repository`, `pullNumber` (`reviewers`, `teamReviewers`) | `GitHubPullRequest` |
-| `addReaction` | **External write** | `repository`, `commentId` (`content`, `target`: `issueComment` or `reviewComment`) | `GitHubReaction` |
-| `createDeployment` | **External write** | `repository`, `ref`, `environment` (`autoMerge`, `description`, `productionEnvironment`, `requiredContexts`, `task`, `transientEnvironment`) | `GitHubDeployment` |
-| `createDeploymentStatus` | **External write** | `repository`, `deploymentId`, `state` (`pending`, `queued`, `in_progress`, `success`, `failure`, `error`, `inactive`; optional `description`, `environment`, `environmentUrl`, `logUrl`) | `GitHubDeploymentStatus` |
-| `createIssue` | **External write** | `repository`, `title` (`body`, `assignees`, `labels`) | `GitHubIssue` |
-| `createIssueComment` | **External write** | `repository`, `issueNumber`, `body` (works on issues and pull requests) | `GitHubComment` |
-| `createPullRequest` | **External write** | `repository`, `head`, `title` (`base`, `body`, `draft`) | `GitHubPullRequest` |
-| `createRelease` | **External write** | `repository`, plus `tagName` when `versionStrategy` is omitted or `manual` (optional `versionStrategy`: `patch`, `minor`, `major`; `name`, `body`, `draft`, `prerelease`, `generateReleaseNotes`) | `GitHubRelease` |
-| `createReview` | **External write** | `repository`, `pullNumber`, `event` (`APPROVE`, `REQUEST_CHANGES`, `COMMENT`; `body` required for `REQUEST_CHANGES` and `COMMENT`) | `GitHubReview` |
-| `deleteRelease` | **External write** | `repository`, plus `tagName` when `releaseStrategy` is omitted or `specific` (optional `releaseStrategy`: `latest`, `latestDraft`, `latestPrerelease`; `deleteTag`) | `GitHubDeletedRelease` |
-| `findPullRequest` | Read | `repository`, `head` (`base`, `state`: `open`, `closed`, `all`) | `GitHubPullRequest \| null` |
-| `getCombinedCommitStatus` | Read | `repository`, `ref` | `GitHubCombinedCommitStatus` |
-| `getIssue` | Read | `repository`, `issueNumber` | `GitHubIssue` |
-| `getRelease` | Read | `repository`, plus `tagName` for `specific` (default) or `releaseId` for `byId` (or `releaseStrategy`: `latest`, `latestDraft`, `latestPrerelease`) | `GitHubRelease` |
-| `getRepositoryPermission` | Read | `repository`, `username` (`fallbackUsername`) | `GitHubRepositoryPermission \| null` |
-| `getWorkflowUsage` | Read | Optional `repositories` | `GitHubWorkflowUsage` |
-| `listCheckRunsForRef` | Read | `repository`, `ref` (`checkName`, `filter`: `latest` or `all`, `status`: `queued`, `in_progress`, `completed`) | `GitHubCheckRuns` |
-| `listPullRequestReviewCandidates` | Read | `repository`, `pullNumber` | `GitHubReviewCandidates` |
-| `markPullRequestReadyForReview` | **External write** | `repository`, `pullNumber` | `GitHubPullRequest` |
-| `publishCommitStatus` | **External write** | `repository`, `sha`, `state` (`pending`, `success`, `failure`, `error`), `context` (`description`, `targetUrl`) | `GitHubCommitStatus` |
-| `removeIssueAssignee` | **External write** | `repository`, `issueNumber`, `assignees` (`failIfNotFound`) | `GitHubIssue` |
-| `removeIssueLabel` | **External write** | `repository`, `issueNumber`, `labels` (`failIfNotFound`) | `GitHubLabel[]` |
-| `updateIssue` | **External write** | `repository`, `issueNumber` (`title`, `body`, `state`, `assignees`, `labels`) | `GitHubIssue` |
-| `updateIssueComment` | **External write** | `repository`, `commentId`, `body` | `GitHubComment` |
-| `updatePullRequest` | **External write** | `repository`, `pullNumber` (`title`, `body`, `state`, `base`, `labels`, `assignees`) | `GitHubPullRequest` |
-| `updateRelease` | **External write** | `repository`, plus `tagName` when `releaseStrategy` is omitted or `specific` (`name`, `body`, `draft`, `prerelease`, `generateReleaseNotes`) | `GitHubRelease` |
+Actions in the **External write** column create, modify, or delete data in GitHub or Jira.
 
-### Actions outside the catalog
+### GitHub (`superplane.github.*`)
 
-Raw `github.mergePullRequest` is not exposed through `superplane.github.*`, `superplane integrations`, or integration MCP tools. To merge a task's pull request, use the guarded task pull request operation (`superplane.pullRequests.merge`, `superplane task pr merge`, or MCP `merge_pull_request`) with `github_pull_request_tools`, which enforces Factory checks, `expected_head_sha`, and GitHub branch protection rules. See [JavaScript SDK](/automations/javascript-sdk/#pull-requests).
+28 synchronous GitHub actions are available.
 
-Other providers and actions that depend on durable scheduling or canvas publication state (such as workflow dispatch, waiting for checks, or managed PR review and check publications) also remain outside this synchronous catalog.
+| Area | Read actions | External write actions |
+| --- | --- | --- |
+| **Issues and comments** | `getIssue` | `createIssue`, `updateIssue`, `createIssueComment`, `updateIssueComment`, `addReaction`, `addIssueAssignee`, `removeIssueAssignee`, `addIssueLabel`, `removeIssueLabel` |
+| **Pull requests and reviews** | `findPullRequest`, `listPullRequestReviewCandidates` | `createPullRequest`, `updatePullRequest`, `markPullRequestReadyForReview`, `addPullRequestReviewers`, `createReview` |
+| **Checks and commit statuses** | `listCheckRunsForRef`, `getCombinedCommitStatus` | `publishCommitStatus` |
+| **Releases** | `getRelease` | `createRelease`, `updateRelease`, `deleteRelease` |
+| **Deployments** | — | `createDeployment`, `createDeploymentStatus` |
+| **Permissions and usage** | `getRepositoryPermission`, `getWorkflowUsage` | — |
 
-## Jira actions (`superplane.jira.*`)
+### Jira (`superplane.jira.*`)
 
-The catalog exposes all six Jira actions. When you supply `project`, SuperPlane verifies that the target issue belongs to that project before making changes. In `updateIssue`, omitted fields stay unchanged, while explicit `false` (`notifyUsers: false`) and empty arrays (`labels: []`) are preserved.
+All six Jira actions are available.
+
+| Area | Read actions | External write actions |
+| --- | --- | --- |
+| **Issues and workflows** | `getIssue`, `getWorkflow` | `createIssue`, `updateIssue`, `transitionIssue`, `deleteIssue` |
 
 ```javascript
 const updated = await superplane.jira.updateIssue({
@@ -121,16 +108,18 @@ const workflow = await superplane.jira.getWorkflow({
 console.log(workflow.availableTransitions);
 ```
 
-Actions marked **External write** create, modify, or delete data in Jira.
+### Input and return conventions
 
-| Method | Effect | Required inputs (and optional inputs) | Returns |
-| --- | --- | --- | --- |
-| `createIssue` | **External write** | `project`, `issueType`, `summary` (`description`, `assignee`, `status`) | `JiraIssue` (`id`, `key`, `self`, `fields`) |
-| `deleteIssue` | **External write** | `project`, `issueKey` (`deleteSubtasks`, default `false`) | `JiraDeletedIssue` (`id`, `key`, `deleted`) |
-| `getIssue` | Read | `project`, `issueKey` (`expand`) | `JiraIssue` |
-| `getWorkflow` | Read | `project`, `issueKey` | `JiraWorkflow` (`issueKey`, `currentStatus`, `statuses`, `availableTransitions`) |
-| `transitionIssue` | **External write** | `issueKey`, `targetStatus` (`project`, `comment`, `resolution`) | `JiraIssue` |
-| `updateIssue` | **External write** | `project`, `issueKey` (`summary`, `description`, `issueType`, `assignee`, `priority`, `labels`, `notifyUsers`) | `JiraIssue` |
+- **String IDs in GitHub:** Pass numeric GitHub identifiers (`issueNumber`, `pullNumber`, `commentId`, `deploymentId`, `releaseId`) as strings, matching the component action inputs. `createIssueComment` works on both issues and pull request conversations.
+- **Partial updates:** Update actions (`github.updateIssue`, `github.updateIssueComment`, `github.updatePullRequest`, `github.updateRelease`, `jira.updateIssue`) keep current values for omitted fields and preserve explicit `false` values (`notifyUsers: false`, `draft: false`) and empty arrays (`labels: []`, `assignees: []`).
+- **Jira project check:** When you pass `project` to a Jira action, SuperPlane verifies that the target issue belongs to that project before applying changes.
+- **Direct provider responses:** SDK and CLI calls return the provider response directly, including arrays (such as `GitHubLabel[]`) and `null` when `github.findPullRequest` or `github.getRepositoryPermission` finds no match. Unknown provider fields have the TypeScript type `unknown`.
+
+### Actions outside the catalog
+
+Raw `github.mergePullRequest` is not exposed through `superplane.github.*`, `superplane integrations`, or integration MCP tools. To merge a task's pull request, use the guarded task pull request operation (`superplane.pullRequests.merge`, `superplane task pr merge`, or MCP `merge_pull_request`) with `github_pull_request_tools`, which enforces Factory checks, `expected_head_sha`, and GitHub branch protection rules. See [JavaScript SDK](/automations/javascript-sdk/#pull-requests).
+
+Other providers and actions that depend on durable scheduling or canvas publication state (such as `github.runWorkflow`, `github.waitForPullRequestChecks`, or managed PR review and check publications) also remain outside this synchronous catalog.
 
 ## Equivalent calls in Bash and Prompt steps
 

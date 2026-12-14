@@ -1,0 +1,211 @@
+---
+title: Integration access
+description: Bind organization integrations to custom automations and call them through the JavaScript SDK, runner CLI, or Prompt MCP tools.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Custom automations can call organization integrations—GitHub, GitLab, Jira, Linear, Sentry, and Slack—from JavaScript steps, Bash steps, and Prompt steps. Provider credentials stay on the SuperPlane server, and every call authenticates with an automatically renewed, run-scoped SuperPlane token.
+
+## Bind organization connections
+
+Select a ready organization connection in automation settings, or reference its unique name in automation YAML under `integrations`:
+
+```yaml
+apiVersion: v2
+kind: Automation
+name: Sync issue triage
+integrations:
+  github:
+    uses: engineering-github
+  jira:
+    uses: engineering-jira
+triggers:
+  - uses: manual
+steps:
+  - name: Sync GitHub issue to Jira
+    javascript: |
+      import superplane from "@superplane/sdk";
+
+      const issue = await superplane.github.getIssue({
+        repository: "acme/api",
+        issueNumber: "42",
+      });
+
+      const ticket = await superplane.jira.createIssue({
+        project: "ENG",
+        issueType: "Task",
+        summary: issue.title,
+        description: `Imported from ${issue.html_url}`,
+      });
+
+      await superplane.github.createIssueComment({
+        repository: "acme/api",
+        issueNumber: "42",
+        body: `Tracked in Jira as ${ticket.key}.`,
+      });
+
+      console.log(`Linked GitHub #${issue.number} to Jira ${ticket.key}`);
+```
+
+In this example, `github.getIssue` reads from GitHub, while `jira.createIssue` and `github.createIssueComment` write data to Jira and GitHub.
+
+### Connection binding rules
+
+- **One connection per provider:** Select at most one connection per provider (`github`, `gitlab`, `jira`, `linear`, `sentry`, `slack`) in an automation.
+- **Pinned at publication:** Publishing resolves each `uses` name in your organization and pins the connection ID to that published revision. The connection must be in the `ready` state for that provider.
+- **Renames:** Renaming a connection does not break published bindings, because they stay pinned by ID. Update `uses` in YAML before publishing a new revision.
+- **Deletions:** Deleting a connection stops calls from automations pinned to it. Creating a replacement with the same name does not switch existing automations automatically; republish to bind the replacement.
+- **Capabilities:** Each selected connection enables every catalog action that the connection's capabilities permit. Unselected connections, non-ready connections, or revoked capabilities fail with `SuperPlaneError` (`code: "forbidden"`).
+
+## Call an integration across step types
+
+The same selected connections, capabilities, and server-side checks work across JavaScript, Bash, and Prompt steps.
+
+<Tabs syncKey="integration-interface">
+  <TabItem label="JavaScript (SDK)">
+
+Call `superplane.<provider>.<method>(input)` directly. Methods return the provider response object, array, or `null` when a lookup finds no match. Unknown provider fields have the TypeScript type `unknown`.
+
+```javascript
+import superplane from "@superplane/sdk";
+
+const issue = await superplane.github.getIssue({
+  repository: "acme/api",
+  issueNumber: "42",
+});
+
+await superplane.github.createIssueComment({
+  repository: "acme/api",
+  issueNumber: "42",
+  body: `Reviewed "${issue.title}". Checks passed.`,
+});
+```
+
+  </TabItem>
+  <TabItem label="Bash (CLI)">
+
+Use `superplane integrations` to discover actions permitted for the run, inspect their JSON schemas, and invoke them with `--json` or `--file` (use `-` to read stdin). Calls write the provider JSON to stdout; failures write to stderr and exit with status `1`.
+
+```bash
+superplane integrations list
+superplane integrations describe github.createIssueComment
+superplane integrations call github.createIssueComment --json \
+  '{"repository":"acme/api","issueNumber":"42","body":"Checks passed."}'
+superplane integrations call jira.updateIssue --file update.json
+cat update.json | superplane integrations call jira.updateIssue --file -
+```
+
+  </TabItem>
+  <TabItem label="Prompt (MCP)">
+
+Prompt agents receive named snake_case MCP tools such as `github_get_issue`, `github_create_issue_comment`, `jira_update_issue`, `linear_search_issues`, `sentry_list_issues`, and `slack_send_text_message`.
+
+```text
+Read GitHub issue 42 in acme/api and post a comment confirming that verification checks passed.
+```
+
+Tool discovery lists only actions for ready, selected connections whose capabilities permit them, along with typed input/output schemas and `readOnlyHint` annotations. Structured MCP results wrap the provider payload in `{ result: ... }` so arrays and `null` satisfy the MCP object contract.
+
+  </TabItem>
+</Tabs>
+
+## Discover actions and schemas
+
+All three interfaces are generated from one shared action catalog. Because the catalog covers dozens of actions and grows as providers opt in, discover exact action names and schemas directly from the live catalog:
+
+- **In the automation editor:** Autocomplete on `superplane.<provider>.` shows generated TypeScript method names, required and optional inputs, and return types.
+- **In a Bash step:** Run `superplane integrations list` for the actions permitted in the current run, and `superplane integrations describe <provider>.<method>` for full JSON input and output schemas.
+- **In a Prompt step:** The runner MCP server exposes only the tools permitted for the run's selected connections through `tools/list`, with `readOnlyHint` marking read-only actions versus external writes.
+- **In component reference docs:** See the provider component pages linked below for field descriptions and example payloads.
+
+## Supported integrations
+
+Actions that create, update, transition, comment on, react to, merge, trigger, or delete external resources modify data in the connected provider. Confirm before retrying any write action.
+
+### GitHub
+
+Bind with `integrations.github.uses`. Exposes 28 synchronous actions covering issues, comments, labels, assignees, pull requests, reviews, check runs, commit statuses, releases, deployments, repository permissions, and workflow usage. See [GitHub component actions](/components/github/#actions).
+
+- Pass GitHub resource numbers (`issueNumber`, `pullNumber`, `commentId`, `deploymentId`, `releaseId`) as strings. `createIssueComment` works on both issues and pull request conversations.
+- Update actions keep omitted fields unchanged and preserve explicit `false` values and empty arrays (`labels: []`, `assignees: []`). `findPullRequest` and `getRepositoryPermission` return `null` when nothing matches.
+- Raw `github.mergePullRequest` is excluded. To merge a task's pull request, use `superplane.pullRequests.merge`, which enforces Factory checks, `expected_head_sha`, and GitHub branch protection rules. See [JavaScript SDK](/automations/javascript-sdk/#pull-requests).
+
+### GitLab
+
+Bind with `integrations.gitlab.uses`. Exposes actions covering issues, merge requests, diffs, discussions, reviews, approvals, merges, pipelines, jobs, logs, artifacts, deployments, releases, and commit statuses. See [GitLab component actions](/components/gitlab/#actions).
+
+- Pass `project` and resource IDs as strings. Only projects accessible to the connected account can be used.
+- List actions accept `page` and `perPage` (default 20, max 100) and return `nextPage` when more pages exist. List responses over 2 MiB fail; reduce `perPage`. Job logs return up to 128 KiB (`truncated` indicates more); job artifacts return base64 archives up to 512 KiB.
+- Update actions keep omitted fields unchanged. Issue and merge request labels append; pass an empty assignee or milestone list to clear it.
+
+### Jira
+
+Bind with `integrations.jira.uses`. Exposes all six Jira actions: `getIssue`, `getWorkflow`, `createIssue`, `updateIssue`, `transitionIssue`, and `deleteIssue`. See [Jira component actions](/components/jira/#actions).
+
+- When you supply `project`, SuperPlane verifies that the target issue belongs to that project before making changes.
+- `updateIssue` keeps omitted fields unchanged and preserves explicit `false` (`notifyUsers: false`) and empty arrays (`labels: []`).
+
+```javascript
+const updated = await superplane.jira.updateIssue({
+  project: "ENG",
+  issueKey: "ENG-128",
+  labels: [],
+  notifyUsers: false,
+});
+const workflow = await superplane.jira.getWorkflow({ project: "ENG", issueKey: updated.key });
+console.log(workflow.availableTransitions);
+```
+
+### Linear
+
+Bind with `integrations.linear.uses`. Exposes actions covering issue reads, searches, creation, updates, archiving, deletion, teams, projects, cycles, workflow states, assignees, labels, comments, attachments, and reactions. See [Linear component actions](/components/linear/#actions).
+
+- List and search actions require a team or project ID, default to 25 items (max 100), and return `{ nodes, pageInfo }`. Pass `pageInfo.endCursor` as `after` with the same filters while `hasNextPage` is `true`.
+- `updateIssue` keeps omitted fields unchanged. Pass `""` for `description`, `assignee`, or `project` to clear them, `"0"` to clear priority, and `[]` to clear labels. Explicit `null` inputs are rejected.
+- `archiveIssue` also archives sub-issues, and `deleteIssue` moves the issue and accessible sub-issues to Linear's trash (30-day grace period).
+
+### Sentry
+
+Bind with `integrations.sentry.uses`. Exposes 16 actions covering alerts (`listAlerts`, `getAlert`, `createAlert`, `updateAlert`, `deleteAlert`), issue investigation and triage (`listIssues`, `getIssue`, `enrichIssue`, `listIssueEvents`, `getIssueEvent`, `updateIssue`, `linkGitHubIssue`), projects, releases, and deploys. See [Sentry component actions](/components/sentry/#actions).
+
+- List actions return `{ items, nextCursor }` (`limit` 1–100, default 25). Pass a nonempty `nextCursor` as `cursor` with the same filters.
+- `updateIssue` keeps omitted fields unchanged. Pass `assignedTo: ""` to unassign, or `user:<id>` / `team:<id>` from the project to assign. Set `status` to `resolved`, `unresolved`, or `ignored`.
+
+### Slack
+
+Bind with `integrations.slack.uses`. Exposes actions covering messages and threads (`sendTextMessage`, `sendThreadReply`, `updateMessage`, `deleteMessage`), conversations, users, reactions, file uploads, and interactive button handoffs (`waitForButtonClick`, `getInteraction`, `cancelInteraction`). See [Slack component actions](/components/slack/#actions).
+
+- Use Slack channel IDs (such as `C012345`) and keep message timestamps (`ts`, `threadTs`) as strings.
+- `updateMessage` keeps omitted `text` or `blocks`; pass `blocks: []` to clear blocks. File uploads accept base64 content up to 128 KiB decoded (`uploadFile`, then `completeFileUpload`).
+- `waitForButtonClick` posts the message and returns an `operationId`. Poll `getInteraction({ operationId })` in the same run until `state` leaves `pending` (`completed`, `timed_out`, `failed`, or `canceled`); read `value` only when `state` is `completed`.
+
+### Actions outside the catalog
+
+Actions that depend on durable canvas state or webhook subscriptions remain outside the runner catalog. This includes `github.mergePullRequest`, `github.runWorkflow`, `github.waitForPullRequestChecks`, managed pull request review/check publications, and trigger subscriptions such as `sentry.onIssue`.
+
+## Error handling and mutation retries
+
+Server-side integration calls time out after 55 seconds (the runner HTTP client times out after 60 seconds). Failures throw `SuperPlaneError` in JavaScript, exit with status `1` in Bash, and return an error result in MCP:
+
+- `invalid_input` (`400`): invalid action arguments or mismatched Jira `project`.
+- `forbidden` (`403`): connection unselected, not ready, deleted, missing capability, or run inactive.
+- `not_found` (`404`): unknown action or missing upstream resource.
+- `rate_limited` (`429`, `retryable: true`): upstream provider rate limit.
+- `provider_error` (`502`): upstream provider returned an error or missing OAuth credentials.
+- `timeout` (`504`, `retryable: true`): action exceeded its deadline or the run was cancelled.
+
+**Warning:** Neither `@superplane/sdk` nor `superplane integrations` retries automatically. Before retrying any write action after a timeout, rate limit, or unclear failure, query the provider first to verify whether the change already took effect.
+
+## Credentials and token renewal
+
+SuperPlane keeps all organization integration credentials (OAuth tokens, GitHub App keys, bot tokens, and API tokens) on the server. Integration API calls execute on the server using the pinned organization connection and never expose provider credentials to the runner sandbox.
+
+Inside the runner, `@superplane/sdk`, `superplane task`, `superplane integrations`, and the built-in MCP server authenticate to SuperPlane with a short-lived, run-scoped access token:
+
+1. **No lifetime lost in queue:** The dispatch worker stores encrypted authorization metadata with the task instead of minting a long-lived token up front. The runner confirms task receipt and requests its first access token only when execution begins (retrying up to three times on temporary errors).
+2. **Five-minute token lifetime:** Each access token lasts at most five minutes and never outlives the run's execution timeout.
+3. **Why runs longer than five minutes still work:** While the automation runs, the trusted runner process automatically requests a fresh access token after three-fifths of the token's lifetime (three minutes for a five-minute token) using its runner process credential. The runner atomically replaces the file at `SUPERPLANE_RUNNER_TOKEN_FILE` (mounted read-only in container tasks so replacements are immediately visible). Every SDK, CLI, and MCP request reads `SUPERPLANE_RUNNER_TOKEN_FILE` right before sending the HTTP request, so long scripts, multi-step runs, and long agent sessions keep working up to the automation `timeout` (up to `24h`) without re-authenticating.
+4. **Immediate revocation and fixed permissions:** Renewal cannot add permissions or change integration bindings. SuperPlane rechecks execution state, published bindings, and active grants on every renewal and every tool call. Cancelling or finishing a run blocks further tool calls immediately, even before the current five-minute token expires. If renewal stays unavailable at expiry, the runner stops the run and deletes the token file.
+
+A step with shell access can read its current token from `SUPERPLANE_RUNNER_TOKEN_FILE`, so short token lifetimes bound the impact of a leaked run token while keeping provider credentials off the runner. Model provider sessions, Git credentials, selected automation `secrets`, and external MCP server credentials are managed separately.

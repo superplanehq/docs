@@ -5,9 +5,9 @@ description: Manage tasks, owners, checks, artifacts and pull requests from agen
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-Use SuperPlane tools in your automations to manage tasks, owners, checks, artifacts and pull requests. Describe the result in an agent prompt, or call `superplane task` from a runner Bash step. The agent receives tool descriptions through Model Context Protocol (MCP) and selects the tools it needs.
+Use SuperPlane tools in your automations to manage tasks, owners, checks, artifacts and pull requests. Describe the result in an agent prompt, call `superplane task` from a runner Bash step, or use [`@superplane/sdk`](/automations/javascript-sdk/) in a JavaScript step. The agent receives tool descriptions through Model Context Protocol (MCP) and selects the tools it needs.
 
-SuperPlane supplies the credentials for each automation run and adds the Bash command to its `PATH`. Changes apply to the current task; task queries and creation use its workspace. Check queries accept an explicit task. Both interfaces use the same permissions.
+SuperPlane supplies an automatically renewed, run-scoped credential for each automation run and adds `superplane task` and `superplane integrations` to `PATH`. Changes apply to the current task on task runs; workspace runs can list, find, create, and import tasks, or attach to and move waiting tasks. Both interfaces use the same backend permissions. For organization integration actions (GitHub, GitLab, Jira, Linear, Sentry, and Slack), see [Integration access](/automations/integrations/).
 
 Select **Prompt (MCP)** or **Bash** in any example to switch all examples on this page.
 
@@ -137,9 +137,9 @@ superplane task create \
 
 ### Move a task to another stage
 
-Move the current open task to a chosen stage or the next stage on its line. Movement takes effect immediately, without waiting for unfinished source-stage work to pass. SuperPlane removes superseded queued work, requests cancellation of other unfinished automation runs in the source stage, and starts or queues destination automations under existing execution limits.
+Move an open task immediately to a chosen stage, the next stage, or the previous stage on its recorded line. On a task run, omit the task selector to move the current task; SuperPlane removes superseded queued work, requests cancellation of other unfinished automation runs in the source stage, and starts or queues destination automations under existing execution limits. On a workspace run (such as a webhook automation), pass the waiting task after calling `attach_task`.
 
-Use the stage's stable key, not its display name. Destinations must belong to the line recorded when this task started, including custom stages, `backlog` and `done`. Next-stage movement follows that recorded order, even if you edit the line later.
+Pass a stage key or stage name on the line recorded when the task started, including custom stages, `Backlog`, and `Done`. Next and previous movement follows that recorded order, even if you edit the line later.
 
 <Tabs syncKey="agent-tool-interface">
   <TabItem label="Prompt (MCP)">
@@ -154,46 +154,118 @@ Report the destination and resulting task state.
 To choose a destination instead:
 
 ```text
-Move this task to the stage with key done and complete it now.
+Move this task to the Done stage and complete it now.
 ```
 
   </TabItem>
   <TabItem label="Bash">
 
-Move to the next recorded stage:
+Move to the next or previous recorded stage:
 
 ```sh
 superplane task move --next
+superplane task move --previous
 ```
 
-To choose a destination instead:
+To choose a destination instead (add `--task` on a workspace run):
 
 ```sh
-superplane task move --column done
+superplane task move --stage "Done"
+superplane task move --task SP-42 --stage "Done"
 ```
 
-Use exactly one of `--column` or `--next` per command.
+Use one of `--stage`, `--next`, or `--previous` per command (`--column` remains an alias for `--stage`).
 
   </TabItem>
 </Tabs>
 
-Moving to `backlog` ends the active line traversal and returns the task to `draft`; use the existing **Start** action to start it again. Moving to `done` closes the task as completed. Choosing the current stage leaves its work unchanged. Empty destinations follow their existing auto-advance setting, so the returned destination can be a later stage.
+Moving to `Backlog` ends the active line traversal and returns the task to `draft`; use **Start** to start it again. Moving to `Done` closes the task as completed. Choosing the current stage leaves its work unchanged. Empty destinations follow their auto-advance setting, so the returned destination can be a later stage.
 
-Movement requires a task-linked execution or merge-check automation run with `tasks:move` permission and an active line traversal. Planning and schedule automation runs cannot move tasks. Existing destination prerequisites still apply, including execution ownership, model access and the default branch required by Implement.
-
-The calling automation run can receive the response, but loses permission to move or automatically advance the traversal after a successful change. Another movement request from it fails, even if the task later returns to its original stage. Task and execution history remain available.
+Task runs require `tasks:move` permission and an active line traversal. Workspace runs can move only tasks waiting in the automation's stage after stage work passed. The calling automation run loses permission to move or auto-advance the task after a successful stage change.
 
 <details>
 <summary>Tool reference: <code>move_task</code></summary>
 
-**Input:** exactly one of:
+**Input:** optional **task** (required on workspace runs) and one of:
 
-- **column**: A nonempty stable stage key on the task's recorded line.
+- **stage**: A stage key or name on the task's recorded line, such as `Done`.
 - **next**: `true` to move to the next stage in recorded line order.
+- **previous**: `true` to move to the previous stage in recorded line order.
 
-**Output:** The task with **id**, **key**, **title**, **state**, **url** and **result** when set, plus **from_column**, **column** (the resulting stage key) and **changed**. A current-stage request returns **changed** as `false`.
+**Output:** The task with **id**, **key**, **title**, **state**, **url** and **result** when set, plus **from_stage**, **stage** (the resulting stage) and **changed**. A current-stage request returns **changed** as `false`.
 
-Missing or conflicting inputs, unknown destinations and a missing successor fail. Tasks without current line context, closed or archived tasks, and automation runs that are superseded or lack movement permission cannot move. A contention error says `Task stage is changing. Retry the request`; retry only if the calling automation run still controls the current stage.
+</details>
+
+<span id="attach_task"></span>
+
+### Attach a workspace run to a task
+
+Link a workspace automation run (such as a webhook run) to a task waiting in the automation's stage after stage work passed, so the run appears in the task timeline. Attach before calling `move_task`.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Attach this run to task SP-42 before moving it to Done.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task attach --task SP-42
+```
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>attach_task</code></summary>
+
+**Input:**
+
+- **task** (required): Task ID, number, or key.
+
+**Output:** Full task details, including **stage**, **next_stage**, and **previous_stage**. Workspace runs only.
+
+</details>
+
+<span id="import_pull_request"></span>
+
+### Import a pull request as a task
+
+Import an open workspace GitHub or Bitbucket pull request as a task in **Verify** on a selected line. Workspace runs only.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Import https://github.com/acme/api/pull/42 into line your_workspace_line_id and assign the PR author as owner if available.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task import-pull-request \
+  --pull-request https://github.com/acme/api/pull/42 \
+  --line your_workspace_line_id \
+  --owner-from-pr
+```
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>import_pull_request</code></summary>
+
+**Input:**
+
+- **pull_request_url** (required): Open GitHub or Bitbucket pull request URL.
+- **line_id** (required): Workspace line ID.
+- **owner_from_pr** (optional): When `true`, assigns the GitHub PR author or assignees when available.
+
+**Output:** The task with **id**, **key**, **title**, **state**, **url**, and **created** (`false` when a task already tracks the pull request).
 
 </details>
 
@@ -749,13 +821,27 @@ superplane task pr list
 
 **Input:** none.
 
-**Output:** **pull_requests**. Each pull request has **repository**, **number**, **url**, **title** and **state**.
+**Output:** **pull_requests**. Each pull request has **id**, **repository**, **number**, **url**, **title** and **state**.
 
 </details>
 
+### Linked GitHub pull request actions
+
+Review candidates, reviewer requests, conversation comments, closing, and merging apply to linked GitHub pull requests on task runs and require explicit `github_pull_request_tools` grants in the published automation YAML (`list_pull_request_review_candidates`, `ensure_pull_request_reviewers`, `add_pull_request_comment`, `close_pull_request`, `merge_pull_request`). Requesting reviewers, commenting, closing, and merging modify external GitHub data.
+
+```sh
+superplane task pr review-candidates
+superplane task pr ensure-reviewers --reviewers-file reviewers.json --expected-head-sha "$HEAD_SHA"
+superplane task pr comment --body-file comment.md
+superplane task pr close
+superplane task pr merge --method squash --expected-head-sha "$HEAD_SHA"
+```
+
+Pass `--pull-request-id` (or `pull_request_id` in MCP and JavaScript) when a task links multiple GitHub pull requests. See the [JavaScript SDK pull request reference](/automations/javascript-sdk/#pull-requests) for full input and return fields.
+
 ## Runner command details
 
-SuperPlane supplies `superplane task` inside the environment of each automation run. The separately installed SuperPlane CLI has different commands and does not expose all these tools.
+SuperPlane supplies `superplane task` and `superplane integrations` inside the environment of each automation run. The separately installed SuperPlane CLI has different commands and does not expose all these tools.
 
 List the runner commands:
 
@@ -763,8 +849,8 @@ List the runner commands:
 superplane task --help
 ```
 
-Most commands print JSON. Artifact creation commands print the link URL or artifact title. A failed command prints an error to standard error and exits with code `1`.
+Most commands print JSON. Artifact creation and `task pr open` commands print the URL or artifact title. A failed command prints an error to standard error and exits with code `1`.
 
 ### Current limits
 
-The runner tools cannot filter tasks by column. Movement and owner assignment apply only to the current task, including when an automation run creates additional tasks.
+The runner tools cannot filter tasks by stage. Owner assignment applies only to the current task on a task run, and workspace runs can move only tasks waiting in the automation's stage after calling `attach_task`.

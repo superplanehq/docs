@@ -36,6 +36,8 @@ export const sidebar = [
         items: [
           { label: "Triggers", slug: "automations/triggers", attrs: { class: "nav-workflow" } },
           { label: "Steps", slug: "automations/steps", attrs: { class: "nav-terminal" } },
+          { label: "JavaScript SDK", slug: "automations/javascript-sdk", attrs: { class: "nav-code" } },
+          { label: "Integration access", slug: "automations/integrations", attrs: { class: "nav-server" } },
           { label: "Schedules", slug: "automations/schedules", attrs: { class: "nav-update" } },
           { label: "Webhooks", slug: "automations/webhooks", attrs: { class: "nav-inbox" } },
         ],

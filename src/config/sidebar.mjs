@@ -51,6 +51,7 @@ export const sidebar = [
           { label: "Skills", slug: "agent-environment/skills", attrs: { class: "nav-book" } },
           { label: "MCP servers", slug: "agent-environment/mcp-servers", attrs: { class: "nav-server" } },
           { label: "Secrets", slug: "agent-environment/secrets", attrs: { class: "nav-check" } },
+          { label: "Self-hosted runners", slug: "agent-environment/self-hosted-runners", attrs: { class: "nav-server" } },
         ],
       },
       {
@@ -108,6 +109,17 @@ export const sidebar = [
       { label: "Overview", slug: "self-hosting/overview", attrs: { class: "nav-book" } },
       { label: "Install on a single VM", slug: "self-hosting/single-vm", attrs: { class: "nav-server" } },
       { label: "Install on your cloud", slug: "self-hosting/install", attrs: { class: "nav-server" } },
+      {
+        label: "Runner fleets",
+        collapsed: true,
+        items: [
+          { label: "Docker", slug: "self-hosting/runner-fleets/docker", attrs: { class: "nav-server" } },
+          { label: "AWS EC2", slug: "self-hosting/runner-fleets/aws", attrs: { class: "nav-server" } },
+          { label: "Google Compute Engine", slug: "self-hosting/runner-fleets/gcp", attrs: { class: "nav-server" } },
+          { label: "Azure virtual machines", slug: "self-hosting/runner-fleets/azure", attrs: { class: "nav-server" } },
+          { label: "Daytona", slug: "self-hosting/runner-fleets/daytona", attrs: { class: "nav-server" } },
+        ],
+      },
       { label: "Member sign-in", slug: "self-hosting/member-sign-in", attrs: { class: "nav-users" } },
       { label: "GitHub App", slug: "self-hosting/github-app", attrs: { class: "nav-code" } },
       { label: "GitHub sign-in", slug: "self-hosting/github-oauth", attrs: { class: "nav-users" } },

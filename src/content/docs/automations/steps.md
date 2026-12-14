@@ -116,7 +116,7 @@ SuperPlane escapes quotes, backslashes, newlines, and template characters (`$` a
 | --- | --- |
 | `timeout` | Maximum duration for one run, from `0s` to `24h` in whole seconds. Zero or omitting the field uses the default of `1h`. |
 | `max_simultaneous_runs` | Maximum concurrent runs for this automation (`1` or higher). |
-| `fleet` | Runner fleet ID. Defaults to `e1-large-amd64`. |
+| `fleet` | Runner fleet ID. Defaults to `e1-large-amd64`. See [Self-hosted runners](/agent-environment/self-hosted-runners/). |
 | `integrations` | Organization connections pinned to this automation. See [Integration access](/automations/integrations/). |
 | `github_pull_request_tools` | Optional. Allows linked GitHub pull request tools, which are off by default. See [JavaScript SDK](/automations/javascript-sdk/#permissions-and-run-context). |
 | `agent.model` | Model for Prompt steps from the workspace's [model list](/billing/models/). |

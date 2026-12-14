@@ -105,18 +105,17 @@ steps:
 
 Reusing the same check `key` and artifact `key` replaces the previous revision's result instead of adding duplicates.
 
-### Manual comments and reviewer handoff in PR handoff
+### Reviewer handoff in PR handoff
 
-Linked GitHub pull request operations require explicit `github_pull_request_tools` grants in the published automation YAML. This manual task automation requests an eligible human reviewer and posts a conversation comment on GitHub. Both `ensureReviewers` and `addComment` modify external data on GitHub.
+This manual task automation uses the selected GitHub connection to request a reviewer and comment on the task's pull request. Both calls write data to GitHub. See [Integration access](/automations/integrations/) to bind connections and call other providers.
 
 ```yaml
 apiVersion: v2
 kind: Automation
 name: Request reviewer and comment
-github_pull_request_tools:
-  - list_pull_request_review_candidates
-  - ensure_pull_request_reviewers
-  - add_pull_request_comment
+integrations:
+  github:
+    uses: engineering-github
 triggers:
   - uses: manual
 steps:
@@ -124,32 +123,24 @@ steps:
     javascript: |
       import superplane from "@superplane/sdk";
 
-      const { candidates, head_sha } = await superplane.pullRequests.listReviewCandidates();
-      if (candidates.length === 0) {
-        console.log("No eligible human reviewers found.");
-      } else {
-        const chosen = candidates[0];
-        await superplane.pullRequests.ensureReviewers({
-          reviewers: [{ id: chosen.id, login: chosen.login }],
-          expected_head_sha: head_sha,
-        });
-        await superplane.pullRequests.addComment({
-          body: `Requested review from @${chosen.login} for commit \`${head_sha.slice(0, 7)}\`.`,
-        });
-      }
+      const { pull_requests } = await superplane.pullRequests.list();
+      const [pullRequest] = pull_requests;
+      if (!pullRequest) throw new Error("This task has no linked pull request.");
+
+      const repository = pullRequest.repository;
+      const pullNumber = String(pullRequest.number);
+
+      await superplane.github.addPullRequestReviewers({
+        repository,
+        pullNumber,
+        reviewers: ["octocat"],
+      });
+      await superplane.github.createIssueComment({
+        repository,
+        issueNumber: pullNumber,
+        body: "Requested review from @octocat.",
+      });
 ```
-
-To merge a linked pull request after checks pass, grant `list_pull_request_review_candidates` and `merge_pull_request`, then pass `expected_head_sha`:
-
-```javascript
-const { head_sha } = await superplane.pullRequests.listReviewCandidates();
-await superplane.pullRequests.merge({
-  method: "squash",
-  expected_head_sha: head_sha,
-});
-```
-
-To close a linked pull request without merging, grant `close_pull_request` and call `await superplane.pullRequests.close()`.
 
 ## Permissions and run context
 
@@ -157,7 +148,7 @@ Calling a method never grants permission to run it. SuperPlane checks the run co
 
 - **Task runs** can read and modify their own task, owner, checks, artifacts, and pull requests, list members, find tasks, and create new tasks. Task runs cannot call `tasks.importPullRequest` or `tasks.attach`, and omit `task` in `tasks.move`.
 - **Workspace runs** can list, get, create, and import tasks. They can also `attach` to and `move` eligible tasks waiting in the automation's stage after stage work passed (pass `task` to `tasks.move` after attaching). Workspace runs cannot modify another task's checks, artifacts, owner, or pull requests.
-- **`github_pull_request_tools` grants** are required on task runs for `pullRequests.listReviewCandidates`, `ensureReviewers`, `addComment`, `close`, and `merge`. Each tool name must appear in the published automation's `github_pull_request_tools` list.
+- **Linked pull request tools** are off by default. `pullRequests.listReviewCandidates`, `ensureReviewers`, `addComment`, `close`, and `merge` work on task runs only after you list the tool name under the optional `github_pull_request_tools` setting. Organization integrations do not need this setting.
 
 For organization integrations (`superplane.github.*`, `superplane.gitlab.*`, `superplane.jira.*`, `superplane.linear.*`, `superplane.sentry.*`, `superplane.slack.*`), see [Integration access](/automations/integrations/).
 

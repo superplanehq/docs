@@ -129,7 +129,7 @@ Bind with `integrations.github.uses`. Exposes 28 synchronous actions covering is
 
 - Pass GitHub resource numbers (`issueNumber`, `pullNumber`, `commentId`, `deploymentId`, `releaseId`) as strings. `createIssueComment` works on both issues and pull request conversations.
 - Update actions keep omitted fields unchanged and preserve explicit `false` values and empty arrays (`labels: []`, `assignees: []`). `findPullRequest` and `getRepositoryPermission` return `null` when nothing matches.
-- Raw `github.mergePullRequest` is excluded. To merge a task's pull request, use the guarded task pull request operation (`superplane.pullRequests.merge`, `superplane task pr merge`, or MCP `merge_pull_request`) with `github_pull_request_tools`, which enforces Factory checks, `expected_head_sha`, and GitHub branch protection rules. See [JavaScript SDK](/automations/javascript-sdk/#pull-requests).
+- Raw `github.mergePullRequest` is excluded. To merge a task's pull request, use `superplane.pullRequests.merge`, which enforces Factory checks, `expected_head_sha`, and GitHub branch protection rules. See [JavaScript SDK](/automations/javascript-sdk/#pull-requests).
 
 ### GitLab
 
@@ -183,16 +183,6 @@ Bind with `integrations.slack.uses`. Exposes actions covering messages and threa
 ### Actions outside the catalog
 
 Actions that depend on durable canvas state or webhook subscriptions remain outside the runner catalog. This includes `github.mergePullRequest`, `github.runWorkflow`, `github.waitForPullRequestChecks`, managed pull request review/check publications, and trigger subscriptions such as `sentry.onIssue`.
-
-Linked task pull request operations (`review-candidates`, `ensure-reviewers`, `comment`, `close`, `merge`) keep their separate `github_pull_request_tools` grants and run through `superplane.pullRequests.*` or `superplane task pr`:
-
-```bash
-superplane task pr review-candidates
-superplane task pr ensure-reviewers --reviewers-file reviewers.json --expected-head-sha "$HEAD_SHA"
-superplane task pr comment --body-file comment.md
-superplane task pr close
-superplane task pr merge --method squash --expected-head-sha "$HEAD_SHA"
-```
 
 ## Error handling and mutation retries
 

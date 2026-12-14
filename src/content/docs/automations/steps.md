@@ -118,7 +118,7 @@ SuperPlane escapes quotes, backslashes, newlines, and template characters (`$` a
 | `max_simultaneous_runs` | Maximum concurrent runs for this automation (`1` or higher). |
 | `fleet` | Runner fleet ID. Defaults to `e1-large-amd64`. |
 | `integrations` | Organization connections pinned to this automation. See [Integration access](/automations/integrations/). |
-| `github_pull_request_tools` | Explicit grants for linked GitHub pull request actions. See [JavaScript SDK](/automations/javascript-sdk/#permissions-and-run-context). |
+| `github_pull_request_tools` | Optional. Allows linked GitHub pull request tools, which are off by default. See [JavaScript SDK](/automations/javascript-sdk/#permissions-and-run-context). |
 | `agent.model` | Model for Prompt steps from the workspace's [model list](/billing/models/). |
 | `agent.thinking_level` | Reasoning level for Prompt steps: `minimal`, `low`, `medium`, `high`, or `xhigh`. |
 | `agent.skip_repository_checkout` | Start without cloning [repositories](/agent-environment/repositories/) when the job does not need repository files. |

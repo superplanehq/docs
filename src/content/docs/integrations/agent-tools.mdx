@@ -7,7 +7,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 Use SuperPlane tools in your automations to manage tasks, owners, checks, artifacts and pull requests. Describe the result in an agent prompt, call `superplane task` from a runner Bash step, or use [`@superplane/sdk`](/automations/javascript-sdk/) in a JavaScript step. The agent receives tool descriptions through Model Context Protocol (MCP) and selects the tools it needs.
 
-SuperPlane supplies an automatically renewed, run-scoped credential for each automation run and adds `superplane task` and `superplane integrations` to `PATH`. Changes apply to the current task on task runs; workspace runs can list, find, create, and import tasks, or attach to and move waiting tasks. Both interfaces use the same backend permissions. For organization GitHub and Jira actions, see [Integration access](/automations/integrations/).
+SuperPlane supplies an automatically renewed, run-scoped credential for each automation run and adds `superplane task` and `superplane integrations` to `PATH`. Changes apply to the current task on task runs; workspace runs can list, find, create, and import tasks, or attach to and move waiting tasks. Both interfaces use the same backend permissions. For organization integration actions (GitHub, GitLab, Jira, Linear, Sentry, and Slack), see [Integration access](/automations/integrations/).
 
 Select **Prompt (MCP)** or **Bash** in any example to switch all examples on this page.
 

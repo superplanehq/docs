@@ -3,23 +3,15 @@ title: Steps
 description: Run JavaScript, Bash, and Prompt steps in order, pass secrets and inputs, and control custom automation execution.
 ---
 
-A custom automation runs a list of steps in order inside one sandbox. Use JavaScript steps for structured API calls and checks, Bash steps for shell commands, and Prompt steps for agent work that needs judgment. Because every step shares the same filesystem and environment, later steps can read files written by earlier ones.
+A custom automation runs a list of steps in order inside one sandbox, so a later step can read files written by an earlier step.
 
-## Choose a step type
+- A **JavaScript step** (`javascript`) runs as a Node ES module with top-level `await`, `fetch`, and the bundled `@superplane/sdk` client. Use it for structured logic, task updates, and integration calls.
+- A **Bash step** (`bash`) runs shell commands with `superplane task` and `superplane integrations` on `PATH`. Use it when you know the command and what its exit status means, such as running tests or builds.
+- A **Prompt step** (`prompt`) starts the coding agent with built-in SuperPlane and integration MCP tools. Use it for work that needs judgment, such as explaining a failing test. Later Prompt steps continue the same agent session.
 
-Each step requires a `name` and one of `javascript`, `bash`, or `prompt`.
+## Write steps
 
-| Step type | Key | Best for | Runs with |
-| --- | --- | --- | --- |
-| **JavaScript** | `javascript` | Structured logic, task updates, and GitHub or Jira calls | Node ES module with top-level `await`, `fetch`, and `@superplane/sdk` |
-| **Bash** | `bash` | Test suites, builds, linters, and shell scripts | Shell with `superplane task` and `superplane integrations` on `PATH` |
-| **Prompt** | `prompt` | Analysis, code edits, and summaries that need judgment | Workspace coding agent with SuperPlane and integration MCP tools |
-
-Later Prompt steps continue the same agent session. You can use only one step type or mix all three in the same automation.
-
-## Example: Verify pull request checks
-
-This **Verify** automation runs tests in Bash, records a structured check and report in JavaScript, and asks the agent to summarize any failure.
+This **Verify** automation runs tests in Bash, records a structured check and log artifact in JavaScript, and asks the agent to summarize failures.
 
 ```yaml
 apiVersion: v2
@@ -74,28 +66,28 @@ steps:
       If the status is nonzero, explain the root cause in a concise summary.
 ```
 
-## Execution order and runtime environment
+Each step requires a `name` and one of `javascript`, `bash`, or `prompt`.
 
-Steps run sequentially from top to bottom. If a Bash step exits with a nonzero status, a JavaScript step throws an uncaught exception, or a Prompt step fails, the run stops and skips all remaining steps.
+## Execution order and environment
 
-- **Working directory:** Custom automation steps do not support `working_directory`. Use `process.cwd()` in JavaScript or relative paths in Bash, and read repository files from the workspace checkout location (`repo/` for the primary repository, `context/<owner>/<name>/` for additional repositories).
-- **JavaScript runtime:** JavaScript steps execute as Node ES modules. Top-level `await`, `import`, and `fetch` work out of the box without a `main()` wrapper. SuperPlane bundles `@superplane/sdk` and supplies run credentials automatically, so do not install the package or configure a token.
-- **Environment variables:** JavaScript steps receive the same environment variables as Bash steps, including `SUPERPLANE_TASK_DIR`, `SUPERPLANE_TASK_ID` (on task runs), and available repository or pull request values.
-- **Logs:** Output from `console.log` and `console.error` appears under the step name in live run logs.
-- **Timeouts and cancellation:** The automation `timeout` and manual run cancellation stop whichever step is currently running.
+Steps execute sequentially from top to bottom. A nonzero Bash exit status, an uncaught JavaScript exception, or a failed Prompt step fails the run and skips all remaining steps.
+
+- **Working directory:** Custom automation steps do not support `working_directory`. Use `process.cwd()` in JavaScript or relative paths in Bash, and read files from the repository checkout (`repo/` for the primary repository, `context/<owner>/<name>/` for additional repositories).
+- **JavaScript runtime:** JavaScript steps run as Node ES modules without a `main()` wrapper. SuperPlane bundles `@superplane/sdk` and supplies run credentials automatically, so do not install the package or configure a token.
+- **Environment variables:** JavaScript steps see the same environment variables as Bash steps, including `SUPERPLANE_TASK_DIR`, `SUPERPLANE_TASK_ID` (on task runs), and available repository or pull request values.
+- **Logs:** `console.log` and `console.error` output appears under the step name in live run logs.
+- **Timeouts and cancellation:** The automation `timeout` and manual cancellation stop the active step.
 
 ## Task versus workspace context
 
-The trigger that starts the run determines whether it executes with a task or in the workspace without one. See [Triggers](/automations/triggers/) for how to configure `run_context`.
+The trigger that starts a run sets whether it runs on a task or in the workspace without one. See [Triggers](/automations/triggers/) for `run_context` rules.
 
-| Context | Started by | `SUPERPLANE_TASK_ID` | Allowed SuperPlane operations |
-| --- | --- | --- | --- |
-| **Task run** | `task_enters_stage`, `task_leaves_stage`, `pull_request_updated`, or task `manual` | Set to the current task | Read and update the current task, owner, checks, artifacts, and pull requests; list, get, and create tasks; call selected organization integrations |
-| **Workspace run** | `schedule`, `webhook`, `pull_request_opened`, `github_pull_request`, or workspace `manual` | Unset (`tasks.getCurrent()` returns `null`) | List, get, create, and import tasks; attach to and move eligible tasks waiting in the automation's stage; call selected organization integrations |
+- **Task runs** start from `task_enters_stage`, `task_leaves_stage`, `pull_request_updated`, or a task `manual` launch. `SUPERPLANE_TASK_ID` is set. The run can read and update its own task, owner, checks, artifacts, and pull requests, find or create tasks, and call selected organization integrations.
+- **Workspace runs** start from `schedule`, `webhook`, `pull_request_opened`, `github_pull_request`, or a board `manual` launch. `SUPERPLANE_TASK_ID` is unset (`tasks.getCurrent()` returns `null`). The run can list, find, create, and import tasks, attach to and move eligible tasks waiting in the automation's stage after stage work passes, and call selected organization integrations.
 
 ## Secrets and inputs
 
-Both `bash` and `javascript` steps accept `secrets`, a list of organization secret names. Each key in a selected secret becomes an environment variable available to the run, and SuperPlane hides secret values in run logs. Prompt steps cannot declare `secrets`. See [Secrets](/agent-environment/secrets/).
+Both `bash` and `javascript` steps accept `secrets`, a list of organization secret names. Selected secrets become environment variables for the run, and SuperPlane hides their values in logs. Prompt steps cannot declare `secrets`. See [Secrets](/agent-environment/secrets/).
 
 ```yaml
 steps:
@@ -110,22 +102,22 @@ steps:
       if (!response.ok) throw new Error(`Webhook failed: ${response.status}`);
 ```
 
-If your automation declares `inputs`, reference them with `{{ inputs.name }}`. In JavaScript steps, place input references inside single quotes, double quotes, or template strings:
+If your automation declares `inputs`, reference them with `{{ inputs.name }}`. In JavaScript steps, put input references inside single quotes, double quotes, or template strings:
 
 ```javascript
 const environment = "{{ inputs.environment }}";
 ```
 
-SuperPlane escapes quotes, backslashes, newlines, and template interpolation characters (`$` and backticks) so the input value stays a literal string.
+SuperPlane escapes quotes, backslashes, newlines, and template characters (`$` and backticks) to preserve the input value as a literal string.
 
 ## Automation settings
 
 | Field | What it sets |
 | --- | --- |
-| `timeout` | Maximum duration for one run, from `0s` to `24h` in whole seconds. `0s` or omitting the field uses the default of `1h`. |
-| `max_simultaneous_runs` | Maximum number of concurrent runs for this automation (`1` or higher). |
+| `timeout` | Maximum duration for one run, from `0s` to `24h` in whole seconds. Zero or omitting the field uses the default of `1h`. |
+| `max_simultaneous_runs` | Maximum concurrent runs for this automation (`1` or higher). |
 | `fleet` | Runner fleet ID. Defaults to `e1-large-amd64`. |
-| `integrations` | Organization GitHub or Jira connections pinned to this automation. See [Integration access](/automations/integrations/). |
+| `integrations` | Organization connections pinned to this automation. See [Integration access](/automations/integrations/). |
 | `github_pull_request_tools` | Explicit grants for linked GitHub pull request actions. See [JavaScript SDK](/automations/javascript-sdk/#permissions-and-run-context). |
 | `agent.model` | Model for Prompt steps from the workspace's [model list](/billing/models/). |
 | `agent.thinking_level` | Reasoning level for Prompt steps: `minimal`, `low`, `medium`, `high`, or `xhigh`. |
@@ -134,7 +126,13 @@ SuperPlane escapes quotes, backslashes, newlines, and template interpolation cha
 
 Every automation inherits the workspace's [Agent settings](/concepts/agents/): repositories, setup steps, MCP servers, and skills.
 
+## Rules
+
+- If a step fails, the run stops and fails. To inspect a failing command before failing the run, capture its exit status and fail a later step.
+- Use one step type or mix JavaScript, Bash, and Prompt steps in any order.
+- Only `bash` and `javascript` steps can name `secrets`.
+
 ## Next steps
 
-- Use the [JavaScript SDK](/automations/javascript-sdk/) to manage tasks, checks, artifacts, and linked pull requests with `@superplane/sdk`.
-- Configure [Integration access](/automations/integrations/) to call organization GitHub and Jira actions from JavaScript, Bash, or Prompt steps.
+- Use the [JavaScript SDK](/automations/javascript-sdk/) to manage tasks, checks, artifacts, and linked pull requests.
+- Configure [Integration access](/automations/integrations/) to call organization integrations from JavaScript, Bash, or Prompt steps.

@@ -65,7 +65,7 @@ An automation is a list of steps. They run in order, in one sandbox, so a later 
 <dl class="sp-glossary not-content">
   <div>
     <dt>JavaScript step</dt>
-    <dd>Node ES module code with the bundled <code>@superplane/sdk</code> client, for structured task updates, checks, and GitHub or Jira calls. A JavaScript step can also use secrets by name.</dd>
+    <dd>Node ES module code with the bundled <code>@superplane/sdk</code> client, for structured task updates, checks, and integration calls. A JavaScript step can also use secrets by name.</dd>
   </div>
   <div>
     <dt>Bash step</dt>
@@ -94,7 +94,7 @@ An automation run leaves its results on the task, so the next one starts from th
 
 Automation runs started by a schedule or webhook have no task. They can create one, for example when a nightly scan finds a dependency update. An automation that creates tasks is an [intake](#intakes).
 
-See [Tasks](/concepts/tasks/) for what a task holds, the [JavaScript SDK](/automations/javascript-sdk/) for `@superplane/sdk`, [Integration access](/automations/integrations/) for GitHub and Jira actions, and the [Agent tools reference](/integrations/agent-tools/) for Prompt and Bash task tools.
+See [Tasks](/concepts/tasks/) for what a task holds, the [JavaScript SDK](/automations/javascript-sdk/) for `@superplane/sdk`, [Integration access](/automations/integrations/) for organization integrations, and the [Agent tools reference](/integrations/agent-tools/) for Prompt and Bash task tools.
 
 ## Example: review checkout on every revision
 

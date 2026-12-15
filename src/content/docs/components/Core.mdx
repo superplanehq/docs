@@ -1905,6 +1905,14 @@ Setting a note also emails the work order's owners and creator (excluding whoeve
 
 Run one or more commands on a remote host via SSH.
 
+### Destination restrictions
+
+SuperPlane checks the hostname and resolved IP addresses before each connection, including retries. It always blocks localhost, loopback, link-local, and unspecified addresses, and known cloud metadata destinations.
+
+The installation network policy blocks private destinations by default. Only installation operators can allow private network access. If set, `BLOCKED_HTTP_HOSTS` and `BLOCKED_PRIVATE_IP_RANGES` replace their respective default lists. These overrides cannot remove the SSH restrictions above.
+
+If the policy denies a destination, the node fails immediately. SuperPlane does not retry a denial because retrying cannot change the policy decision.
+
 ### Authentication
 
 Choose **SSH key** or **Password**, then select the organization Secret and the key name within that secret that holds the credential.

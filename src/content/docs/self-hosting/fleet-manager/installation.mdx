@@ -1,0 +1,384 @@
+---
+title: Installation
+description: Install Fleet Manager as a systemd service on Linux or deploy it to Kubernetes with Helm.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Install Fleet Manager on a Linux host or Kubernetes cluster with access to SuperPlane and your runner provider. On SuperPlane Cloud, self-hosted runners require a [Team or Enterprise plan](/billing/overview/#compare-plan-features).
+
+## Create the fleet
+
+[Authenticate the CLI](/cli/) as an organization administrator.
+
+Save this fleet as `my-fleet.yaml`. Set `architecture` to `amd64` or `arm64` to match your runners.
+
+```yaml
+fleetId: my-fleet
+runnerVersion: v0.2.1
+enabled: true
+spec:
+  operatingSystem: linux
+  architecture: amd64
+  cpuMillicores: 2000
+  memoryMb: 2048
+  diskGb: 30
+```
+
+Create the fleet.
+
+```bash
+superplane fleets create -f my-fleet.yaml
+```
+
+## Prepare the runner provider
+
+Save your provider’s [fleet YAML example](/self-hosting/fleet-manager/configuration/#provider-settings) as `fleets.yaml`. Use the commands below to fill in its image, network, and credential settings.
+
+<Tabs>
+
+<TabItem label="Docker">
+
+On the Linux manager host, install Docker Engine and the Docker CLI. Give the `docker` group access to the Docker socket.
+
+Pull the runner image and check its architecture. Use `amd64` for `x86_64` or `arm64` for `aarch64` in the fleet configuration.
+
+```bash
+image=ghcr.io/superplanehq/runner:v0.2.1
+docker pull "$image"
+docker run --rm --entrypoint uname "$image" -m
+```
+
+</TabItem>
+
+<TabItem label="AWS EC2">
+
+Find the runner AMI for `aws.ami`. Use `x86_64` or `arm64` in the filter.
+
+```bash
+aws ec2 describe-images --region us-east-1 --owners 802589444644 \
+  --filters 'Name=name,Values=superplane-runner-*' \
+    'Name=architecture,Values=x86_64' 'Name=is-public,Values=true' \
+  --query 'sort_by(Images,&CreationDate)[-1].ImageId' --output text
+```
+
+Choose `subnetIds` and `securityGroupIds` from your runner VPC. The subnets need outbound access to SuperPlane and GitHub Releases.
+
+```bash
+vpc_id=your_runner_vpc_id
+aws ec2 describe-subnets --region us-east-1 \
+  --filters "Name=vpc-id,Values=$vpc_id" \
+  --query 'Subnets[].[SubnetId,AvailabilityZone,CidrBlock]' --output table
+aws ec2 describe-security-groups --region us-east-1 \
+  --filters "Name=vpc-id,Values=$vpc_id" \
+  --query 'SecurityGroups[].[GroupId,GroupName]' --output table
+```
+
+Give the manager permission to launch, tag, describe, and terminate runner instances. Scope ownership tags to your organization. Include `iam:PassRole` if runners use an instance profile. [Example policy](https://github.com/superplanehq/terraform/blob/main/aws/runners.tf) · [Ownership settings](https://github.com/superplanehq/superplane/blob/main/pkg/fleets/README.md#configure-fleet-manager)
+
+On EKS, grant the policy to the manager’s workload identity. On EC2, attach the policy to the manager’s existing role or create an instance profile using the steps below.
+
+Save the EC2 trust policy as `ec2-trust.json`.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Principal": {"Service": "ec2.amazonaws.com"},
+    "Action": "sts:AssumeRole"
+  }]
+}
+```
+
+Create the role and instance profile using your permissions policy ARN.
+
+```bash
+role=superplane-fleet-manager
+policy_arn=your_fleet_manager_policy_arn
+aws iam create-role --role-name "$role" \
+  --assume-role-policy-document file://ec2-trust.json
+aws iam attach-role-policy --role-name "$role" --policy-arn "$policy_arn"
+aws iam create-instance-profile --instance-profile-name "$role"
+aws iam add-role-to-instance-profile \
+  --instance-profile-name "$role" --role-name "$role"
+```
+
+Attach the profile to the manager instance.
+
+```bash
+aws ec2 associate-iam-instance-profile --region us-east-1 \
+  --instance-id your_manager_instance_id --iam-instance-profile "Name=$role"
+```
+
+</TabItem>
+
+<TabItem label="Google Cloud">
+
+Sign in on the build machine and list zones for your runner type. Use `e2-standard-2` for AMD64 or `t2a-standard-2` for ARM64.
+
+```bash
+project_id=your_project_id
+arch=amd64
+machine_type=e2-standard-2
+gcloud auth application-default login
+gcloud compute machine-types list --project "$project_id" \
+  --filter="name=$machine_type" --format='table(zone.basename(),name)'
+```
+
+Build the image in a listed zone. Packer needs SSH access to the build VM. [Private network options](https://github.com/superplanehq/superplane/blob/main/release/runner/packer/gce/README.md)
+
+```bash
+zone=your_runner_zone
+git clone https://github.com/superplanehq/superplane.git
+template=superplane/release/runner/packer/gce/runner.pkr.hcl
+packer init "$template"
+packer build -var "project_id=$project_id" -var "zone=$zone" \
+  -var "architecture=$arch" -var "machine_type=$machine_type" "$template"
+```
+
+Record the image path, zone, and a subnet with Cloud NAT for `image`, `zones`, and `subnetwork`.
+
+```bash
+manifest=superplane/release/runner/packer/gce/manifest.json
+image_name=$(jq -r '.builds[-1].artifact_id' "$manifest")
+printf 'projects/%s/global/images/%s\n' "$project_id" "$image_name"
+gcloud compute networks subnets list --project "$project_id" \
+  --regions "${zone%-*}" --format='table(name,selfLink)'
+```
+
+Create a manager service account and grant it access to Compute Engine.
+
+```bash
+gcloud iam service-accounts create fleet-manager --project "$project_id"
+manager_email="fleet-manager@${project_id}.iam.gserviceaccount.com"
+gcloud projects add-iam-policy-binding "$project_id" \
+  --member "serviceAccount:$manager_email" --role roles/compute.instanceAdmin.v1
+```
+
+Attach the account to the manager VM with the `cloud-platform` scope. On GKE, bind it to the manager’s Kubernetes service account using Workload Identity Federation. [Compute Engine service accounts](https://cloud.google.com/compute/docs/access/service-accounts)
+
+</TabItem>
+
+<TabItem label="Azure">
+
+Look up `subscriptionId`, the gallery image version’s `uniqueId` for `imageId`, and the available `zones`. Choose an image and VM size that match your fleet architecture.
+
+```bash
+az account show --query id -o tsv
+az sig image-version list-community --location eastus \
+  --public-gallery-name Superplane-ba852f02-dd01-43eb-b8c4-67a57fdd8af8 \
+  --gallery-image-definition superplane-runner-amd64 \
+  --query '[].{Version:name,ImageId:uniqueId}' -o table
+az vm list-skus --location eastus --size Standard_D2s_v5 \
+  --query '[].{Size:name,Zones:locationInfo[0].zones,Restrictions:restrictions}' \
+  -o json
+```
+
+Find the runner resource IDs for `subnetId`, `networkSecurityGroupId`, and `identityId`.
+
+```bash
+az network vnet subnet list -g your_network_group --vnet-name your_vnet \
+  --query '[].[name,id]' -o tsv
+az network nsg list -g your_network_group --query '[].[name,id]' -o tsv
+az identity list -g your_identity_group --query '[].[name,id]' -o tsv
+```
+
+Set the manager principal ID. On AKS, use the principal ID of the workload identity bound to the manager’s service account. On an Azure VM, enable its system-assigned identity with this command.
+
+```bash
+manager_principal=$(az vm identity assign -g your_manager_group \
+  -n your_manager_vm --query principalId -o tsv)
+```
+
+Grant that identity access to the runner resource group and runner identity.
+
+```bash
+runner_group=$(az group show -n your_runner_group --query id -o tsv)
+runner_identity_id=your_runner_identity_resource_id
+grant_manager_role() {
+  az role assignment create --assignee-object-id "$manager_principal" \
+    --assignee-principal-type ServicePrincipal --role "$1" --scope "$2"
+}
+grant_manager_role 'Virtual Machine Contributor' "$runner_group"
+grant_manager_role 'Network Contributor' "$runner_group"
+grant_manager_role 'Managed Identity Operator' "$runner_identity_id"
+```
+
+If the subnet or security group belongs to a different resource group, grant access to that resource.
+
+```bash
+grant_manager_role 'Network Contributor' your_subnet_resource_id
+grant_manager_role 'Network Contributor' your_network_security_group_id
+```
+
+</TabItem>
+
+<TabItem label="Daytona">
+
+Sign in, select the runner project, and list its regions.
+
+```bash
+daytona login
+daytona project list
+project_id=your_project_id
+daytona project use "$project_id"
+daytona region list
+```
+
+Import the runner image. Record the returned image ID and match the fleet to the region and image architecture.
+
+```bash
+daytona image create superplane-runner-v0.2.1 \
+  --ref ghcr.io/superplanehq/runner:v0.2.1 --region your_daytona_region_id
+```
+
+Create a project key for the manager.
+
+```bash
+daytona key mint --project "$project_id" --name superplane-fleet-manager \
+  --permission read:sandboxes,write:sandboxes,delete:sandboxes
+```
+
+Supply the project key to the manager using the instructions for your installation method.
+
+<details>
+<summary>Linux with systemd</summary>
+
+On the manager host, save this systemd drop-in as `daytona.conf`.
+
+```ini
+[Service]
+EnvironmentFile=/etc/superplane/daytona.env
+```
+
+Install the drop-in and paste the project key at the prompt.
+
+```bash
+sudo mkdir -p /etc/superplane
+sudo install -D -m 0644 daytona.conf \
+  /etc/systemd/system/fleet-manager.service.d/daytona.conf
+sudo bash -c '
+  set -e
+  IFS= read -rsp "Daytona project key: " key </dev/tty
+  printf "\n" >/dev/tty
+  [[ -n "$key" ]]
+  install -m 0600 /dev/null /etc/superplane/daytona.env
+  printf "DAYTONA_API_KEY=%s\n" "$key" > /etc/superplane/daytona.env
+'
+```
+
+</details>
+
+<details>
+<summary>Kubernetes with Helm</summary>
+
+Save `daytona-secret.yaml` with your project key and apply it. Keep the file out of Git.
+
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: runner-system
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: fleet-manager-credentials
+  namespace: runner-system
+type: Opaque
+stringData:
+  daytona-api-key: your_daytona_project_key
+```
+
+```bash
+kubectl apply -f daytona-secret.yaml
+```
+
+In `fleets.yaml`, add the Secret reference at the top level, alongside `fleets`. Helm reads both settings from this file.
+
+```yaml
+daytona:
+  apiKeySecretRef:
+    name: fleet-manager-credentials
+    key: daytona-api-key
+```
+
+</details>
+
+</TabItem>
+
+</Tabs>
+
+## Install Fleet Manager
+
+Create a [personal API token](/organization/api-keys/#personal-api-tokens) as a SuperPlane organization administrator.
+
+Choose where to run the manager below. For Docker runners, use Linux with systemd.
+
+<Tabs>
+
+<TabItem label="Linux with systemd">
+
+Download and extract the installer on a Linux host with systemd 247 or later. Set `arch` to the host’s architecture.
+
+```bash
+arch=amd64
+archive="fleet-manager-linux-$arch.tar.gz"
+release=https://github.com/superplanehq/superplane/releases/download
+curl -fLO "$release/fleet-manager%2Fv0.3.0/$archive"
+tar -xzf "$archive" fleet-manager install.sh
+```
+
+Save `manager.yaml` beside the installer and `fleets.yaml`. Set your organization slug and SuperPlane URL. Keep the same manager ID across upgrades.
+
+```yaml
+id: runner-manager
+superplaneUrl: https://app.superplane.com
+organization: acme
+runnerReleaseBaseUrl: https://github.com/superplanehq/superplane/releases/download/runner%2F{version}
+```
+
+Install the service and paste your SuperPlane token at the prompt. For Docker runners, add `--docker` to the installer command.
+
+```bash
+cat manager.yaml fleets.yaml > fleet-manager.yaml
+sudo ./install.sh --config fleet-manager.yaml
+```
+
+For unattended installation, pass `--token-file /path/to/token` with the token on one line. To upgrade, extract the new archive and run `sudo ./install.sh`.
+
+</TabItem>
+
+<TabItem label="Kubernetes with Helm">
+
+Connect kubectl to your cluster and download the chart. [Chart values](/self-hosting/fleet-manager/helm-chart/)
+
+```bash
+chart=oci://ghcr.io/superplanehq/fleet-manager-chart
+helm pull "$chart" --version 0.3.0
+```
+
+Save `manager-values.yaml` with your organization slug and SuperPlane URL. For cloud workload identity, add your [cluster’s service account settings](https://github.com/superplanehq/superplane/blob/main/release/fleet-manager-chart/README.md#terraform-output-mapping).
+
+```yaml
+manager:
+  id: runner-manager
+superplane:
+  url: https://app.superplane.com
+organization: acme
+```
+
+Set `token_file` to a file containing your SuperPlane token without a trailing newline. Install the chart. Limit access to Secrets in the release namespace because Helm stores the token in release metadata.
+
+```bash
+token_file=/path/to/your_token_file
+helm upgrade --install fleet-manager ./fleet-manager-chart-0.3.0.tgz \
+  --namespace runner-system --create-namespace \
+  --values manager-values.yaml --values fleets.yaml \
+  --set-file "apiToken=$token_file" --wait
+```
+
+</TabItem>
+
+</Tabs>

@@ -1,0 +1,25 @@
+---
+title: Fleet Manager overview
+description: See how Fleet Manager starts self-hosted runners as tasks arrive and removes them when the work finishes.
+---
+
+import FleetScalingChart from "../../../../components/FleetScalingChart.astro";
+import FleetAnimation from "../../../../components/FleetAnimation.astro";
+
+A [self-hosted runner](/agent-environment/self-hosted-runners/) executes one task and exits. Fleet Manager starts runners on your infrastructure as tasks arrive, so you can handle bursts of work without starting each runner yourself.
+
+## Where Fleet Manager fits
+
+Fleet Manager runs on a Linux host or Kubernetes cluster you control. It watches your fleet’s queue in SuperPlane and asks your infrastructure provider to start runners.
+
+<FleetAnimation />
+
+Each runner connects directly to SuperPlane to claim a task and report its result. When the runner exits, Fleet Manager removes its container, virtual machine, or sandbox.
+
+## Automatic fleet scaling
+
+Fleet Manager scales your runner fleet up as work arrives and down as it finishes. You can run tasks in parallel during a burst and release idle capacity between bursts.
+
+<FleetScalingChart />
+
+When task B arrives while task A is running, Fleet Manager starts a second runner. It removes the first runner when A finishes and the second when B finishes.

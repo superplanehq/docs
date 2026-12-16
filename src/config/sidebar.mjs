@@ -52,6 +52,7 @@ export const sidebar = [
           { label: "Skills", slug: "agent-environment/skills", attrs: { class: "nav-book" } },
           { label: "MCP servers", slug: "agent-environment/mcp-servers", attrs: { class: "nav-server" } },
           { label: "Secrets", slug: "agent-environment/secrets", attrs: { class: "nav-check" } },
+          { label: "Self-hosted runners", slug: "agent-environment/self-hosted-runners", attrs: { class: "nav-server" } },
         ],
       },
       {
@@ -109,6 +110,16 @@ export const sidebar = [
       { label: "Overview", slug: "self-hosting/overview", attrs: { class: "nav-book" } },
       { label: "Install on a single VM", slug: "self-hosting/single-vm", attrs: { class: "nav-server" } },
       { label: "Install on your cloud", slug: "self-hosting/install", attrs: { class: "nav-server" } },
+      {
+        label: "Fleet Manager",
+        collapsed: true,
+        items: [
+          { label: "Overview", slug: "self-hosting/fleet-manager/overview", attrs: { class: "nav-book" } },
+          { label: "Installation", slug: "self-hosting/fleet-manager/installation", attrs: { class: "nav-server" } },
+          { label: "Configuration", slug: "self-hosting/fleet-manager/configuration", attrs: { class: "nav-sliders" } },
+          { label: "Helm chart", slug: "self-hosting/fleet-manager/helm-chart", attrs: { class: "nav-sliders" } },
+        ],
+      },
       { label: "Member sign-in", slug: "self-hosting/member-sign-in", attrs: { class: "nav-users" } },
       { label: "GitHub App", slug: "self-hosting/github-app", attrs: { class: "nav-code" } },
       { label: "GitHub sign-in", slug: "self-hosting/github-oauth", attrs: { class: "nav-users" } },

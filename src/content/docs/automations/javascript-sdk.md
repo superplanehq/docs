@@ -150,7 +150,7 @@ Calling a method never grants permission to run it. SuperPlane checks the run co
 - **Workspace runs** can list, get, create, and import tasks. They can also `attach` to and `move` eligible tasks waiting in the automation's stage after stage work passed (pass `task` to `tasks.move` after attaching). Workspace runs cannot modify another task's checks, artifacts, owner, or pull requests.
 - **Linked pull request tools** are off by default. `pullRequests.listReviewCandidates`, `ensureReviewers`, `addComment`, `close`, and `merge` work on task runs only after you list the tool name under the optional `github_pull_request_tools` setting. Organization integrations do not need this setting.
 
-For organization integrations (`superplane.github.*`, `superplane.gitlab.*`, `superplane.jira.*`, `superplane.linear.*`, `superplane.sentry.*`, `superplane.slack.*`), see [Integration access](/automations/integrations/).
+See [Integration access](/automations/integrations/) to bind an organization connection. See the [integration action reference](/automations/integration-actions/) for SDK methods, inputs, and return schemas.
 
 ## SDK reference
 

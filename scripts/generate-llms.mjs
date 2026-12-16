@@ -213,6 +213,7 @@ function main() {
   ensureDir(PUBLIC_DIR);
 
   const sections = resolveManualSections(sidebar);
+  sections.push(resolveDirectory("automations/integration-actions", "Integration actions"));
   sections.push(resolveDirectory("components", "Component details"));
 
   const llms = buildLlmsTxt(sections);

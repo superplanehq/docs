@@ -32,6 +32,19 @@ npm run dev
 
 The site will be available at `http://localhost:4321`.
 
+### Refresh the integration action reference
+
+The SuperPlane runner action catalog generates the pages in `src/content/docs/automations/integration-actions/`.
+Start the SuperPlane app container. With both repositories in sibling directories, run these commands from the docs repository.
+
+```bash
+make -C ../superplane gen.integration.actions.docs
+rsync -a --delete ../superplane/docs/integration-actions/ \
+  src/content/docs/automations/integration-actions/
+```
+
+Run `npm run build`. Include the SuperPlane source revision in the docs pull request.
+
 ## Project Structure
 
 This documentation site is built with [Starlight](https://starlight.astro.build), a documentation framework built on [Astro](https://astro.build).

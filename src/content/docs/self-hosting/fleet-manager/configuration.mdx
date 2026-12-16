@@ -1,0 +1,192 @@
+---
+title: Configuration
+description: Fleet Manager runtime settings, fleet capacity, and provider configuration examples.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Fleet Manager reads a configuration file that identifies the SuperPlane organization and the fleets it manages. Each entry in `fleets` describes the runners for one fleet. For setup commands, see [Installation](/self-hosting/fleet-manager/installation/). For Kubernetes deployment settings, see the [Helm chart reference](/self-hosting/fleet-manager/helm-chart/).
+
+## Manager settings
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable manager identifier used to track the runners it owns across restarts and upgrades. |
+| `superplaneUrl` | Base URL of the SuperPlane installation. |
+| `organization` | Organization slug for organization fleets. An empty value selects installation fleets. |
+| `runnerReleaseBaseUrl` | Base URL for runner release downloads. The manager replaces `{version}` with the fleet’s runner version. |
+| `reconciliation.pollTimeout` | Maximum duration of a long poll for fleet changes. |
+| `reconciliation.interval` | Interval for fixed-interval reconciliation. |
+| `reconciliation.errorRetryInterval` | Delay after a reconciliation error. Defaults to `15s`. |
+| `http.requestTimeout` | HTTP request timeout. Defaults to `90s`. |
+| `fleets` | List of fleet definitions. Each entry has its own provider and capacity limits. |
+
+The manager reads the SuperPlane API token from `FLEET_MANAGER_API_TOKEN`. The Linux installer stores the token separately from the configuration file.
+
+## Fleet settings
+
+| Field | Meaning |
+| --- | --- |
+| `id` | ID of the fleet created with the SuperPlane CLI, such as `my-fleet`. |
+| `runnerVersion` | Runner release tag for this fleet. |
+| `spec.operatingSystem`, `spec.architecture` | Runner operating system and CPU architecture, for example `linux` and `amd64`. |
+| `spec.cpuMillicores`, `spec.memoryMb`, `spec.diskGb` | CPU, memory, and disk capacity per runner. One CPU equals 1,000 millicores. |
+| `spec.capabilities` | List of capabilities the runner offers. |
+| `warmCapacity` | Number of idle runners to keep ready. Zero starts runners on demand. |
+| `maxCapacity` | Maximum total number of pending, idle, and busy runners. |
+| `provider` | Infrastructure that runs the tasks. The matching provider block contains its settings. |
+
+## Provider settings
+
+Each example shows a complete `fleets` entry for a Linux fleet with up to three runners. Set both architecture fields to match your runner image and compute resources (`amd64` or `arm64`).
+
+<Tabs>
+
+<TabItem label="Docker">
+
+Docker starts a container from `image` on the manager host. The image and host must support the runner architecture. Optional settings include `network`, `volumes`, `extraHosts`, `user`, `entrypoint`, and a `runnerApiUrl` reachable from the container. Set `init` to run an init process inside the container.
+
+```yaml
+fleets:
+  - id: my-fleet
+    runnerVersion: v0.2.1
+    spec:
+      operatingSystem: linux
+      architecture: amd64
+      cpuMillicores: 2000
+      memoryMb: 2048
+      diskGb: 30
+      capabilities: []
+    provider: docker
+    warmCapacity: 0
+    maxCapacity: 3
+    docker:
+      image: ghcr.io/superplanehq/runner:v0.2.1
+      architecture: amd64
+      init: true
+```
+
+</TabItem>
+
+<TabItem label="AWS EC2">
+
+`ami` identifies the runner image in `region`. The AMI and `instanceType` must support the same architecture. The runner uses the specified subnets and security groups. Optional settings include `iamInstanceProfile` for the runner role, `keyName` for an EC2 key pair, `volumeIops`, `volumeThroughputMbps`, `resourceTags`, and `cloudWatch.logGroupName`.
+
+```yaml
+fleets:
+  - id: my-fleet
+    runnerVersion: v0.2.1
+    spec:
+      operatingSystem: linux
+      architecture: amd64
+      cpuMillicores: 2000
+      memoryMb: 2048
+      diskGb: 30
+      capabilities: []
+    provider: aws
+    warmCapacity: 0
+    maxCapacity: 3
+    aws:
+      region: us-east-1
+      ami: your_runner_ami_id
+      instanceType: t3.small
+      architecture: amd64
+      subnetIds: [your_subnet_id]
+      securityGroupIds: [your_security_group_id]
+      volumeSizeGb: 30
+```
+
+</TabItem>
+
+<TabItem label="Google Cloud">
+
+`projectId` and `zones` determine where Compute Engine creates runners. The machine type must be available in the selected zones and compatible with the runner image. Optional settings include `serviceAccountEmail` for the runner identity, `diskType`, `networkTags`, `labels`, and `cloudLogging`.
+
+```yaml
+fleets:
+  - id: my-fleet
+    runnerVersion: v0.2.1
+    spec:
+      operatingSystem: linux
+      architecture: amd64
+      cpuMillicores: 2000
+      memoryMb: 2048
+      diskGb: 30
+      capabilities: []
+    provider: gcp
+    warmCapacity: 0
+    maxCapacity: 3
+    gcp:
+      projectId: your_project_id
+      zones: [us-central1-a]
+      machineType: e2-standard-2
+      architecture: amd64
+      image: projects/your_project_id/global/images/your_runner_image
+      subnetwork: projects/your_project_id/regions/us-central1/subnetworks/your_subnet
+      diskSizeGb: 30
+```
+
+</TabItem>
+
+<TabItem label="Azure">
+
+`subscriptionId`, `resourceGroup`, `location`, and `zones` identify where Azure creates runner VMs. The image and VM size must support the same architecture. The subnet, network security group, and runner identity fields take Azure resource IDs. Optional settings include `ephemeralOSDisk`, `dataCollectionRuleId`, and `resourceTags`.
+
+```yaml
+fleets:
+  - id: my-fleet
+    runnerVersion: v0.2.1
+    spec:
+      operatingSystem: linux
+      architecture: amd64
+      cpuMillicores: 2000
+      memoryMb: 2048
+      diskGb: 30
+      capabilities: []
+    provider: azure
+    warmCapacity: 0
+    maxCapacity: 3
+    azure:
+      subscriptionId: your_subscription_id
+      resourceGroup: your_resource_group
+      location: eastus
+      zones: ["1"]
+      imageId: your_gallery_image_version_id
+      vmSize: Standard_D2s_v5
+      architecture: amd64
+      subnetId: your_subnet_resource_id
+      networkSecurityGroupId: your_network_security_group_id
+      identityId: your_managed_identity_resource_id
+      diskSizeGb: 30
+```
+
+</TabItem>
+
+<TabItem label="Daytona">
+
+`imageId` identifies a runner image imported into the Daytona project. Its architecture and region must match the sandbox settings. `lifetimeSeconds` sets the maximum time from sandbox creation to deletion, including startup and task execution. The manager authenticates with `DAYTONA_API_KEY`.
+
+```yaml
+fleets:
+  - id: my-fleet
+    runnerVersion: v0.2.1
+    spec:
+      operatingSystem: linux
+      architecture: amd64
+      cpuMillicores: 2000
+      memoryMb: 2048
+      diskGb: 30
+      capabilities: []
+    provider: daytona
+    warmCapacity: 0
+    maxCapacity: 3
+    daytona:
+      imageId: img_your_runner_image_id
+      architecture: amd64
+      region: your_daytona_region_id
+      lifetimeSeconds: 7200
+```
+
+</TabItem>
+
+</Tabs>

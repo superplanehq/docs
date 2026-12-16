@@ -1,0 +1,37 @@
+---
+const series = [
+  { label: 'Queued tasks', path: 'M0 96 H10 V54 H16 V96 H34 V54 H40 V96 H100' },
+  { label: 'Active runners', path: 'M0 96 H16 V54 H40 V12 H66 V54 H86 V96 H100' },
+];
+---
+<figure class="chart" role="img" aria-label="Two tasks arrive in succession. Each leaves the queue when a runner claims it. The fleet grows from zero to two runners, then returns to zero as each task finishes.">
+  {series.map(({label, path}) => <div class="panel" aria-hidden="true">
+    <strong>{label}</strong>
+    <div class="plot">
+      <div class="axis"><span>2</span><span>1</span><span>0</span></div>
+      <svg viewBox="0 0 100 108" preserveAspectRatio="none">
+        <path class="grid" d="M0 12H100 M0 54H100 M0 96H100"/>
+        <g class="reveal"><path class="line" d={path}/></g>
+      </svg>
+    </div>
+  </div>)}
+  <div class="time" aria-hidden="true">Time →</div>
+  <figcaption>A task waits in the queue until a runner claims it. That runner stays active until the task finishes.</figcaption>
+</figure>
+<style>
+  .chart { padding: 1rem; margin: 1rem 0; border: 1px solid var(--sl-color-gray-5); border-radius: .65rem; }
+  .chart :where(div, svg, span, strong) { margin: 0; }
+  .panel + .panel { margin-top: .6rem; }
+  .plot { display: flex; align-items: stretch; margin-top: .35rem; }
+  .axis { display: flex; flex-direction: column; justify-content: space-between; padding: .35rem .5rem .35rem 0; font-size: .8rem; line-height: 1; }
+  svg { width: 100%; min-width: 0; height: 7rem; }
+  .grid, .line { fill: none; vector-effect: non-scaling-stroke; }
+  .grid { stroke: var(--sl-color-gray-5); }
+  .line { stroke: var(--sl-color-text-accent); stroke-width: 3; }
+  .time { text-align: right; font-size: .8rem; }
+  figcaption { margin-top: .7rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: draw 9s linear infinite; }
+    @keyframes draw { from { clip-path: inset(-3px 100% -3px 0); } 82%, to { clip-path: inset(-3px 0); } }
+  }
+</style>

@@ -10,7 +10,6 @@ A workspace is where your team decides how work gets done. It holds one board, t
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_board_brand.png" alt="Workspace board with task cards arranged in Backlog, Implement, Verify, and Done." />
-  <figcaption>Each card is a task. Its column shows the stage the task has reached.</figcaption>
 </figure>
 
 ## Design the stages between Backlog and Done
@@ -18,8 +17,7 @@ A workspace is where your team decides how work gets done. It holds one board, t
 Backlog is where tasks wait to start. Done is where they finish. Everything between them reflects how your team works. A team that writes specs first can add a **Spec** stage before implementation. A team that releases gradually can add **Deploy** and **Observe** stages after review.
 
 <figure id="workflow-examples" class="sp-media-figure sp-media-figure--flush not-content">
-  <img src="https://docs-assets.superplane.com/images/workspace-boards.gif" width="1280" height="720" loading="lazy" alt="Four workspace boards: Default, Spec-driven, Plan-Build-Verify-Deploy-Observe, and Self-healing. Each starts in Backlog and ends in Done, with different stages and approval gates in between." />
-  <figcaption>Every workspace starts in Backlog and ends in Done. The stages in between reflect how your team works.</figcaption>
+  <img src="https://docs-assets.superplane.com/videos/superplane_workspace_backlog_to_done_v3.gif" loading="lazy" decoding="async" alt="Workspace animation showing tasks moving from Backlog through configurable stages to Done." />
 </figure>
 
 A new workspace starts with two stages in between. In **Implement**, an automation starts an agent that changes the code and opens a pull request. In **Verify**, the task waits while your team reviews the pull request. Treat this as a starting point. [Add, rename, and reorder stages](/workspaces/stages/) when your process needs more steps.
@@ -28,11 +26,19 @@ A new workspace starts with two stages in between. In **Implement**, an automati
 
 [Intakes](/concepts/automations/#intakes) decide which requests become tasks. By default, SuperPlane creates a task when someone adds the `superplane` label to a GitHub issue. You can also bring in work from Jira, Linear, or Sentry.
 
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/images/superplane_add_intake_v2.png" loading="lazy" decoding="async" alt="Adding an intake to a SuperPlane workspace." />
+</figure>
+
 Each task gets a number from the workspace key, such as `WEB-42`. The task keeps a link to its original request, so your team can trace every change back to where it started.
 
 ## 2. Decide what happens at each stage
 
 [Automations](/concepts/automations/) define the work at each stage. Some start when a task enters the stage. Others start when something happens on the pull request, such as a new comment or a failing check.
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/images/superplane_add_automation.png" loading="lazy" decoding="async" alt="Adding an automation to a SuperPlane workspace stage." />
+</figure>
 
 An automation can run deterministic steps, start an [agent](/concepts/agents/), or both. Agents only work when an automation starts them. Repositories, MCP servers, skills, and setup steps are set once under **Agent**. Each automation adds its prompts, model, and triggers, and records the automation run on the task card.
 
@@ -45,6 +51,10 @@ A person stays responsible for the decisions that matter, such as starting uncer
 ## Workspace as code
 
 You can keep a workspace's workflow in Git. Its manifest, `.superplane/main.yml`, defines the workspace name, the order of its stages, and which automations run in each stage. A pull request then shows exactly where you add a stage or change when work moves forward. Export the workspace, edit the files, and plan and apply the change with the SuperPlane CLI. See [Workspace as code](/workspaces/workspace-as-code/).
+
+<figure class="sp-media-figure sp-media-figure--flush not-content">
+  <img src="https://docs-assets.superplane.com/images/superplane_factory_as_code_v2.png" loading="lazy" decoding="async" alt="SuperPlane factory workflow defined as code." />
+</figure>
 
 ## Workspace settings
 

@@ -1,9 +1,9 @@
 ---
 title: Install and connect the CLI
-description: Install the SuperPlane CLI, authenticate with an API token and inspect workspace tasks.
+description: Install the SuperPlane CLI, validate workspace files, and run and inspect workspace automations.
 ---
 
-Use the SuperPlane command-line interface (CLI) to inspect workspaces and tasks from your terminal or scripts. This guide covers installation, API token authentication and read-only commands for users who already have access to a SuperPlane organization.
+Use the SuperPlane command-line interface (CLI) to validate local workspace files and run automations from your terminal or scripts. This guide covers installation, authentication, and how to inspect the tasks and logs from a run.
 
 ## Install the CLI
 
@@ -76,6 +76,53 @@ Use command help to inspect the options supported by your installed version:
 superplane workspace --help
 superplane tasks --help
 ```
+
+## Validate workspace files offline
+
+Run `validate` from your repository root. It reads `.superplane/main.yml` and checks the manifest and its referenced automation files without login or network access.
+
+```bash
+superplane workspace validate
+superplane workspace validate -f config/workspace.yml --root . -o json
+```
+
+Use `-f -` to read a self-contained manifest from standard input. A manifest on standard input cannot reference other files. JSON and YAML output include `valid` and `diagnostics`. Invalid input exits with status 1.
+
+After local validation, run `superplane workspace plan --workspace PAY`. Plan checks live settings, bindings, and the server catalog. Apply your configuration before you start an automation.
+
+## Start and watch a workspace automation
+
+This example uses an applied automation named `osv-vulnerability-scan` in workspace `PAY`. For another automation, use its manifest ID or canvas UUID from `automations list`.
+
+```bash
+superplane workspaces describe PAY
+superplane automations list --workspace PAY
+superplane automations describe osv-vulnerability-scan --workspace PAY
+superplane automation run osv-vulnerability-scan --workspace PAY --watch
+```
+
+Check `Workspace start` in the description. If the automation requires a task, start it from that task. Without `--watch`, the start command returns the run ID and link. With `--watch`, it also shows step status and links to tasks the run creates. Press Ctrl+C to stop waiting while the run continues on SuperPlane.
+
+After a completed run, open any task link from the output. If the run reports `PAY-42`, use the following commands to find and inspect the draft task:
+
+```bash
+superplane tasks list --workspace PAY --state draft
+superplane tasks describe --workspace PAY --task PAY-42
+```
+
+If the watch reports zero tasks, SuperPlane confirmed that the run created none. An unknown outcome means the run did not report enough information to confirm the task outcome.
+
+## Recover after a failed run
+
+A failed or canceled watched run exits with a nonzero status. It keeps the run ID and any task links. Run the logs command that the CLI prints. Replace `your_run_id` with the ID of the failed run when you enter the command yourself:
+
+```bash
+superplane runs logs your_run_id --workspace PAY
+```
+
+Use the step and attempt headings to locate the failure. If logs are not ready, run the same logs command again. If the start command could not confirm the request, check the workspace run history before starting another run.
+
+Use `-o json` or `-o yaml` for scripts. With `--watch`, progress goes to standard error. The final result goes to standard output and keeps the run ID and known tasks on failure.
 
 ## Connect to a self-hosted installation
 

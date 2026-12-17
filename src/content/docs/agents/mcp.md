@@ -43,16 +43,30 @@ You can also open your workspace settings in SuperPlane and use the MCP server c
 
 1. Start the connection from your MCP client.
 2. Follow the client's sign-in prompt to the SuperPlane authorization page.
-3. Sign in, select the organization and workspaces you want the client to access, then approve the connection.
-4. Return to your client and check that the SuperPlane tools are listed.
+3. Sign in and select the organization and workspaces you want the client to access.
+4. Review what the client can do and where SuperPlane sends the authorization response. Select **Allow access** if both match your intent.
+5. Return to your client and check that it lists the SuperPlane tools.
 
 OAuth handles authorization. Do not paste an API token into the example client configuration. The client can only access the workspaces and operations authorized for that connection.
+
+If the client omits the OAuth `scope` parameter, SuperPlane defaults to `work_orders:read`. Read access can include the organization member directory and email addresses if your role permits it.
+
+For write access, the client must request `work_orders:create` to create tasks. It must request `work_orders:update` to assign tasks or send messages to task agents. Handing off tasks to start agents requires both write scopes. Your role must permit the actions before you can approve them.
 
 ## Verify the connection
 
 Ask the client to inspect the available SuperPlane tools and read tasks from an authorized workspace. If no tools appear, check that the endpoint uses `/mcp`, that your client supports remote HTTP with OAuth and that you completed the sign-in prompt.
 
-If access is denied, confirm your workspace membership and reconnect with the intended organization. To remove access, revoke the connected client from the workspace's MCP server settings.
+If access is denied, confirm your workspace membership and reconnect with the intended organization.
+
+## Revoke and reconnect a client
+
+If you connected a client before SuperPlane showed what it could do, revoke and reconnect it to review its access.
+
+1. Open the workspace connection settings and find the client under **Connected clients**.
+2. Select **Revoke** and confirm. This removes the client's access for all workspaces in that connection.
+3. Start authorization again from your MCP client. If the client uses a saved connection, disconnect it in the client first.
+4. Review the capabilities and callback destination before you approve the new connection.
 
 ## Connect to a self-hosted installation
 

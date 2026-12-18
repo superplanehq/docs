@@ -27,6 +27,7 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "Stages", slug: "workspaces/stages", attrs: { class: "nav-sliders" } },
+          { label: "Script workspace init", slug: "workspaces/init", attrs: { class: "nav-terminal" } },
           { label: "Workspace as code", slug: "workspaces/workspace-as-code", attrs: { class: "nav-code" } },
         ],
       },

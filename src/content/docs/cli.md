@@ -83,5 +83,6 @@ Set `SUPERPLANE_URL` to your installation's public origin and use a token issued
 
 ## Related tools
 
+- [Run workspace init from a script](/workspaces/init/) to create a workspace from a template without terminal prompts.
 - [Connect an MCP client](/agents/mcp/) for editor and agent access through OAuth.
 - [API reference](https://superplane.com/api/) for endpoint definitions and client generation.

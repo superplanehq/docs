@@ -13,10 +13,12 @@ For an unattended job, use an organization-wide [API key](/organization/api-keys
 
 An API key needs a ready [model source](/billing/model-sources/) that uses hosted models or a provider key. Personal subscriptions require a member account.
 
-For a saved browser session, use `superplane context your_organization_slug` to select the organization. In either case, verify that `organizationId` matches your target.
+For a saved browser session, run `superplane organizations list` to find the slug or ID. If `list` is unavailable, copy the slug from organization settings. Run `superplane context acme` with your slug or ID in place of `acme`. An API key already selects its organization.
+
+Before you create the workspace, check that `organization.metadata.id` matches your target.
 
 ```bash
-superplane whoami --output json
+superplane organizations get --output json
 ```
 
 ## Find the repository and template

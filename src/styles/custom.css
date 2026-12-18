@@ -406,6 +406,50 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  .sl-markdown-content:has(#cli-reference) table {
+    container: cli-commands / inline-size;
+    margin-block: 1.25rem;
+  }
+
+  .sl-markdown-content:has(#cli-reference) th:first-child {
+    width: 23.5rem;
+  }
+
+  .sl-markdown-content:has(#cli-reference) td code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sp-color-ivory);
+  }
+
+  .sl-markdown-content:has(#cli-reference) td:last-child code {
+    white-space: nowrap;
+  }
+
+  @container cli-commands (width < 38rem) {
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+      margin: 0;
+    }
+
+    .sl-markdown-content td:first-child {
+      text-wrap: balance;
+      padding-bottom: 0 !important;
+      border-bottom: 0;
+    }
+
+    .sl-markdown-content td:last-child {
+      padding-top: 0.25rem !important;
+    }
+  }
+
   .sl-markdown-content th {
     color: var(--sp-color-ivory);
     background: var(--sp-color-surface-raised);

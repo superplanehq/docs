@@ -90,7 +90,6 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "CLI", slug: "cli", attrs: { class: "nav-terminal" } },
-          { label: "CLI reference", slug: "cli/reference", attrs: { class: "nav-terminal" } },
           { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
           { label: "MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
         ],

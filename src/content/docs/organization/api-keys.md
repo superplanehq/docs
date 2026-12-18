@@ -20,15 +20,14 @@ SuperPlane shows the token once, after you create the key. Copy it into your sec
 
 ## Use a key with the CLI
 
-Set the installation URL and the token in your CI secret configuration. Then the CLI runs as the key:
+Store the token as `SUPERPLANE_TOKEN` in your CI secrets. Set `SUPERPLANE_URL` to the installation that issued the key. For SuperPlane Cloud, check which organization the job can access.
 
 ```bash
 export SUPERPLANE_URL=https://app.superplane.com
-export SUPERPLANE_TOKEN=your_api_key_token_here
-superplane whoami
+superplane whoami -o json
 ```
 
-See [Authenticate with an API token](/cli/#authenticate-with-an-api-token) for saving the organization as a CLI context.
+Check `organizationId` against the organization you expect. See [CLI authentication for scripts and agents](/cli/authentication/#authenticate-a-script-or-agent).
 
 ## Replace, expire and delete a key
 

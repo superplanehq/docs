@@ -26,28 +26,16 @@ Windows is not supported by the npm distribution. See [the CLI distribution inst
 
 ## Authenticate with an API token
 
-Obtain an API token for the organization you intend to use. For scripts and CI, create an [API key](/organization/api-keys/). For your own terminal, create a [personal API token](/organization/api-keys/#personal-api-tokens). Set the installation URL and token in your shell; replace `your_access_token_here` with your token:
+For an interactive terminal, use [browser sign-in](/cli/authentication/#sign-in-with-a-browser) if `superplane --help` lists `auth`. For older versions, use a [personal API token](/organization/api-keys/#personal-api-tokens). For scripts and agents, use an [organization API key](/organization/api-keys/).
+
+Set `SUPERPLANE_TOKEN` through your secret manager. Set the URL to the installation that issued the token. For SuperPlane Cloud, verify access with these commands.
 
 ```bash
 export SUPERPLANE_URL=https://app.superplane.com
-export SUPERPLANE_TOKEN=your_access_token_here
 superplane whoami
 ```
 
-For unattended scripts, inject the token through your secret manager or CI secret configuration. Do not commit tokens to source control or include them in shared logs.
-
-To save the organization as your current CLI context, run:
-
-```bash
-superplane connect "$SUPERPLANE_URL" "$SUPERPLANE_TOKEN"
-```
-
-The command validates the token and saves a local context. Environment variables override the saved context. To use the saved context in later commands, remove the environment overrides:
-
-```bash
-unset SUPERPLANE_URL SUPERPLANE_TOKEN
-superplane whoami
-```
+Check the organization ID before you continue. The two environment variables override saved credentials. See [CLI authentication](/cli/authentication/) to save a credential or switch organizations.
 
 ## Inspect workspaces and tasks
 

@@ -5,7 +5,16 @@ description: Keep your workspace's stages and automations in Git, and change the
 
 Workspace as code keeps your workspace's workflow in files you can review in a pull request. The manifest, `.superplane/main.yml`, defines the workspace name, its stages in order, and which automations run in each stage. Custom automations use files under `.superplane/automations/`. Built-in automations use aliases in the manifest.
 
-You need the [SuperPlane CLI](/cli/), connected to your organization.
+## Choose a CLI version
+
+Connect the [SuperPlane CLI](/cli/) to your organization. Run `superplane version` and check the CLI version before you export, plan or apply changes.
+
+| SuperPlane server | CLI version | Top-level `repositories` field |
+| --- | --- | --- |
+| `1.2.0` | `1.2.0` | Omit this field. SuperPlane rejects it even if it is empty. |
+| `1.1.0` or `1.1.1` | `1.1.0` | Keep this field unchanged if it appears in the export. |
+
+CLI `1.1.1` expects a different format from the one SuperPlane `1.1.1` returns. If you see `invalid export response` or `invalid plan response`, check the versions first.
 
 ## Export a workspace
 
@@ -16,6 +25,8 @@ superplane workspace export --workspace WEB
 ```
 
 The export writes the `.superplane/` folder with the manifest and every automation file it references. Use `--output-dir` to write it somewhere else, and `--overwrite` to replace an earlier export.
+
+After an upgrade to `1.2.0`, export to a separate directory with `--output-dir`. Compare the new files with the files in Git. Remove the old top-level `repositories` field and review the plan before you merge.
 
 ## The manifest
 
@@ -35,9 +46,9 @@ stages:
   # Keep the exported Done stage last.
 ```
 
-The manifest uses `kind: Factory` for a workspace. Each stage has an `id`, a `name`, an optional `auto_advance` setting, and its `automations`. Each automation entry points to its file with a `uses` path relative to the manifest. See [Stages](/workspaces/stages/) and [Steps](/automations/steps/) for what goes in each.
+The manifest uses `kind: Factory` for a workspace. Each stage has an `id`, a `name`, an optional `auto_advance` setting, and its `automations`. For a custom automation, `uses` points to a file relative to the manifest. For a built-in automation, `uses` specifies an alias. See [Stages](/workspaces/stages/) and [Steps](/automations/steps/) for what goes in each.
 
-When you edit an export, keep the existing stages and automations with their IDs, and keep the fields you don't change, such as `run`. Manage repository connections in [Agent settings](/agent-environment/repositories/). Keep those settings out of the manifest.
+When you edit an export, keep the IDs of existing stages and automations. Preserve fields you do not change, such as `run`. Manage repository connections in [Agent settings](/agent-environment/repositories/).
 
 ## Plan and apply changes
 
@@ -71,7 +82,7 @@ Each workspace keeps its own tasks, automation run history, and repository conne
 
 ## Rules
 
-- Existing automations stay in their current stage. To move one, remove it and add a new one in the other stage.
+- To move a custom automation, keep its ID and move its entry to a board stage that supports its triggers.
 - Removing a stage you added also removes its automations. **Backlog**, **Done**, and the stages a workspace starts with stay.
 - Automation names are unique in the workspace.
 - YAML anchors and aliases aren't supported.

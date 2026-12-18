@@ -5,6 +5,8 @@ description: Connect your Claude account, switch a workspace to Claude Code, and
 
 Bring your own subscription (BYOS) to run Claude Code with each [task](/concepts/tasks/) owner's Claude account. Each member connects once per organization. A workspace maintainer then selects Claude subscriptions as the [model source](/billing/model-sources/).
 
+Claude Code subscriptions require SuperPlane `1.2.0` or later. On `1.1.1`, you can use [Codex with a ChatGPT subscription](/billing/bring-your-own-subscription/) or an [Anthropic API key](/billing/model-sources/) if your plan allows it.
+
 ## Connect your Claude account
 
 Use a personal account with access to Claude Code. SuperPlane runs `claude setup-token` on a runner. You do not need a local installation or an Anthropic API key.
@@ -34,7 +36,7 @@ The switch replaces the default owner on every intake, including scheduled intak
 
 To rotate automatic assignments, turn on **Round robin** under **Models**. Select connected members in order and click **Save assignment**.
 
-For a new workspace, select **Claude Code subscription** during setup if available. If your installation has no default hosted model, you can also use the [CLI](/cli/). Check that `superplane workspace init --help` lists `--model-source`. After browser sign-in, run `superplane workspace init --model-source claude-subscription` to start the wizard with your connected account.
+For a new workspace, select **Claude Code subscription** during setup if available. If your installation has no default hosted model, you can also use [CLI `1.2.0`](/cli/) or later. After browser sign-in, run `superplane workspace init --model-source claude-subscription` to start the wizard with your connected account.
 
 ## Check the task owner's models
 
@@ -50,7 +52,7 @@ agent:
   thinking_level: high
 ```
 
-Replace `WEB` with your workspace key. Run `superplane workspace plan --workspace WEB` to check the files before you apply them.
+Use CLI `1.2.0` or later to validate Claude subscription settings. Replace `WEB` with your workspace key and run `superplane workspace plan --workspace WEB` before you apply the files.
 
 ## Resolve connection and model errors
 

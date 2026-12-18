@@ -20,7 +20,7 @@ SuperPlane adds no charge for model use through your connected ChatGPT account. 
 
 You can connect your ChatGPT account once per organization and use it in every workspace in that organization.
 
-1. Open **Settings → Subscriptions → Codex**.
+1. In SuperPlane `1.2.0` or later, open **Settings → Subscriptions → Codex**. In `1.1.0` and `1.1.1`, open **Settings → Account → Codex**.
 2. In ChatGPT, allow device sign-in in Security settings. See [device code authentication](https://learn.chatgpt.com/docs/auth#preferred-device-code-authentication-beta).
 3. Click **Connect ChatGPT**.
 4. Copy the sign-in code.
@@ -66,7 +66,7 @@ In the **Models** page, the member table lists who has ChatGPT connected and the
 
 Set the task owner to a member who has ChatGPT connected in this organization. That owner's subscription runs the task. Each member's connection stays on that member's account.
 
-When the owner has no ChatGPT connection, choose another owner or ask that person to connect under **Subscriptions → Codex**.
+When the owner has no ChatGPT connection, choose another owner or ask that person to [connect their ChatGPT account](#connect-your-chatgpt-account).
 
 ## What you pay
 

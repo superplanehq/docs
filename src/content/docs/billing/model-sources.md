@@ -23,7 +23,7 @@ Enterprise can also connect your organization's inference infrastructure, such a
 
 ## Set up a source
 
-For bring your own subscription (BYOS), each task owner connects their account. Choose [Codex with ChatGPT](/billing/bring-your-own-subscription/) or [Claude Code with Claude](/billing/claude-code/) when available.
+For bring your own subscription (BYOS), each task owner connects their account. SuperPlane `1.1.1` supports [Codex with ChatGPT](/billing/bring-your-own-subscription/). In `1.2.0` or later, you can also select [Claude Code with Claude](/billing/claude-code/) if enabled.
 
 After the source is active, choose models on the same page. Keep **Use all available models** selected, or clear it and select the models agents can use. Click **Save models**.
 

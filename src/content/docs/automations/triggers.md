@@ -57,12 +57,14 @@ If you omit `run_context`, Manual uses `[task]`. **Done** and automations in a l
 
 **On PR opened** uses **All workspace repositories** by default, including eligible repositories you add later. Eligible repositories are the primary repository and enabled context repositories with write access on the workspace's Git provider.
 
-To limit which pull requests start runs, choose **Selected repositories** and select at least one repository. In YAML, use full repository names in `config.repositories`. For example, this trigger starts a run only for pull requests opened in `acme/app`:
+To limit which pull requests start runs, choose **Selected repositories** and select at least one repository. In YAML, use full repository names in `config.repositories`. This GitHub importer example limits runs to `acme/app`, includes draft pull requests, and checks the author's repository access:
 
 ```yaml
 triggers:
   - uses: pull_request_opened
     config:
+      include_drafts: true
+      only_org_members: true
       repositories:
         - acme/app
 ```

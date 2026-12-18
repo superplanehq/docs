@@ -26,7 +26,7 @@ Windows is not supported by the npm distribution. See [the CLI distribution inst
 
 ## Authenticate with an API token
 
-For an interactive terminal, use [browser sign-in](/cli/authentication/#sign-in-with-a-browser) if `superplane --help` lists `auth`. For older versions, use a [personal API token](/organization/api-keys/#personal-api-tokens). For scripts and agents, use an [organization API key](/organization/api-keys/).
+Use [browser sign-in](/cli/authentication/#sign-in-with-a-browser) when both the CLI and SuperPlane run `1.2.0` or later. For older versions, use a [personal API token](/organization/api-keys/#personal-api-tokens). For scripts and agents, use an [organization API key](/organization/api-keys/).
 
 Set `SUPERPLANE_TOKEN` through your secret manager. Set the URL to the installation that issued the token. For SuperPlane Cloud, verify access with these commands.
 

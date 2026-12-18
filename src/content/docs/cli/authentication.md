@@ -7,7 +7,7 @@ Use browser sign-in for your own terminal. Give each unattended job its own [org
 
 ## Sign in with a browser
 
-[Install the CLI](/cli/#install-the-cli) and check that `superplane --help` lists `auth`. Your installation must also support CLI sign-in. On CLI `1.1.1` or earlier, [use a token](#authenticate-a-script-or-agent).
+Browser sign-in requires [CLI `1.2.0`](/cli/#install-the-cli) or later and SuperPlane `1.2.0` or later. If either version is `1.1.1` or earlier, [use a token](#authenticate-a-script-or-agent).
 
 The CLI uses SuperPlane Cloud by default. Clear any token overrides in this shell before signing in.
 
@@ -33,13 +33,13 @@ superplane whoami -o json
 superplane workspace list
 ```
 
-Check `email` and `organizationId` in the identity response. If `organizationId` is missing, select an organization before running workspace commands. For your first organization, use `superplane workspace init` on a CLI that includes the wizard.
+Check `email` and `organizationId` in the identity response. If `organizationId` is missing, select an organization before running workspace commands. To create your first organization, run `superplane workspace init`.
 
 Use `superplane contexts -o json` to list saved contexts. If two installations share a slug, add `--url` to `superplane context` to select the installation.
 
 ## Authenticate a script or agent
 
-In organization settings, open **API keys** and select **Create API key**. Choose the lowest role and scope the job needs. Workspace commands require organization-wide access. For your own terminal, you can also create a [personal API token](/organization/api-keys/#personal-api-tokens).
+CLI `1.1.1` and `1.2.0` both support token authentication through environment variables. In organization settings, open **API keys** and select **Create API key**. Choose the lowest role and scope the job needs. Workspace commands require organization-wide access. For your own terminal, you can also create a [personal API token](/organization/api-keys/#personal-api-tokens).
 
 Store the token as `SUPERPLANE_TOKEN` in a secret manager. Set `SUPERPLANE_URL` to the server that issued it. Run these checks in the job before making changes.
 
@@ -53,7 +53,7 @@ Stop if a command fails or `organizationId` differs from the expected ID. Both v
 
 ## Save a personal token locally
 
-On a CLI with `auth login`, read a token from standard input to keep it out of command arguments. First set both environment variables as shown above. Check that the URL matches the installation that issued the token.
+With CLI `1.2.0` or later, read a token from standard input to keep it out of command arguments. First set both environment variables as shown above. Check that the URL matches the installation that issued the token.
 
 ```bash
 printf '%s' "$SUPERPLANE_TOKEN" | superplane auth login --with-token \
@@ -64,7 +64,7 @@ superplane whoami
 
 The token selects its own organization. For browser sessions and imported tokens, the CLI uses the system credential store. If that store is unavailable, the CLI warns you and saves a private file.
 
-Older clients support `superplane connect BASE_URL API_TOKEN`. This passes the token as a command argument and stores it in the CLI configuration file. Use environment credentials on shared machines.
+On CLI `1.1.1`, use `superplane connect BASE_URL API_TOKEN`. This passes the token as a command argument and stores it in the CLI configuration file. Use environment credentials on shared machines.
 
 ## Sign out
 

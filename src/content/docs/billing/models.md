@@ -25,6 +25,10 @@ Use a model from the workspace's list. Export the workspace to see the model IDs
 
 Match the model to the job. A stronger model with more thinking suits implementation. A lighter model with less thinking suits routine checks and costs less per automation run.
 
+## Select a Grok Build variant
+
+In the [Grok Build preview](/billing/grok-build/#check-models-and-variants), some models offer variants. Select a variant for the chosen model. In YAML, use `agent.cursor_variant` with `agent.model` and leave out `agent.thinking_level`.
+
 ## See what models cost
 
 Each automation run records its model tokens and estimated cost. See [Costs and budgets](/billing/costs-budgets/) for limits, and [Velocity](/insights/velocity/) for cost across tasks and automations.

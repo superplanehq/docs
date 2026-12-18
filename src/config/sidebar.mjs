@@ -79,6 +79,7 @@ export const sidebar = [
         items: [
           { label: "Overview", slug: "billing/overview", attrs: { class: "nav-wallet" } },
           { label: "Model sources", slug: "billing/model-sources", attrs: { class: "nav-sliders" } },
+          { label: "Grok Build (preview)", slug: "billing/grok-build", attrs: { class: "nav-wallet" } },
           { label: "Models", slug: "billing/models", attrs: { class: "nav-sliders" } },
           { label: "Bring your own subscription", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
           { label: "Costs and budgets", slug: "billing/costs-budgets", attrs: { class: "nav-wallet" } },

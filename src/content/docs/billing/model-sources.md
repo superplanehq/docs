@@ -29,6 +29,10 @@ After the source is active, choose models on the same page. Keep **Use all avail
 
 You can view **Models** when you can read the workspace. You can change the source and the model list when you can update the workspace.
 
+## Grok Build preview
+
+On installations with the preview, you can [connect a Grok Build subscription](/billing/grok-build/). Each task uses its owner's account. Check that your installation has a compatible runner fleet before switching.
+
 ## Related pages
 
 - [Billing overview](/billing/overview/)

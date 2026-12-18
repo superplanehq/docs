@@ -5,6 +5,18 @@ description: Install the SuperPlane CLI on macOS or Linux, verify the binary and
 
 Install the SuperPlane command-line interface (CLI) on your computer or a build runner. Check which version your shell runs, then connect to your organization and list tasks.
 
+## Choose a CLI version
+
+Match the CLI to your SuperPlane server and the commands you need. `superplane version` reports the CLI version only.
+
+| SuperPlane server | Task | CLI version |
+| --- | --- | --- |
+| `1.2.0` | Sign in with a browser, create a workspace with `workspace init` or manage workspace YAML | `1.2.0` |
+| `1.1.1` | Authenticate with a token, list workspaces or inspect tasks | `1.1.1` |
+| `1.1.0` or `1.1.1` | Run `workspace export`, `plan` or `apply` | `1.1.0` |
+
+CLI `1.1.1` expects a newer workspace YAML format than SuperPlane `1.1.1` returns. [Pin the CLI version](#pin-a-version-on-a-build-runner) for jobs that use these commands.
+
 ## Install the CLI
 
 Use the shell installer on macOS or Linux with an x64 or arm64 processor. You need `curl` and a POSIX shell. Download and review the script before you run it.
@@ -39,23 +51,25 @@ Expect a path to `superplane`, a version number and a command list that includes
 - If the path points to another copy, put the intended directory first in `PATH`.
 - If you installed `@superplane/cli` through npm, check the version. The npm package can lag behind the [CLI releases](https://github.com/superplanehq/superplane/releases?q=cli%2F). Version `0.30.0` lacks the workspace commands. Use the shell installer or a release binary.
 
+To update an existing release to the latest stable CLI, run `superplane upgrade`. Check `superplane version` again before you continue. Skip this step if you need a specific version.
+
 ## Pin a version on a build runner
 
-For reproducible jobs, download a specific CLI release and its checksums with the GitHub CLI (`gh`). This example uses `cli/v1.1.1` on macOS with Apple silicon. Replace `darwin-arm64` with `darwin-amd64`, `linux-amd64` or `linux-arm64` for other runners.
+For reproducible jobs, download a specific CLI release and its checksums with the GitHub CLI (`gh`). Check that the tag appears in the [CLI releases](https://github.com/superplanehq/superplane/releases?q=cli%2F). This example uses `cli/v1.2.0` on macOS with Apple silicon. Replace `darwin-arm64` with `darwin-amd64`, `linux-amd64` or `linux-arm64` for other runners.
 
 Run these commands in an empty temporary directory. Stop if the checksum check fails.
 
 ```bash
 set -e
 asset=superplane-cli-darwin-arm64
-gh release download cli/v1.1.1 --repo superplanehq/superplane \
+gh release download cli/v1.2.0 --repo superplanehq/superplane \
   --pattern "$asset" --pattern checksums.txt
 grep "  $asset$" checksums.txt | shasum -a 256 -c -
 install -m 755 "$asset" superplane
 ./superplane version
 ```
 
-Use `./superplane` from this directory or install the verified binary on the runner's `PATH`. Version `1.1.1` supports the token and task examples below. Check `superplane --help` and `superplane workspace --help` before you use newer commands.
+Use `./superplane` from this directory or install the verified binary on the runner's `PATH`. For workspace YAML on SuperPlane `1.1.0` or `1.1.1`, replace `cli/v1.2.0` with `cli/v1.1.0` in the download command.
 
 ## Authenticate with an API token
 

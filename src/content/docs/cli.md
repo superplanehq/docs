@@ -34,7 +34,7 @@ Press `O` to copy the code and open your browser. Sign in, paste the code into *
 
 ## Create a workspace
 
-From the root of your repository, start the setup wizard.
+From the root of your repository, start the [workspace wizard](/workspaces/create-with-cli/).
 
 ```bash
 superplane workspace init
@@ -71,11 +71,11 @@ Replace `WEB` with your workspace key. Run the file commands from your repositor
 | `superplane workspace apply --workspace WEB` | Review the plan and confirm the changes. |
 | `superplane workspace describe WEB -o json` | Inspect the workspace after you apply the changes. |
 
-See [Workspace as code](/workspaces/workspace-as-code/) for the manifest format.
+To skip the wizard, [run workspace init from a script](/workspaces/init/). See [Workspace as code](/workspaces/workspace-as-code/) for the manifest format.
 
 ### Authenticate with an API token
 
-For scripts and CI, create an [API key](/organization/api-keys/). For your own terminal, you can use a [personal API token](/organization/api-keys/#personal-api-tokens). Store the token as `SUPERPLANE_TOKEN` in your secret manager.
+For [scripts and CI](/cli/authentication/#authenticate-a-script-or-agent), create an [API key](/organization/api-keys/). For your own terminal, you can use a [personal API token](/organization/api-keys/#personal-api-tokens). Store the token as `SUPERPLANE_TOKEN` in your secret manager.
 
 An API token selects its own organization. Set the installation URL and check `organization.metadata.id` before you run the job.
 

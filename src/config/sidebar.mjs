@@ -26,6 +26,7 @@ export const sidebar = [
         label: "Workspaces",
         collapsed: true,
         items: [
+          { label: "Create a workspace with the CLI", slug: "workspaces/create-with-cli", attrs: { class: "nav-terminal" } },
           { label: "Stages", slug: "workspaces/stages", attrs: { class: "nav-sliders" } },
           { label: "Workspace as code", slug: "workspaces/workspace-as-code", attrs: { class: "nav-code" } },
         ],

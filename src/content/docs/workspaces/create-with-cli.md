@@ -7,7 +7,7 @@ Use the [SuperPlane CLI](/cli/) to create a [workspace](/concepts/workspaces/) f
 
 ## Sign in from your terminal
 
-Check that `superplane workspace --help` lists `init`. The wizard requires a newer CLI than `1.1.1` and a server that supports CLI setup. If you do not have both, [set up your workspace in the browser](/get-started/quickstart/).
+The wizard requires version `1.2.0` or later of both the CLI and SuperPlane. Run `superplane workspace init --help` and check for `--model-source`. If either version is `1.1.1` or earlier, [set up your workspace in the browser](/get-started/quickstart/).
 
 Open a terminal at the root of a repository with a default branch. In an existing organization, you need permission to read, create, and update workspaces.
 

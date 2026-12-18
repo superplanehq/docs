@@ -83,7 +83,7 @@ Set `SUPERPLANE_URL` to your installation's public origin and use a token issued
 
 ## Create a workspace
 
-If `superplane workspace --help` lists `init`, [create a workspace with the CLI wizard](/workspaces/create-with-cli/). You can review the template before you apply it.
+With CLI and SuperPlane `1.2.0` or later, [create a workspace with the CLI wizard](/workspaces/create-with-cli/). You can review the template before you apply it.
 
 ## Related tools
 

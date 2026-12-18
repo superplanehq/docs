@@ -23,5 +23,5 @@ Agents clone the other repositories next to the primary repository. You can add 
 ## Rules
 
 - Repositories apply to every automation in the workspace. To start an automation run without cloning them, set `agent.skip_repository_checkout: true` in the automation. See [Steps](/automations/steps/).
-- A [workspace export](/workspaces/workspace-as-code/) lists the repositories, but you can't change them in the manifest. Change them under **Agent** and export again.
+- Change repository access under **Agent**. The repository you select for [GitHub sync](/workspaces/github-sync/) stores the workspace YAML. Agents only clone it if you also add it here.
 - Agents read the instructions in the repositories they clone, such as `AGENTS.md`, `CLAUDE.md`, contribution guides, and `SKILL.md` files.

@@ -28,6 +28,7 @@ export const sidebar = [
         items: [
           { label: "Stages", slug: "workspaces/stages", attrs: { class: "nav-sliders" } },
           { label: "Workspace as code", slug: "workspaces/workspace-as-code", attrs: { class: "nav-code" } },
+          { label: "GitHub sync", slug: "workspaces/github-sync", attrs: { class: "nav-update" } },
         ],
       },
       {

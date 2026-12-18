@@ -75,7 +75,7 @@ To skip the wizard, [run workspace init from a script](/workspaces/init/). See [
 
 ### Authenticate with an API token
 
-For [scripts and CI](/cli/authentication/#authenticate-a-script-or-agent), create an [API key](/organization/api-keys/). For your own terminal, you can use a [personal API token](/organization/api-keys/#personal-api-tokens). Store the token as `SUPERPLANE_TOKEN` in your secret manager.
+For scripts and CI, create an [API key](/organization/api-keys/). For your own terminal, you can use a [personal API token](/organization/api-keys/#personal-api-tokens). Store the token as `SUPERPLANE_TOKEN` in your secret manager.
 
 An API token selects its own organization. Set the installation URL and check `organization.metadata.id` before you run the job.
 

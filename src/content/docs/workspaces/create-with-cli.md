@@ -11,7 +11,7 @@ The wizard requires version `1.2.0` or later of both the CLI and SuperPlane. Run
 
 Open a terminal at the root of a repository with a default branch. In an existing organization, you need permission to read, create, and update workspaces.
 
-Start [browser sign-in](/cli/authentication/#sign-in-with-a-browser) for SuperPlane Cloud. For a self-hosted installation, add `--url` with your installation URL. Clear any environment credentials in this shell first.
+Start [browser sign-in](/cli/#sign-in-to-superplane) for SuperPlane Cloud. For a self-hosted installation, add `--url` with your installation URL. Clear any environment credentials in this shell first.
 
 ```bash
 unset SUPERPLANE_URL SUPERPLANE_TOKEN

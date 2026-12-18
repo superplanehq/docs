@@ -16,7 +16,7 @@ Select **Okta**, **Microsoft Entra ID**, or **Generic OIDC** once. The tabs on t
 ## How Single Sign-On works
 
 - SuperPlane uses OpenID Connect (OIDC) with the authorization code flow and PKCE. Each organization has one connection.
-- The login page finds the connection from the email domain. You prove that the organization owns the domain with a DNS TXT record.
+- SuperPlane uses verified email domains to find SSO connections. You prove that the organization owns the domain with a DNS TXT record.
 - A person with an email address on a verified domain becomes a member on the first sign-in, with the default role. You can turn this off and use only SCIM.
 - SCIM creates, updates and deactivates members. When the identity provider deactivates a person, SuperPlane removes the member and ends the session.
 - The sign-in policy sets whether Single Sign-On is optional or required, and how long a session lasts.
@@ -278,7 +278,8 @@ When the provider ends a session, SuperPlane ends the matching SuperPlane sessio
 ## Sign in as a member
 
 - On the login page, click **Continue with SSO**, enter the **Work email**, and continue to the identity provider.
-- When the email form of the login page receives an address on a verified domain, it offers Single Sign-On.
+- When you sign in with a password or email code, SuperPlane can offer SSO based on your email domain. From a link to an organization, SuperPlane offers SSO only if that organization owns the verified domain and has an active connection.
+- From an invitation link, SuperPlane does not offer SSO automatically before sign-in. If the organization requires SSO, you must use it to open the organization.
 - Share `https://your_superplane_host/login/sso/your_organization_id` for a direct link to the identity provider.
 - Select the SuperPlane tile in the app portal of the identity provider.
 

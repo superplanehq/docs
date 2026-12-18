@@ -7,7 +7,7 @@ Pass both `--repo` and `--template` to `superplane workspace init` to skip the w
 
 ## Check the target organization
 
-Run `superplane workspace init --help` to check that your [CLI](/cli/) lists `--repo`, `--template`, and `--model-source`. This requires a newer CLI than `1.1.1` and a server that supports CLI setup.
+Workspace creation requires version `1.2.0` or later of both the [CLI](/cli/) and SuperPlane. Run `superplane workspace init --help` and check for `--repo`, `--template`, and `--model-source`. On `1.1.1`, [create the workspace in the browser](/get-started/quickstart/).
 
 For an unattended job, use an organization-wide [API key](/organization/api-keys/) with the **Maintainer** role. Set `SUPERPLANE_URL` and `SUPERPLANE_TOKEN` through your secret manager. Before the job runs, complete billing and grant the organization access to the repository for tasks.
 

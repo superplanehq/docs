@@ -26,7 +26,7 @@ Use [Billing overview](/billing/overview/) to compare plans, and check [SuperPla
 | Hosted machines | Machine time at SuperPlane machine rates with no markup. See [Hosted machines](/billing/overview/#hosted-machines). | SuperPlane credits. |
 | Managed models | Provider API rate plus 10% on Pay-as-you-go and Team; custom rates on Enterprise. | SuperPlane credits. |
 | Your provider API key | Your provider's token charges. SuperPlane adds no charge. Available on Team and Enterprise. | Your provider account. |
-| Your subscription | Model use through the task owner's connected ChatGPT subscription. Available on all plans. | Your ChatGPT account. |
+| Codex with ChatGPT | Model use through the task owner's ChatGPT subscription. Available on all plans. | The task owner's ChatGPT account. |
 | Your own machines | Run on your infrastructure. SuperPlane bills no hosted machine time. Available on Team and Enterprise. | Your infrastructure. |
 
 </div>
@@ -43,7 +43,7 @@ Run a small set of similar tasks before increasing volume. Record machine time, 
 
 Prepaid credits cover hosted machines and managed models. Top up when needed or schedule automatic purchases through your organization's billing settings. Review the credit balance alongside recent consumption before starting more work.
 
-Connecting your own provider key or ChatGPT subscription changes how model use is paid for. Hosted machines still draw from SuperPlane credits unless you run on your own machines.
+Connecting your own provider key or subscription changes how model use is paid for. Hosted machines still draw from SuperPlane credits unless you run on your own machines.
 
 ## Set budget limits
 
@@ -51,7 +51,7 @@ Team and Enterprise include spending limits per group, user or workspace, plus a
 
 Choose limits based on your observed task costs and expected volume. Review them when you change models, expand repository coverage or increase parallel work. See [SuperPlane pricing](https://superplane.com/pricing/) for budget feature availability.
 
-Use provider budgets and alerts for charges billed to your own API keys. Keep the connected account's subscription limits in mind when running Codex through ChatGPT.
+Use provider budgets and alerts for charges billed to your own API keys. Check the task owner's subscription limits before you run an agent.
 
 ## Reduce avoidable usage
 
@@ -65,4 +65,5 @@ Use provider budgets and alerts for charges billed to your own API keys. Keep th
 
 - [Billing overview](/billing/overview/)
 - [Model sources](/billing/model-sources/)
-- [Bring your own subscription](/billing/bring-your-own-subscription/)
+- [Codex subscriptions](/billing/bring-your-own-subscription/)
+- [Claude Code subscriptions](/billing/claude-code/) (experimental, self-hosted only)

@@ -3,7 +3,7 @@ title: Models
 description: Choose which models agents in a workspace can use, and set the model and thinking level for each automation.
 ---
 
-Agents in a workspace use models from the workspace's [model source](/billing/model-sources/): SuperPlane-provided models, your provider API key, or members' ChatGPT subscriptions for Codex. Within that source, you choose which models agents can use, and each automation picks one.
+The workspace [model source](/billing/model-sources/) determines which models you can use. Choose the models to allow in the workspace. Each automation can select one of them. If you use a subscription, also check the task owner's model access.
 
 ## Choose the workspace's models
 
@@ -24,6 +24,10 @@ agent:
 Use a model from the workspace's list. Export the workspace to see the model IDs your automations use today. See [Workspace as code](/workspaces/workspace-as-code/).
 
 Match the model to the job. A stronger model with more thinking suits implementation. A lighter model with less thinking suits routine checks and costs less per automation run.
+
+## Select a Grok Build variant
+
+In the [Grok Build preview](/billing/grok-build/#check-models-and-variants), some models offer variants. Select a variant for the chosen model. In YAML, use `agent.cursor_variant` with `agent.model` and leave out `agent.thinking_level`.
 
 ## See what models cost
 

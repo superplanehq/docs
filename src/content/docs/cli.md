@@ -49,6 +49,31 @@ unset SUPERPLANE_URL SUPERPLANE_TOKEN
 superplane whoami
 ```
 
+## Set up a workspace without the terminal wizard
+
+If you set `SUPERPLANE_URL` and `SUPERPLANE_TOKEN` earlier, unset them to use browser sign-in. Sign in once and approve the request in your browser. Then list your organizations and select one by slug or ID. Replace `your_organization_slug` with a slug from the list.
+
+```bash
+superplane auth login
+superplane organizations list
+superplane context your_organization_slug
+```
+
+List the repositories and templates available in that organization:
+
+```bash
+superplane workspace repositories list
+superplane workspace templates list
+```
+
+From your repository root, run `workspace init` with a repository and template from those lists:
+
+```bash
+superplane workspace init --repo acme/project --template @acme/review
+```
+
+Both flags let the command run without terminal prompts. If the command returns a setup URL, open it to complete the required browser steps. Then run the same command again.
+
 ## Inspect workspaces and tasks
 
 List the workspaces you can access:

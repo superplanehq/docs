@@ -11,10 +11,9 @@ Run `superplane workspace init --help` and look for `--model-source`. If the com
 
 Open a terminal at the root of a repository with a default branch. In an existing organization, you need permission to read, create, and update workspaces.
 
-Start [browser sign-in](/cli/#sign-in-to-superplane) for SuperPlane Cloud. For a self-hosted installation, add `--url` with your installation URL. Clear any environment credentials in this shell first.
+Start [browser sign-in](/cli/#sign-in-to-superplane) for SuperPlane Cloud. For a self-hosted installation, add `--url` with your installation URL.
 
 ```bash
-unset SUPERPLANE_URL SUPERPLANE_TOKEN
 superplane auth login
 ```
 

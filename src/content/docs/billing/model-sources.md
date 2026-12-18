@@ -31,7 +31,7 @@ You can view **Models** when you can read the workspace. You can change the sour
 
 ## Grok Build preview
 
-On installations with the preview, you can [connect a Grok Build subscription](/billing/grok-build/). Each task uses its owner's account. Check that your installation has a compatible runner fleet before switching.
+On SuperPlane `1.2.0` or later, you can [connect a Grok Build subscription](/billing/grok-build/) if the preview is enabled. Each task uses its owner's account. Check that your installation has a compatible runner fleet before switching.
 
 ## Related pages
 

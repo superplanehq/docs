@@ -1,5 +1,5 @@
 ---
-title: Bring your own subscription
+title: Run Codex with your ChatGPT subscription
 description: Run Codex in a workspace on each task owner's ChatGPT subscription.
 ---
 
@@ -20,7 +20,7 @@ SuperPlane adds no charge for model use through your connected ChatGPT account. 
 
 You can connect your ChatGPT account once per organization and use it in every workspace in that organization.
 
-1. Open **Settings → Account → Codex**.
+1. Open **Settings → Subscriptions → Codex**.
 2. In ChatGPT, allow device sign-in in Security settings. See [device code authentication](https://learn.chatgpt.com/docs/auth#preferred-device-code-authentication-beta).
 3. Click **Connect ChatGPT**.
 4. Copy the sign-in code.
@@ -32,7 +32,7 @@ The usage card shows the last snapshot SuperPlane saved at sign-in or during an 
 ## Select ChatGPT for the workspace
 
 1. Open **Settings → Models**.
-2. Click **Change model source**.
+2. Next to **Model source**, click **Change**.
 3. Click **Select ChatGPT subscriptions**.
 4. Choose a **Default task owner** who has ChatGPT connected.
 5. Click **Switch to Codex**.
@@ -66,7 +66,7 @@ In the **Models** page, the member table lists who has ChatGPT connected and the
 
 Set the task owner to a member who has ChatGPT connected in this organization. That owner's subscription runs the task. Each member's connection stays on that member's account.
 
-When the owner has no ChatGPT connection, choose another owner or ask that person to connect under **Account → Codex**.
+When the owner has no ChatGPT connection, choose another owner or ask that person to connect under **Subscriptions → Codex**.
 
 ## What you pay
 
@@ -74,4 +74,5 @@ The task owner's ChatGPT subscription covers Codex model use, subject to that ac
 
 ## Related pages
 
+- [Run Claude Code with your Claude subscription](/billing/claude-code/)
 - [Model sources](/billing/model-sources/)

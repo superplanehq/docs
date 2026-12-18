@@ -3,7 +3,7 @@ title: Models
 description: Choose which models agents in a workspace can use, and set the model and thinking level for each automation.
 ---
 
-Agents in a workspace use models from the workspace's [model source](/billing/model-sources/): SuperPlane-provided models, your provider API key, or members' ChatGPT subscriptions for Codex. Within that source, you choose which models agents can use, and each automation picks one.
+The workspace [model source](/billing/model-sources/) determines which models you can use. Choose the models to allow in the workspace. Each automation can select one of them. For [Claude Code subscriptions](/billing/claude-code/), also check the task owner's model access.
 
 ## Choose the workspace's models
 

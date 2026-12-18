@@ -39,7 +39,7 @@ In Conductor, a workspace holds a checkout and agent sessions for a piece of wor
 | Setup scripts | [Agent setup](#3-transfer-your-repository-setup) | Reuse setup commands from your repository. |
 | Conductor variables | Runner settings | Update paths, variables and ports for the runner. |
 | Environment files and secrets | Credentials | Reconnect services and supply required environment values. |
-| Agent logins | [Model source](#2-choose-your-model-source) | Use SuperPlane models, an API key or ChatGPT for Codex. |
+| Agent logins | [Model source](#2-choose-your-model-source) | Use SuperPlane models, an API key or a member subscription. |
 | GitHub or Linear issues | [Intakes](/concepts/automations/#intakes) | Import matching requests into Backlog. |
 | Create a pull request | [Implement](/concepts/automations/) | Create or update a pull request for the task. |
 | Checks and feedback | [Verify](/concepts/tasks/#checks) | Run required checks and address pull request feedback. |
@@ -91,13 +91,13 @@ For an existing workspace, open **Settings → Agent** and review **Repositories
 
 ### 2. Choose your model source
 
-Open **Settings → Models** and select **Change model source**. Choose the source your workspace will use:
+Open **Settings → Models** and select **Change** next to **Model source**. Choose an available source for your workspace.
 
 - **SuperPlane:** Use models managed by SuperPlane.
 - **Your API key:** Connect a Claude, OpenAI or OpenRouter key.
-- **ChatGPT subscriptions:** Run Codex with a connected ChatGPT account.
+- **Subscriptions** let you run [Codex with ChatGPT](/billing/bring-your-own-subscription/) or [Claude Code with Claude](/billing/claude-code/) when available.
 
-For ChatGPT, connect your account under **Settings → Account → Codex**. When selecting ChatGPT for the workspace, choose a connected member as the **Default task owner**. Each task uses its owner's subscription.
+For subscriptions, connect your account under **Settings → Subscriptions**. Choose a connected member as the **Default task owner**. Each task uses its owner's subscription.
 
 Select the models the workspace can use, then click **Save models**. See [SuperPlane pricing](https://superplane.com/pricing/) for plan availability and usage charges.
 
@@ -161,7 +161,7 @@ Open **Settings → Members** for your organization and select **Invite member**
   <img src="https://docs-assets.superplane.com/videos/superplane_invite_teammates_1280.gif" alt="Inviting a teammate to SuperPlane and sharing the invitation link" />
 </figure>
 
-After they join, confirm that reviewers can open the workspace and inspect task history and linked pull requests. If you use ChatGPT subscriptions for Codex, each member who will own tasks needs to connect their own ChatGPT account.
+After they join, confirm that reviewers can open the workspace and inspect task history and linked pull requests. If the workspace uses subscriptions, each task owner must connect their own account.
 
 ## What's different
 
@@ -176,12 +176,12 @@ After the move, follow work on the workspace board and review the evidence attac
 | Project setup | Local setup scripts, or a shared [Cloud Computer](https://www.conductor.build/docs/cloud/cloud-computer) with repository setup scripts. | Save setup commands per workspace in [Agent setup](#3-transfer-your-repository-setup). Tasks run on configured runners. |
 | Checks and review | Run tests and inspect changes through workspace tools and GitHub checks. | [Verify](/concepts/tasks/#checks) evaluates checks and pull request feedback, then returns failures to the agent for correction. Your team reviews the result. |
 | Work history | Chats, diffs and branch state belong to the workspace. | The task record links the original request, automation runs, check results and pull request. |
-| Model access | Connect coding-agent accounts, subscriptions or API keys. | Choose a workspace [model source](#2-choose-your-model-source): SuperPlane models, a provider key or ChatGPT for Codex. |
+| Model access | Connect coding-agent accounts, subscriptions or API keys. | Choose SuperPlane models, a provider key or a member subscription as the workspace [model source](#2-choose-your-model-source). |
 | Deployment | Use the local Mac app or Conductor Cloud. | Use the [hosted web app](https://app.superplane.com/) or [run SuperPlane on your infrastructure](/self-hosting/overview/). |
 
 </div>
 
-Sandbox time is charged separately, including when you use your own API key or ChatGPT subscription. See [SuperPlane pricing](https://superplane.com/pricing/) for plans and usage charges.
+Sandbox time is charged separately, including when you use your own API key or subscription. See [SuperPlane pricing](https://superplane.com/pricing/) for plans and usage charges.
 
 ## Need help? Let us know
 

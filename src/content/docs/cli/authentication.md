@@ -25,15 +25,20 @@ For a self-hosted server, run `superplane auth login --url https://superplane.ex
 
 ## Select an organization
 
-Browser sign-in identifies your account. A new session can have no organization selected. Find **Slug** under **General** in your organization settings. Replace `your_organization_slug` with that slug or the organization ID.
+After browser sign-in, list the organizations you can access. An asterisk marks the current organization.
 
 ```bash
-superplane context your_organization_slug
-superplane whoami -o json
-superplane workspace list
+superplane organizations list
 ```
 
-Check `email` and `organizationId` in the identity response. If `organizationId` is missing, select an organization before running workspace commands. To create your first organization, run `superplane workspace init`.
+If the list is empty, run `superplane workspace init` to create your first organization. If the CLI has no `list` command under `organizations`, find **Slug** under **General** in your organization settings.
+
+Replace `acme` with the organization's slug or ID. Select the organization, then list its workspaces.
+
+```bash
+superplane context acme
+superplane workspace list
+```
 
 Use `superplane contexts -o json` to list saved contexts. If two installations share a slug, add `--url` to `superplane context` to select the installation.
 
@@ -45,11 +50,11 @@ Store the token as `SUPERPLANE_TOKEN` in a secret manager. Set `SUPERPLANE_URL` 
 
 ```bash
 export SUPERPLANE_URL=https://app.superplane.com
-superplane whoami -o json
+superplane organizations get -o json
 superplane workspace list -o json
 ```
 
-Stop if a command fails or `organizationId` differs from the expected ID. Both variables must be set together. They override the saved context. Pass `--workspace` to task commands because environment credentials cannot save an active workspace.
+Stop if a command fails or `organization.metadata.id` differs from the expected ID. Both variables must be set together. They override the saved context. Pass `--workspace` to task commands because environment credentials cannot save an active workspace.
 
 ## Save a personal token locally
 
@@ -59,7 +64,6 @@ With CLI `1.2.0` or later, read a token from standard input to keep it out of co
 printf '%s' "$SUPERPLANE_TOKEN" | superplane auth login --with-token \
   --url "$SUPERPLANE_URL"
 unset SUPERPLANE_URL SUPERPLANE_TOKEN
-superplane whoami
 ```
 
 The token selects its own organization. For browser sessions and imported tokens, the CLI uses the system credential store. If that store is unavailable, the CLI warns you and saves a private file.

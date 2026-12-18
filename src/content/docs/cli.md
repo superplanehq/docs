@@ -81,10 +81,6 @@ superplane tasks --help
 
 Set `SUPERPLANE_URL` to your installation's public origin and use a token issued by that installation. Do not append `/api/v1` to the base URL. See [self-hosting](/self-hosting/overview/) for deployment setup.
 
-## Create a workspace
-
-With CLI and SuperPlane `1.2.0` or later, [create a workspace with the CLI wizard](/workspaces/create-with-cli/). You can review the template before you apply it.
-
 ## Related tools
 
 - [Connect an MCP client](/agents/mcp/) for editor and agent access through OAuth.

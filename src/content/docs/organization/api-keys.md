@@ -28,7 +28,7 @@ export SUPERPLANE_TOKEN=your_api_key_token_here
 superplane whoami
 ```
 
-See [Authenticate with an API token](/cli/#authenticate-with-an-api-token) for saving the organization as a CLI context.
+See [Authenticate with an API token](/cli/reference/#authenticate-with-an-api-token) to save a personal token locally.
 
 ## Replace, expire and delete a key
 

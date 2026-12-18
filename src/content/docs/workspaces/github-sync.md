@@ -5,19 +5,17 @@ description: Apply workspace YAML when a GitHub branch changes, verify the commi
 
 Use GitHub sync to review [workspace changes](/workspaces/workspace-as-code/) in pull requests. When a push updates the selected branch, SuperPlane applies the workspace name, stages, and automations from the latest commit.
 
-GitHub sync is available in SuperPlane `1.1.0` and later. The [CLI version for workspace YAML](/workspaces/workspace-as-code/#choose-a-cli-version) depends on your server version.
-
 ## Before you start
 
 - Choose an existing workspace you can edit. If you used the [workspace wizard](/workspaces/create-with-cli/), apply the template before you enable sync.
-- Choose a GitHub repository where you have write access. Grant the [SuperPlane GitHub App](/integrations/source-control/#github) access to it. For self-hosted installations, see [Create the installation GitHub App](/self-hosting/github-app/). On `1.1.0`, also link your GitHub account, even on self-hosted installations.
+- Choose a GitHub repository where you have write access. Grant the [SuperPlane GitHub App](/integrations/source-control/#github) access to it. For self-hosted installations, see [Create the installation GitHub App](/self-hosting/github-app/). If SuperPlane asks you to link your GitHub account, follow the prompts.
 - Protect the branch you plan to watch. Anyone who can push to it can change what your automations run.
 
 You can store the YAML in a separate repository. Selecting it for sync does not add it to the [repositories agents clone](/agent-environment/repositories/).
 
 ## Put the current configuration in Git
 
-For SuperPlane `1.2.0`, connect [CLI `1.2.0`](/cli/) to your organization. For SuperPlane `1.1.0` or `1.1.1`, use CLI `1.1.0` for export and plan. Run `superplane workspace list` and replace `WEB` below with the workspace key.
+Connect the [SuperPlane CLI](/cli/) to your organization. Run `superplane workspace list` and replace `WEB` below with the workspace key.
 
 From the repository root, export the workspace. Skip the export if you already have the YAML for this workspace.
 
@@ -38,8 +36,8 @@ Commit `.superplane/main.yml` and all the automation files it references togethe
 ## Enable sync
 
 1. Open the workspace and select **Agent** in the sidebar.
-2. Select **Configure sync** under **Repository sync**. In `1.1.0` and `1.1.1`, look under **GitHub sync**.
-3. In `1.2.0` or later, set **Provider** to **GitHub**. Choose the repository that contains the YAML.
+2. Select **Configure sync** under **Repository sync** or **GitHub sync**.
+3. If you see **Provider**, select **GitHub**. Choose the repository that contains the YAML.
 4. Set **Branch** to the branch that contains the merged files.
 5. Set **Factory YAML path** to the manifest path from the repository root, such as `.superplane/main.yml`.
 6. Select **Enable sync**. SuperPlane queues the first sync and sets up a GitHub webhook for pushes.
@@ -76,7 +74,7 @@ If a sync fails, SuperPlane keeps the current workspace configuration. Open **Sy
 | --- | --- |
 | The repository is missing from the picker. | Check your linked GitHub account and write access. Grant the GitHub App access to the repository, then select **Refresh repositories** if available. |
 | The branch or manifest path is wrong. | Open **Configuration source**, correct the value, and select **Save source**. |
-| A file is missing or invalid. | Follow the diagnostic link if available. Fix the files, run the plan, and merge the correction. In `1.2.0` or later, use **Fix now** if available to create a task with the source and errors. |
+| A file is missing or invalid. | Follow the diagnostic link if available. If you see **Fix now**, use it to create a task with the source and errors. Fix the files, run the plan, and merge the correction. |
 | Automatic setup failed or a push did not trigger sync. | Check the GitHub App webhook permissions. Select **Sync now** to retry setup and check the latest commit. |
 
-In `1.1.1` and later, settings that YAML controls stay read-only in the app while sync is enabled, even after a failure. In `1.1.0`, a sync can overwrite manual changes. To resume manual edits, select **Disable sync** under **Sync status**.
+While sync is enabled, use Git to change settings that the YAML controls, even if the last sync failed. To resume manual edits in the app, select **Disable sync** under **Sync status**.

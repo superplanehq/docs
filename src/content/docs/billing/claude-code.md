@@ -6,10 +6,10 @@ description: Connect a personal Claude subscription to run Claude Code on self-h
 Bring your own subscription (BYOS) to run Claude Code on [self-hosted SuperPlane](/self-hosting/overview/). Each [task](/concepts/tasks/) uses its owner's connected Claude account.
 
 :::note[Availability]
-Claude Code BYOS is experimental and available only on self-hosted SuperPlane `1.2.0` or later. SuperPlane Cloud does not support it, even with self-hosted runners.
+Claude Code BYOS is experimental and available only on self-hosted SuperPlane. SuperPlane Cloud does not support it, even with self-hosted runners.
 :::
 
-On SuperPlane Cloud or `1.1.1`, you can use [Codex with ChatGPT](/billing/bring-your-own-subscription/) or an [Anthropic API key](/billing/model-sources/) if your plan allows it.
+On SuperPlane Cloud, you can use [Codex with ChatGPT](/billing/bring-your-own-subscription/) or an [Anthropic API key](/billing/model-sources/) if your plan allows it.
 
 ## Connect your Claude account
 
@@ -42,7 +42,7 @@ To rotate automatic assignments, turn on **Round robin** under **Models**. Selec
 
 ## Create a workspace with Claude Code
 
-If your installation has no default hosted model, select **Claude Code subscription** during workspace setup. You can also use the [workspace wizard](/workspaces/create-with-cli/) in CLI `1.2.0` or later.
+If your installation has no default hosted model, select **Claude Code subscription** during workspace setup. You can also use the [CLI workspace wizard](/workspaces/create-with-cli/).
 
 Replace the example URL with your self-hosted installation URL. Sign in as the member who connected Claude, then start the wizard from your repository root.
 
@@ -67,7 +67,7 @@ agent:
   thinking_level: high
 ```
 
-Use CLI `1.2.0` or later to validate Claude subscription settings. Replace `WEB` with your workspace key and run `superplane workspace plan --workspace WEB` before you apply the files.
+Replace `WEB` with your workspace key and run `superplane workspace plan --workspace WEB` before you apply the files.
 
 ## Resolve connection and model errors
 

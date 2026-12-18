@@ -5,20 +5,9 @@ description: Keep your workspace's stages and automations in Git, and change the
 
 Workspace as code keeps your workspace's workflow in files you can review in a pull request. The manifest, `.superplane/main.yml`, defines the workspace name, its stages in order, and which automations run in each stage. Custom automations use files under `.superplane/automations/`. Built-in automations use aliases in the manifest.
 
-## Choose a CLI version
-
-Connect the [SuperPlane CLI](/cli/) to your organization. Run `superplane version` and check the CLI version before you export, plan or apply changes.
-
-| SuperPlane server | CLI version | Top-level `repositories` field |
-| --- | --- | --- |
-| `1.2.0` | `1.2.0` | Omit this field. SuperPlane rejects it even if it is empty. |
-| `1.1.0` or `1.1.1` | `1.1.0` | Keep this field unchanged if it appears in the export. |
-
-CLI `1.1.1` expects a different format from the one SuperPlane `1.1.1` returns. If you see `invalid export response` or `invalid plan response`, check the versions first.
-
 ## Export a workspace
 
-Export the workspace from the root of your repository. Replace `WEB` with your workspace key or ID.
+Connect the [SuperPlane CLI](/cli/) to your organization. Export the workspace from the root of your repository. Replace `WEB` with your workspace key or ID.
 
 ```bash
 superplane workspace export --workspace WEB
@@ -26,7 +15,7 @@ superplane workspace export --workspace WEB
 
 The export writes the `.superplane/` folder with the manifest and every automation file it references. Use `--output-dir` to write it somewhere else, and `--overwrite` to replace an earlier export.
 
-After an upgrade to `1.2.0`, export to a separate directory with `--output-dir`. Compare the new files with the files in Git. Remove the old top-level `repositories` field and review the plan before you merge.
+If your manifest contains a top-level `repositories` field, export to a separate directory with `--output-dir`. If the new export omits that field, remove it from your manifest. Review the plan before you merge.
 
 ## The manifest
 

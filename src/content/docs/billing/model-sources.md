@@ -25,7 +25,7 @@ Enterprise can also connect your organization's inference infrastructure, such a
 
 ## Set up a source
 
-To use a subscription, each task owner connects their account. SuperPlane `1.1.1` supports Codex with ChatGPT. Experimental Claude Code subscriptions require self-hosted SuperPlane `1.2.0` or later.
+To use a subscription, each task owner connects their account under **Settings → Subscriptions**.
 
 After the source is active, choose models on the same page. Keep **Use all available models** selected, or clear it and select the models agents can use. Click **Save models**.
 
@@ -33,7 +33,7 @@ You can view **Models** when you can read the workspace. You can change the sour
 
 ## Grok Build preview
 
-On SuperPlane `1.2.0` or later, you can [connect a Grok Build subscription](/billing/grok-build/) if the preview is enabled. Each task uses its owner's account. Check that your installation has a compatible runner fleet before switching.
+If the preview is enabled, you can [connect a Grok Build subscription](/billing/grok-build/). Each task uses its owner's account. Check that your installation has a compatible runner fleet before switching.
 
 ## Related pages
 

@@ -70,6 +70,7 @@ export const sidebar = [
           { label: "Members", slug: "organization/members", attrs: { class: "nav-users" } },
           { label: "Roles and groups", slug: "organization/roles-and-groups", attrs: { class: "nav-check" } },
           { label: "API keys", slug: "organization/api-keys", attrs: { class: "nav-terminal" } },
+          { label: "CLI authentication", slug: "cli/authentication", attrs: { class: "nav-terminal" } },
           { label: "Single Sign-On", slug: "organization/single-sign-on", attrs: { class: "nav-server" } },
         ],
       },
@@ -90,7 +91,6 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "CLI", slug: "cli", attrs: { class: "nav-terminal" } },
-          { label: "CLI authentication", slug: "cli/authentication", attrs: { class: "nav-terminal" } },
           { label: "Agent tools", slug: "integrations/agent-tools", attrs: { class: "nav-code" } },
           { label: "MCP client", slug: "agents/mcp", attrs: { class: "nav-terminal" } },
         ],

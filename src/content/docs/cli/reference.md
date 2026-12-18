@@ -10,9 +10,11 @@ Use `superplane --help` to list commands. Add `--help` to a command to see its o
 | Command | Purpose |
 | --- | --- |
 | `superplane auth login` | Sign in with a browser. Add `--no-browser` to open the link on another device. |
-| `superplane context your_organization_slug` | Select an organization by slug or ID after browser sign-in. |
-| `superplane whoami -o json` | Check the signed-in account and `organizationId`. |
+| `superplane organizations list` | List the organizations you can access. Copy the `SLUG` or `ID` you want to use. |
+| `superplane context acme` | Select an organization. Replace `acme` with the slug or ID from the list. |
 | `superplane auth logout` | Sign out of the current CLI session. |
+
+If `list` is unavailable, find **Slug** under **General** in your organization settings.
 
 ## Configure a workspace
 
@@ -32,11 +34,11 @@ See [Workspace as code](/workspaces/workspace-as-code/) for the manifest format.
 
 For scripts and CI, create an [API key](/organization/api-keys/). For your own terminal, you can use a [personal API token](/organization/api-keys/#personal-api-tokens). Store the token as `SUPERPLANE_TOKEN` in your secret manager.
 
-Set the installation URL and verify the organization before you run the job.
+An API token selects its own organization. Set the installation URL and check `organization.metadata.id` before you run the job.
 
 ```bash
 export SUPERPLANE_URL=https://app.superplane.com
-superplane whoami -o json
+superplane organizations get -o json
 ```
 
 Set both variables together. They override saved credentials. To save a personal token locally, read it from standard input and clear the environment overrides.
@@ -45,7 +47,6 @@ Set both variables together. They override saved credentials. To save a personal
 printf '%s' "$SUPERPLANE_TOKEN" | superplane auth login --with-token \
   --url "$SUPERPLANE_URL"
 unset SUPERPLANE_URL SUPERPLANE_TOKEN
-superplane whoami
 ```
 
 ## Inspect workspaces and tasks

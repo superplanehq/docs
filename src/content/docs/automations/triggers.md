@@ -12,6 +12,7 @@ A trigger is the event that starts an automation run. It also decides whether th
 | Task enters stage | `task_enters_stage` | A task arrives in the automation's stage. | The task |
 | Task leaves stage | `task_leaves_stage` | A task leaves the automation's stage. | The task |
 | Pull request updated | `pull_request_updated` | The task's pull request changes. Only in **Verify**. | The task |
+| On PR opened | `pull_request_opened` | A pull request opens in an eligible GitHub or Bitbucket repository. | The workspace |
 | Manual | `manual` | A person starts the automation. | A task or the workspace |
 | Schedule | `schedule` | A cron schedule fires. See [Schedules](/automations/schedules/). | The workspace |
 | Webhook | `webhook` | Another tool sends a request to a workspace webhook. See [Webhooks](/automations/webhooks/). | The workspace |
@@ -52,10 +53,30 @@ triggers:
 
 If you omit `run_context`, Manual uses `[task]`. **Done** and automations in a line execution plan support task launches only. A board run does not count as work on an existing task.
 
+## Limit pull request runs to selected repositories
+
+**On PR opened** uses **All workspace repositories** by default, including eligible repositories you add later. Eligible repositories are the primary repository and enabled context repositories with write access on the workspace's Git provider.
+
+To limit which pull requests start runs, choose **Selected repositories** and select at least one repository. In YAML, use full repository names in `config.repositories`. This GitHub importer example limits runs to `acme/app`, includes draft pull requests, and checks the author's repository access:
+
+```yaml
+triggers:
+  - uses: pull_request_opened
+    config:
+      include_drafts: true
+      only_org_members: true
+      repositories:
+        - acme/app
+```
+
+Omit `repositories` to use all eligible workspace repositories. Draft and author access filters still apply.
+
+If a selected repository becomes unavailable, SuperPlane keeps it in the list but skips its pull requests. If no selected repository is eligible, the trigger starts no runs. The repository can match again if it becomes eligible. To save a change in selected mode, remove or replace any unavailable repositories.
+
 ## Rules
 
-- An automation can have one each of `manual`, `task_enters_stage`, `task_leaves_stage`, and `pull_request_updated`. It can have several schedules and several webhooks, each webhook once.
-- Task triggers use `run_context: [task]`. Schedule and webhook triggers use `run_context: [workspace]`.
+- An automation can have one each of `manual`, `task_enters_stage`, `task_leaves_stage`, `pull_request_updated`, and `pull_request_opened`. It can have several schedules and several webhooks, each webhook once.
+- Task triggers use `run_context: [task]`. Schedule, webhook, and `pull_request_opened` triggers use `run_context: [workspace]`.
 - In **Verify**, use `pull_request_updated` instead of `task_enters_stage`. `pull_request_updated` works only in **Verify**.
 - In a stage you added, automations use **Task enters stage**, **Manual**, or **Webhook**.
 - Give each trigger a unique `id` if you set one.

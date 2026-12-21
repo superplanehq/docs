@@ -1,9 +1,9 @@
 ---
 title: Install and connect the CLI
-description: Install the SuperPlane CLI, authenticate with an API token and inspect workspace tasks.
+description: Install the SuperPlane CLI, sign in with your browser, and create a workspace from your terminal.
 ---
 
-Use the SuperPlane command-line interface (CLI) to inspect workspaces and tasks from your terminal or scripts. This guide covers installation, API token authentication and read-only commands for users who already have access to a SuperPlane organization.
+Use the SuperPlane command-line interface (CLI) to set up a workspace from a local Git repository. See the [CLI reference](#cli-reference) for commands and scripting examples.
 
 ## Install the CLI
 
@@ -24,62 +24,99 @@ superplane --help
 
 Windows is not supported by the npm distribution. See [the CLI distribution instructions](https://github.com/superplanehq/superplane/blob/main/release/superplane-cli-npm/README.md) for supported platforms and installation alternatives.
 
-## Authenticate with an API token
+## Sign in to SuperPlane
 
-Obtain an API token for the organization you intend to use. For scripts and CI, create an [API key](/organization/api-keys/). For your own terminal, create a [personal API token](/organization/api-keys/#personal-api-tokens). Set the installation URL and token in your shell; replace `your_access_token_here` with your token:
+```bash
+superplane auth login
+```
+
+Press `O` to copy the code and open your browser. Sign in, paste the code into **Terminal code**, and select **Approve sign-in**.
+
+## Create a workspace
+
+From the root of your repository, start the [workspace wizard](/workspaces/create-with-cli/).
+
+```bash
+superplane workspace init
+```
+
+Follow the prompts to select your organization, repository, and template. If the wizard opens a browser, finish setup there and return to your terminal.
+
+The wizard creates an empty workspace and downloads the template to `.superplane/`. Review the files, then run the commands the CLI prints to preview and apply the changes.
+
+## CLI reference
+
+Use `superplane --help` to list commands. Add `--help` to a command to see its options.
+
+### Sign in and select an organization
+
+| Command | Purpose |
+| --- | --- |
+| `superplane auth login` | Sign in with a browser. Add `--no-browser` to open the link on another device. |
+| `superplane organizations list` | List the organizations you can access. Copy the `SLUG` or `ID` you want to use. |
+| `superplane context acme` | Select an organization. Replace `acme` with the slug or ID from the list. |
+| `superplane auth logout` | Sign out of the current CLI session. |
+
+If `list` is unavailable, find **Slug** under **General** in your organization settings.
+
+### Configure a workspace
+
+Replace `WEB` with your workspace key. Run the file commands from your repository root.
+
+| Command | Purpose |
+| --- | --- |
+| `superplane workspace init` | Create an empty workspace and download a template to `.superplane/`. |
+| `superplane workspace export --workspace WEB` | Download the configuration of an existing workspace. |
+| `superplane workspace plan --workspace WEB` | Preview changes to stages and automations, including removals. |
+| `superplane workspace apply --workspace WEB` | Review the plan and confirm the changes. |
+| `superplane workspace describe WEB -o json` | Inspect the workspace after you apply the changes. |
+
+For agents, scripts, and CI, use [non-interactive workspace init](/workspaces/init/). See [Workspace as code](/workspaces/workspace-as-code/) for the manifest format.
+
+### Authenticate with an API token
+
+For scripts and CI, create an [API key](/organization/api-keys/). For your own terminal, you can use a [personal API token](/organization/api-keys/#personal-api-tokens). Store the token as `SUPERPLANE_TOKEN` in your secret manager.
+
+An API token selects its own organization. Set the installation URL and check `organization.metadata.id` before you run the job.
 
 ```bash
 export SUPERPLANE_URL=https://app.superplane.com
-export SUPERPLANE_TOKEN=your_access_token_here
-superplane whoami
+superplane organizations get -o json
 ```
 
-For unattended scripts, inject the token through your secret manager or CI secret configuration. Do not commit tokens to source control or include them in shared logs.
-
-To save the organization as your current CLI context, run:
+Set both variables together. They override saved credentials. To save a personal token locally, read it from standard input and clear the environment overrides.
 
 ```bash
-superplane connect "$SUPERPLANE_URL" "$SUPERPLANE_TOKEN"
-```
-
-The command validates the token and saves a local context. Environment variables override the saved context. To use the saved context in later commands, remove the environment overrides:
-
-```bash
+printf '%s' "$SUPERPLANE_TOKEN" | superplane auth login --with-token \
+  --url "$SUPERPLANE_URL"
 unset SUPERPLANE_URL SUPERPLANE_TOKEN
-superplane whoami
 ```
 
-## Inspect workspaces and tasks
+### Inspect workspaces and tasks
 
-List the workspaces you can access:
+List the workspaces you can access. Copy the key of the intended workspace and replace `WEB` with it.
 
 ```bash
 superplane workspace list
+superplane tasks list --workspace WEB
 ```
 
-Select an active workspace, replacing `your_workspace_key` with a key from the list, then list its tasks:
+In scripts, pass the workspace key explicitly and request JSON.
 
 ```bash
-superplane workspace active your_workspace_key
+superplane tasks list --workspace WEB --output json
+```
+
+With a saved context, you can set a default workspace for later commands.
+
+```bash
+superplane workspace active WEB
 superplane tasks list
 ```
 
-For structured output in a script, request JSON:
+### Connect to a self-hosted installation
 
-```bash
-superplane tasks list --output json
-```
-
-Use command help to inspect the options supported by your installed version:
-
-```bash
-superplane workspace --help
-superplane tasks --help
-```
-
-## Connect to a self-hosted installation
-
-Set `SUPERPLANE_URL` to your installation's public origin and use a token issued by that installation. Do not append `/api/v1` to the base URL. See [self-hosting](/self-hosting/overview/) for deployment setup.
+For browser sign-in, run `superplane auth login --url https://superplane.example.com` with your installation URL. For token authentication, set `SUPERPLANE_URL` to the same URL and use a token from that installation. Omit `/api/v1`. See [self-hosting](/self-hosting/overview/) for deployment setup.
 
 ## Related tools
 

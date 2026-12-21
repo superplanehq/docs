@@ -25,11 +25,11 @@ Every automation run needs a place to work and a model to think with.
   </div>
   <div>
     <dt>LLM</dt>
-    <dd>The model that decides what the agent does next. SuperPlane is model and vendor agnostic: your workspace sets the model provider, either SuperPlane's models or your own key, and each automation picks the model. See <a href="/billing/model-sources/">model sources</a>.</dd>
+    <dd>The model determines what the agent does next. Choose SuperPlane models, your own API key or members' subscriptions for the workspace. Each automation selects a model. See <a href="/billing/model-sources/">model sources</a>.</dd>
   </div>
 </dl>
 
-SuperPlane picks the harness, the program that runs the agent loop, from your model provider: OpenCode, Claude Code, or Codex.
+Your model provider determines which program runs the agent loop. SuperPlane supports OpenCode, Claude Code and Codex. Some installations also offer the [Grok Build preview](/billing/grok-build/).
 
 ## What every automation run can use
 

@@ -26,8 +26,11 @@ export const sidebar = [
         label: "Workspaces",
         collapsed: true,
         items: [
+          { label: "Create a workspace with the CLI", slug: "workspaces/create-with-cli", attrs: { class: "nav-terminal" } },
+          { label: "Non-interactive workspace init", slug: "workspaces/init", attrs: { class: "nav-terminal" } },
           { label: "Stages", slug: "workspaces/stages", attrs: { class: "nav-sliders" } },
           { label: "Workspace as code", slug: "workspaces/workspace-as-code", attrs: { class: "nav-code" } },
+          { label: "GitHub sync", slug: "workspaces/github-sync", attrs: { class: "nav-update" } },
         ],
       },
       {
@@ -80,7 +83,9 @@ export const sidebar = [
           { label: "Overview", slug: "billing/overview", attrs: { class: "nav-wallet" } },
           { label: "Model sources", slug: "billing/model-sources", attrs: { class: "nav-sliders" } },
           { label: "Models", slug: "billing/models", attrs: { class: "nav-sliders" } },
-          { label: "Bring your own subscription", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
+          { label: "Codex subscriptions", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
+          { label: "Claude Code BYOS (experimental)", slug: "billing/claude-code", attrs: { class: "nav-wallet" } },
+          { label: "Grok Build (preview)", slug: "billing/grok-build", attrs: { class: "nav-wallet" } },
           { label: "Costs and budgets", slug: "billing/costs-budgets", attrs: { class: "nav-wallet" } },
           { label: "Velocity", slug: "insights/velocity", attrs: { class: "nav-activity" } },
         ],

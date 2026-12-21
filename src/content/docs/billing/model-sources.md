@@ -3,7 +3,7 @@ title: Model sources
 description: Compare model sources and plan availability, then choose how your workspace runs agents.
 ---
 
-Choose one model source for each workspace: SuperPlane-provided models, your provider API key or members' ChatGPT subscriptions for Codex. The source applies to the workspace's agents. Open **Settings → Models** and click **Change model source** to view the sources your organization can use.
+Choose one model source for the workspace's agents. You can use SuperPlane models, a provider API key or members' own subscriptions. Open **Settings → Models** and click **Change model source** to view the sources your organization can use.
 
 ## Compare the sources
 
@@ -13,7 +13,7 @@ Choose one model source for each workspace: SuperPlane-provided models, your pro
 | --- | --- | --- |
 | Managed models | All plans. | SuperPlane credits at provider API rates plus 10% on Pay-as-you-go and Team; custom rates on Enterprise. |
 | Your API key | Team and Enterprise. | Your Anthropic, OpenAI or OpenRouter account pays for tokens. SuperPlane adds no charge. |
-| Your subscription | All plans. | Each task uses its owner's connected ChatGPT subscription for Codex. SuperPlane adds no charge. |
+| Your subscription | All plans. | Each task uses its owner's subscription. SuperPlane adds no charge for model use. |
 
 </div>
 
@@ -23,7 +23,7 @@ Enterprise can also connect your organization's inference infrastructure, such a
 
 ## Set up a source
 
-[Bring your own subscription](/billing/bring-your-own-subscription/) connects personal ChatGPT subscriptions for Codex on any plan.
+To [bring your own subscription](/billing/bring-your-own-subscription/), follow the setup guide for [ChatGPT](/billing/bring-your-own-subscription/chatgpt/) or [Claude](/billing/bring-your-own-subscription/claude/).
 
 After the source is active, choose models on the same page. Keep **Use all available models** selected, or clear it and select the models agents can use. Click **Save models**.
 

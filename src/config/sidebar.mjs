@@ -78,7 +78,15 @@ export const sidebar = [
           { label: "Overview", slug: "billing/overview", attrs: { class: "nav-wallet" } },
           { label: "Model sources", slug: "billing/model-sources", attrs: { class: "nav-sliders" } },
           { label: "Models", slug: "billing/models", attrs: { class: "nav-sliders" } },
-          { label: "Bring your own subscription", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
+          {
+            label: "Bring your own subscription",
+            collapsed: true,
+            items: [
+              { label: "Overview", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
+              { label: "ChatGPT", slug: "billing/bring-your-own-subscription/chatgpt", attrs: { class: "nav-wallet" } },
+              { label: "Claude", slug: "billing/bring-your-own-subscription/claude", attrs: { class: "nav-wallet" } },
+            ],
+          },
           { label: "Costs and budgets", slug: "billing/costs-budgets", attrs: { class: "nav-wallet" } },
           { label: "Velocity", slug: "insights/velocity", attrs: { class: "nav-activity" } },
         ],

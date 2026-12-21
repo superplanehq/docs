@@ -57,8 +57,6 @@ Use `superplane --help` to list commands. Add `--help` to a command to see its o
 | `superplane context acme` | Select an organization. Replace `acme` with the slug or ID from the list. |
 | `superplane auth logout` | Sign out of the current CLI session. |
 
-If `list` is unavailable, find **Slug** under **General** in your organization settings.
-
 ### Configure a workspace
 
 Replace `WEB` with your workspace key. Run the file commands from your repository root.

@@ -9,8 +9,6 @@ For agents, scripts, and CI, use [non-interactive workspace init](/workspaces/in
 
 ## Sign in from your terminal
 
-Run `superplane workspace init --help` and look for `--model-source`. If the command or flag is missing, [set up your workspace in the browser](/get-started/quickstart/).
-
 Open a terminal at the root of a repository with a default branch. In an existing organization, you need permission to read, create, and update workspaces.
 
 Start [browser sign-in](/cli/#sign-in-to-superplane) for SuperPlane Cloud. For a self-hosted installation, add `--url` with your installation URL.

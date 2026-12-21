@@ -7,13 +7,11 @@ Use non-interactive workspace init from agents, scripts, or continuous integrati
 
 ## Check the target organization
 
-Run `superplane workspace init --help` in the [SuperPlane CLI](/cli/). Check for `--repo`, `--template`, and `--model-source`. If the command or any of these flags is missing, [create the workspace in the browser](/get-started/quickstart/).
-
 For an unattended job, use an organization-wide [API key](/organization/api-keys/) with the **Maintainer** role. Set `SUPERPLANE_URL` and `SUPERPLANE_TOKEN` through your secret manager. Before the job runs, complete billing and grant the organization access to the repository for tasks.
 
 An API key needs a ready [model source](/billing/model-sources/) that uses hosted models or a provider key. Personal subscriptions require a member account.
 
-For a saved browser session, run `superplane organizations list` to find the slug or ID. If `list` is unavailable, copy the slug from organization settings. Run `superplane context acme` with your slug or ID in place of `acme`. An API key already selects its organization.
+For a saved browser session, run `superplane organizations list` to find the slug or ID. Run `superplane context acme` with your slug or ID in place of `acme`. An API key already selects its organization.
 
 Before you create the workspace, check that `organization.metadata.id` matches your target.
 

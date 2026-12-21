@@ -59,15 +59,15 @@ Use `superplane --help` to list commands. Add `--help` to a command to see its o
 
 ### Configure a workspace
 
-Replace `WEB` with your workspace key. Run the file commands from your repository root.
+Run the file commands from your repository root.
 
 | Command | Purpose |
 | --- | --- |
 | `superplane workspace init` | Create an empty workspace and download a template to `.superplane/`. |
-| `superplane workspace export --workspace WEB` | Download the configuration of an existing workspace. |
-| `superplane workspace plan --workspace WEB` | Preview changes to stages and automations, including removals. |
-| `superplane workspace apply --workspace WEB` | Review the plan and confirm the changes. |
-| `superplane workspace describe WEB -o json` | Inspect the workspace after you apply the changes. |
+| `superplane workspace export --workspace <workspace-key-or-id>` | Download the configuration of an existing workspace. |
+| `superplane workspace plan --workspace <workspace-key-or-id>` | Preview changes to stages and automations, including removals. |
+| `superplane workspace apply --workspace <workspace-key-or-id>` | Review the plan and confirm the changes. |
+| `superplane workspace describe <workspace-key-or-id> -o json` | Inspect the workspace after you apply the changes. |
 
 For agents, scripts, and CI, use [non-interactive workspace init](/workspaces/init/). See [Workspace as code](/workspaces/workspace-as-code/) for the manifest format.
 
@@ -92,23 +92,23 @@ unset SUPERPLANE_URL SUPERPLANE_TOKEN
 
 ### Inspect workspaces and tasks
 
-List the workspaces you can access. Copy the key of the intended workspace and replace `WEB` with it.
+List the workspaces you can access, then list tasks in the intended workspace.
 
 ```bash
 superplane workspace list
-superplane tasks list --workspace WEB
+superplane tasks list --workspace <workspace-key-or-id>
 ```
 
 In scripts, pass the workspace key explicitly and request JSON.
 
 ```bash
-superplane tasks list --workspace WEB --output json
+superplane tasks list --workspace <workspace-key-or-id> --output json
 ```
 
 With a saved context, you can set a default workspace for later commands.
 
 ```bash
-superplane workspace active WEB
+superplane workspace active <workspace-key-or-id>
 superplane tasks list
 ```
 

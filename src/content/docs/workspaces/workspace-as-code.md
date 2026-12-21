@@ -7,10 +7,10 @@ Workspace as code keeps your workspace's workflow in files you can review in a p
 
 ## Export a workspace
 
-Connect the [SuperPlane CLI](/cli/) to your organization. Export the workspace from the root of your repository. Replace `WEB` with your workspace key or ID.
+Connect the [SuperPlane CLI](/cli/) to your organization. Export the workspace from the root of your repository.
 
 ```bash
-superplane workspace export --workspace WEB
+superplane workspace export --workspace <workspace-key-or-id>
 ```
 
 The export writes the `.superplane/` folder with the manifest and every automation file it references. Use `--output-dir` to write it somewhere else, and `--overwrite` to replace an earlier export.
@@ -44,7 +44,7 @@ When you edit an export, keep the IDs of existing stages and automations. Preser
 Preview the change from the repository root:
 
 ```bash
-superplane workspace plan --workspace WEB
+superplane workspace plan --workspace <workspace-key-or-id>
 ```
 
 The plan compares the manifest and its automation files with the workspace and lists every change, including removals. Commit the manifest and the automation files together.
@@ -54,7 +54,7 @@ If you use [GitHub sync](/workspaces/github-sync/), merge the reviewed change in
 For a workspace without sync, apply the change from the approved revision.
 
 ```bash
-superplane workspace apply --workspace WEB
+superplane workspace apply --workspace <workspace-key-or-id>
 ```
 
 The CLI makes a fresh plan and asks you to confirm it. Add `--yes` to apply without the prompt, for example from CI.
@@ -64,7 +64,8 @@ The CLI makes a fresh plan and asks you to confirm it. Add `--yes` to apply with
 Two workspaces can use separate manifests that reference the same automation file. Pass a manifest with `-f` and its workspace with `--workspace`:
 
 ```bash
-superplane workspace plan -f .superplane/web.yml --workspace WEB
+superplane workspace plan -f .superplane/web.yml \
+  --workspace <workspace-key-or-id>
 ```
 
 Each workspace keeps its own tasks, automation run history, and repository connections.

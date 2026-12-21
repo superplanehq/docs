@@ -59,16 +59,16 @@ Only browser sign-in supports the setup link. Keep the URL out of shared logs. W
 
 ## Apply the reviewed files
 
-Keep the downloaded files available through the apply step. Replace `WEB` with the `workspace_key` from the successful response. Inspect the manifest and referenced automation files, then preview the changes.
+Keep the downloaded files available through the apply step. Inspect the manifest and referenced automation files, then preview the changes.
 
 ```bash
-superplane workspace plan --workspace WEB --output json
+superplane workspace plan --workspace <workspace-key-or-id> --output json
 ```
 
 Stop on a nonzero exit. Resolve any `diagnostics` and review `changes`. After approval, apply the files from the same directory.
 
 ```bash
-superplane workspace apply --workspace WEB --yes --output json
+superplane workspace apply --workspace <workspace-key-or-id> --yes --output json
 ```
 
 The apply command recalculates the plan. With `--yes`, it skips confirmation. It writes the plan to standard error and the result to standard output.
@@ -76,5 +76,5 @@ The apply command recalculates the plan. With `--yes`, it skips confirmation. It
 After a successful apply, check that `lines` includes the `Delivery` line.
 
 ```bash
-superplane workspace describe WEB --output json
+superplane workspace describe <workspace-key-or-id> --output json
 ```

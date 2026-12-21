@@ -67,7 +67,7 @@ agent:
   thinking_level: high
 ```
 
-Replace `WEB` with your workspace key and run `superplane workspace plan --workspace WEB` before you apply the files.
+Run `superplane workspace plan --workspace <workspace-key-or-id>` before you apply the files.
 
 ## Resolve connection and model errors
 

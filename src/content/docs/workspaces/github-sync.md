@@ -15,18 +15,18 @@ You can store the YAML in a separate repository. Selecting it for sync does not 
 
 ## Put the current configuration in Git
 
-Connect the [SuperPlane CLI](/cli/) to your organization. Run `superplane workspace list` and replace `WEB` below with the workspace key.
+Connect the [SuperPlane CLI](/cli/) to your organization. Run `superplane workspace list` to find your workspace key or ID.
 
 From the repository root, export the workspace. Skip the export if you already have the YAML for this workspace.
 
 ```bash
-superplane workspace export --workspace WEB
+superplane workspace export --workspace <workspace-key-or-id>
 ```
 
 Check that the files match the live workspace before the first sync.
 
 ```bash
-superplane workspace plan --workspace WEB
+superplane workspace plan --workspace <workspace-key-or-id>
 ```
 
 Expect `No changes.` If the plan lists changes, resolve the differences before you enable sync. Omitting a stage or automation can remove it from the workspace.
@@ -46,7 +46,7 @@ Open **Sync status**. Confirm that **Automatic sync** shows **Ready**. Check tha
 
 ## Review and verify the next change
 
-Edit the YAML on a new branch. Run `superplane workspace plan --workspace WEB` again. For a different manifest, add `-f .superplane/web.yml` with the path from **Factory YAML path**.
+Edit the YAML on a new branch. Run `superplane workspace plan --workspace <workspace-key-or-id>` again. For a different manifest, add `-f .superplane/web.yml` with the path from **Factory YAML path**.
 
 Review the plan and merge the pull request into the watched branch. Let sync apply the change. Confirm that **Last successful check** links to a commit on the watched branch that includes your change.
 
@@ -57,7 +57,7 @@ Before you open a pull request, run the plan with `--output json`. Stop if the c
 After the merge, inspect `configurationSource` in the workspace details. Check that `enabled` is true. Confirm that `source.repository`, `source.branch`, and `source.manifestPath` match your settings. Then read `status`.
 
 ```bash
-superplane workspace describe WEB --output json
+superplane workspace describe <workspace-key-or-id> --output json
 ```
 
 - For `pending` or `syncing`, check again after the sync finishes.

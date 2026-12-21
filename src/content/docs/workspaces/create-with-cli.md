@@ -42,22 +42,22 @@ If the template download fails after creation, check `superplane workspace list`
 
 ## Review and apply the workflow
 
-Open `.superplane/main.yml` and the automation files it references. Check the stage order, triggers, and commands. Replace `WEB` with the workspace key from `init` and preview the changes.
+Open `.superplane/main.yml` and the automation files it references. Check the stage order, triggers, and commands. Preview the changes.
 
 ```bash
-superplane workspace plan --workspace WEB --diff
+superplane workspace plan --workspace <workspace-key-or-id> --diff
 ```
 
 If the plan reports errors, fix the indicated files or connections and run `plan` again. When the plan matches your workflow, apply it.
 
 ```bash
-superplane workspace apply --workspace WEB
+superplane workspace apply --workspace <workspace-key-or-id>
 ```
 
 Review the fresh plan and enter `y` to confirm. Check that the workspace now has a **Delivery** line.
 
 ```bash
-superplane workspace describe WEB
+superplane workspace describe <workspace-key-or-id>
 ```
 
 The CLI leaves your files uncommitted. Commit the manifest and referenced files together in Git. For later changes, use [Workspace as code](/workspaces/workspace-as-code/) or [set up GitHub sync](/workspaces/github-sync/).

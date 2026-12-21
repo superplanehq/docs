@@ -44,7 +44,7 @@ Automation editors show the default owner's models. To check a different owner, 
 
 For [workspace YAML](/workspaces/workspace-as-code/), copy `agent.model` and `agent.cursor_variant` from an exported automation. Keep the exact IDs, including prefixes and punctuation. A variant requires a model. Omit `agent.thinking_level` for Grok Build. To use the default, omit both the model and variant.
 
-Before you apply YAML changes, run `superplane workspace plan --workspace WEB` with your workspace key. Resolve any model or variant errors first. Keep the subscription credentials out of the repository.
+Before you apply YAML changes, run `superplane workspace plan --workspace <workspace-key-or-id>`. Resolve any model or variant errors first. Keep the subscription credentials out of the repository.
 
 ## Resolve access and usage issues
 

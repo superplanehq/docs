@@ -3,18 +3,27 @@ title: Bring your own Claude subscription
 description: Connect your Claude account and set up Claude Code for your workspace.
 ---
 
+import VideoPlayer from "../../../../components/VideoPlayer.astro";
+
 If your subscription includes [Claude Code](https://code.claude.com/docs/en/authentication), you can use it to run [tasks](/concepts/tasks/) in SuperPlane. Connect your Claude account once per organization. Each run counts toward the task owner's Claude usage limits.
+
+<VideoPlayer
+  src="https://docs-assets.superplane.com/videos/superplane_bring_your_claude_subscription_v2.mp4"
+  label="Connect your Claude subscription to SuperPlane"
+/>
 
 ## Connect your Claude account
 
-1. Open **Settings → Account → Claude Code** in SuperPlane.
-2. Click **Connect Claude**, then **Start sign-in**. It can take a minute for the runner to start.
-3. Click **Open Claude** and sign in with the account you want to use for tasks.
-4. Approve access in Claude and copy the code it shows you.
-5. Return to SuperPlane, paste the code into **Code from Claude** and click **Submit code**.
-6. When you see **Connected**, click **Done**.
+1. Click the **Settings** gear in the top right of your SuperPlane board.
+2. In the sidebar, under **Subscriptions**, select **Claude Code**.
+3. Click **Connect Claude**, then **Start sign-in**.
+4. Click **Open Claude**. In the new tab, sign in with the account that has your Claude subscription. If you sign in with Google, click **Continue** when prompted.
+5. When Claude Code asks to connect to your Claude chat account, click **Authorize**.
+6. On the **Authentication code** page, click **Copy code**.
+7. Return to the SuperPlane tab, paste the code into **Code from Claude** and click **Submit code**.
+8. When you see **Connected**, click **Done**.
 
-If **Claude Code** is missing from **Account**, ask your admin whether your organization has access to Claude subscriptions.
+If **Claude Code** is missing from **Subscriptions**, ask your admin whether your organization has access to Claude subscriptions.
 
 ## Select Claude for the workspace
 
@@ -39,7 +48,7 @@ If a model is missing, check the task owner's Claude subscription and the [works
 
 ## Check usage or reconnect
 
-Open **Settings → Account → Claude Code** to see your remaining usage. **No usage reported yet** means Claude Code hasn't reported limits during a run. You can still start a task if your account shows **Connected**.
+Open **Settings → Subscriptions → Claude Code** to see your remaining usage. **No usage reported yet** means Claude Code hasn't reported limits during a run. You can still start a task if your account shows **Connected**.
 
 If you see **Reconnect required**, click **Reconnect Claude** and sign in again. To stop using your account across the organization's workspaces, click **Disconnect Claude**.
 

@@ -43,11 +43,12 @@ You can also open your workspace settings in SuperPlane and use the MCP server c
 
 1. Start the connection from your MCP client.
 2. Follow the client's sign-in prompt to the SuperPlane authorization page.
-3. Sign in and select the organization and workspaces you want the client to access.
-4. Review what the client can do and where SuperPlane sends the authorization response. Select **Allow access** if both match your intent.
-5. Return to your client and check that it lists the SuperPlane tools.
+3. Sign in and select an organization. If you change the organization, review its access and make a new selection.
+4. Choose **Specific workspaces** and select the workspaces to authorize, or choose **All current and future workspaces** for ongoing access.
+5. Review what the client can do and where SuperPlane sends the authorization response. Select **Allow access** if both match your intent.
+6. Return to your client and check that it lists the SuperPlane tools.
 
-OAuth handles authorization. Do not paste an API token into the example client configuration. The client can only access the workspaces and operations authorized for that connection.
+OAuth handles authorization. Do not paste an API token into the example client configuration. Ongoing access includes workspaces created later in the selected organization. SuperPlane checks your current permissions on each request. The client cannot use workspaces or operations that your permissions no longer allow.
 
 If the client omits the OAuth `scope` parameter, SuperPlane defaults to `work_orders:read`. Read access can include the organization member directory and email addresses if your role permits it.
 
@@ -64,7 +65,7 @@ If access is denied, confirm your workspace membership and reconnect with the in
 If you connected a client before SuperPlane showed what it could do, revoke and reconnect it to review its access.
 
 1. Open the workspace connection settings and find the client under **Connected clients**.
-2. Select **Revoke** and confirm. This removes the client's access for all workspaces in that connection.
+2. Select **Revoke** and confirm. For ongoing access, this ends the entire connection for all current and future workspaces in that organization. Separate connections remain active.
 3. Start authorization again from your MCP client. If the client uses a saved connection, disconnect it in the client first.
 4. Review the capabilities and callback destination before you approve the new connection.
 

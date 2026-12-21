@@ -1,9 +1,9 @@
 ---
-title: Run workspace init from a script
-description: Find a template handle, create a workspace without prompts, and handle JSON output, browser setup, and retries.
+title: Non-interactive workspace init
+description: Create a SuperPlane workspace without prompts for agents, scripts, and CI. Discover repositories and templates, use JSON output, and handle retries.
 ---
 
-Pass both `--repo` and `--template` to `superplane workspace init` to skip the wizard. The command creates an empty workspace in SuperPlane and writes the template to `./.superplane/`. Run it once per new workspace. For an existing workspace, use [plan and apply](/workspaces/workspace-as-code/#plan-and-apply-changes).
+Use non-interactive workspace init from agents, scripts, or continuous integration (CI). Pass both `--repo` and `--template` to `superplane workspace init` to skip the wizard. Add `--output json` for structured output. The command creates an empty workspace in SuperPlane and writes the template to `./.superplane/`. Run it once per new workspace. For an existing workspace, use [plan and apply](/workspaces/workspace-as-code/#plan-and-apply-changes).
 
 ## Check the target organization
 

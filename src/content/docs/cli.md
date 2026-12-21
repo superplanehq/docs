@@ -71,7 +71,7 @@ Replace `WEB` with your workspace key. Run the file commands from your repositor
 | `superplane workspace apply --workspace WEB` | Review the plan and confirm the changes. |
 | `superplane workspace describe WEB -o json` | Inspect the workspace after you apply the changes. |
 
-To skip the wizard, [run workspace init from a script](/workspaces/init/). See [Workspace as code](/workspaces/workspace-as-code/) for the manifest format.
+For agents, scripts, and CI, use [non-interactive workspace init](/workspaces/init/). See [Workspace as code](/workspaces/workspace-as-code/) for the manifest format.
 
 ### Authenticate with an API token
 

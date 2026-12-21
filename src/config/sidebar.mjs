@@ -27,7 +27,7 @@ export const sidebar = [
         collapsed: true,
         items: [
           { label: "Create a workspace with the CLI", slug: "workspaces/create-with-cli", attrs: { class: "nav-terminal" } },
-          { label: "Run workspace init from a script", slug: "workspaces/init", attrs: { class: "nav-terminal" } },
+          { label: "Non-interactive workspace init", slug: "workspaces/init", attrs: { class: "nav-terminal" } },
           { label: "Stages", slug: "workspaces/stages", attrs: { class: "nav-sliders" } },
           { label: "Workspace as code", slug: "workspaces/workspace-as-code", attrs: { class: "nav-code" } },
           { label: "GitHub sync", slug: "workspaces/github-sync", attrs: { class: "nav-update" } },

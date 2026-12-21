@@ -5,6 +5,8 @@ description: Connect a repository, choose a workspace template, and apply the fi
 
 Use the [SuperPlane CLI](/cli/) to create a [workspace](/concepts/workspaces/) from a local checkout. The `workspace init` wizard connects the repository and downloads a template. You can edit the files before `workspace apply` enables the workflow.
 
+For agents, scripts, and CI, use [non-interactive workspace init](/workspaces/init/).
+
 ## Sign in from your terminal
 
 Run `superplane workspace init --help` and look for `--model-source`. If the command or flag is missing, [set up your workspace in the browser](/get-started/quickstart/).

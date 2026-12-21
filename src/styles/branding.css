@@ -61,6 +61,7 @@
   .brand-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .sl-markdown-content { color: #b4bcb8; font-size: 15px; line-height: 1.8; }
   .sl-markdown-content > p { margin-block: 0 1.4rem; }
+  .sl-markdown-content .expressive-code { margin-block-end: 1.5rem; }
   .sl-markdown-content :is(h2,h3) { font-weight: 400 !important; color: #f3f3ea; letter-spacing: -.025em; text-wrap: balance; }
   .sl-markdown-content h2:not(:where(.not-content *)) { font-size: 28px !important; line-height: 1.25; margin-top: 3.8rem; padding-top: 2.5rem; border-top: 1px solid #252a28; margin-bottom: 1.4rem; }
   .sl-markdown-content h3:not(:where(.not-content *)) { font-size: 20px !important; margin-top: 2rem; margin-bottom: 1rem; }

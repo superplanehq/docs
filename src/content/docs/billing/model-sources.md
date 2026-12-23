@@ -30,13 +30,16 @@ You can view **Models** when you can read the workspace. You can change the sour
 
 ## Connect Amazon Bedrock
 
-On SuperPlane Cloud, your Enterprise organization needs the Amazon Bedrock entitlement. For a self-hosted installation, an installation admin must enable **Amazon Bedrock** for your organization. Self-hosted access does not require a Cloud billing connection.
+On SuperPlane Cloud, your Enterprise organization needs the Amazon Bedrock entitlement. If your organization doesn't have it, [contact the SuperPlane team](https://superplane.com/demo/) to request access.
+
+For a self-hosted installation, an installation admin must enable **Amazon Bedrock** for your organization. Self-hosted access does not require a Cloud billing connection.
 
 1. In your organization's AWS account, create an [Amazon Bedrock API key](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html). AWS recommends short-term keys for production. Give the key permission to use `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` for the targets it needs. For cross-Region inference, check access to the profile and its destination Regions.
 2. Choose the AWS Region where you send Bedrock Runtime requests. Use the Region where AWS offers your model or where the inference profile accepts requests. This can differ from the Region where SuperPlane or your runners are installed.
-3. In workspace setup, select **Amazon Bedrock**. For an existing workspace, open **Settings → Models → Change model source → Your API key** and select **Amazon Bedrock**.
-4. Enter the AWS Region, the API key, and one target ID per line. Use a supported Claude or Nova inference profile ID, such as `us.anthropic.claude-sonnet-4-6`, or a foundation-model ARN for the selected Region. Check the [AWS model and Region list](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) before you copy an ID. Put a target that the key can invoke first. SuperPlane sends one small billable inference request to that target when you save the connection.
-5. Select the allowed models for your workspace. The optional reviewer is unavailable with Amazon Bedrock.
+3. If your Claude model requires Anthropic's first-time use form, as Claude Sonnet 4.6 does, follow the [AWS model access instructions](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html#model-access-console) to submit your use case details in Amazon Bedrock. Skip the form if your AWS account or its AWS Organizations management account already submitted it. Before connecting SuperPlane, confirm that your API key can invoke your chosen target in the selected Region.
+4. In workspace setup, select **Amazon Bedrock**. For an existing workspace, open **Settings → Models → Change model source → Your API key** and select **Amazon Bedrock**.
+5. Enter the AWS Region, the API key, and one target ID per line. Use a supported Claude or Nova inference profile ID, such as `us.anthropic.claude-sonnet-4-6`, or a foundation-model ARN for the selected Region. Check the [AWS model and Region list](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) before you copy an ID. Put a target that the key can invoke first. SuperPlane sends one small billable inference request to that target when you save the connection.
+6. Select the allowed models for your workspace. The optional reviewer is unavailable with Amazon Bedrock.
 
 For self-hosting, allow outbound HTTPS from the SuperPlane API and runners to `bedrock-runtime.<region>.amazonaws.com` in the selected Region. The API verifies the connection, and the runners use it for inference. You do not need to set an AWS key or Region on the installation.
 

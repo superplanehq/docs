@@ -61,6 +61,14 @@ SuperPlane requests these permissions when it creates the app:
 
 The app subscribes to these events: **Member**, **Membership**, **Organization**, **Team**, **Team add**, **Repository**, and **Create**.
 
+## Verify pull request author membership
+
+The [PR opened membership filter](/automations/triggers/#filter-pr-openings-by-github-organization-membership) requires the GitHub connection to read membership in the organization that owns the base repository. If you use an older or independently configured GitHub App, set the organization permission **Members** to **Read** in the app settings. Ask an organization installation administrator to accept the new permission in GitHub. Saving the app settings alone does not grant the permission to an existing installation.
+
+If you use a supported personal access token, use `read:org` for a classic token or the organization **Members: Read** permission for a fine-grained token. The token must be able to see the organization's membership. Approve the token in the organization and authorize it for single sign-on (SSO) if required.
+
+If GitHub denies access or does not confirm membership, SuperPlane skips the event. Check the warning in the automation configuration. Check that the connection has the required permissions, then redeliver the webhook in GitHub. The skipped event does not use the pull request's deduplication key.
+
 ## Manage the app in GitHub
 
 The app belongs to the GitHub account that created it. Manage it in **Settings** > **Developer settings** > **GitHub Apps**.

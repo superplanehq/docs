@@ -2,7 +2,7 @@
 title: "SMTP"
 ---
 
-Send emails via any SMTP server
+Send workflow emails through an SMTP server that your installation allows.
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
@@ -47,6 +47,12 @@ The SMTP server must be configured in the application settings before using this
 - TLS/SSL settings
 - Default sender information
 
+### Destination restrictions
+
+SuperPlane checks the SMTP hostname and resolved IP addresses against the installation network policy before every connection. This applies to setup checks and email delivery, even after the integration is ready. If the policy blocks the destination, the check or send fails without connecting to the SMTP server.
+
+The policy blocks private destinations by default. Only installation operators can allow private network access. SuperPlane always blocks localhost, loopback, link-local, and unspecified addresses, and known cloud metadata destinations. If you enable STARTTLS, SuperPlane verifies the certificate against the configured SMTP hostname.
+
 ### Output
 
 Returns metadata about the sent email including recipients and subject.
@@ -69,4 +75,3 @@ Returns metadata about the sent email including recipients and subject.
   "type": "smtp.email.sent"
 }
 ```
-

@@ -36,6 +36,9 @@ export const sidebar = [
         items: [
           { label: "Triggers", slug: "automations/triggers", attrs: { class: "nav-workflow" } },
           { label: "Steps", slug: "automations/steps", attrs: { class: "nav-terminal" } },
+          { label: "JavaScript SDK", slug: "automations/javascript-sdk", attrs: { class: "nav-code" } },
+          { label: "Integration access", slug: "automations/integrations", attrs: { class: "nav-server" } },
+          { label: "Integration actions", slug: "automations/integration-actions", attrs: { class: "nav-code" } },
           { label: "Schedules", slug: "automations/schedules", attrs: { class: "nav-update" } },
           { label: "Webhooks", slug: "automations/webhooks", attrs: { class: "nav-inbox" } },
         ],
@@ -49,6 +52,7 @@ export const sidebar = [
           { label: "Skills", slug: "agent-environment/skills", attrs: { class: "nav-book" } },
           { label: "MCP servers", slug: "agent-environment/mcp-servers", attrs: { class: "nav-server" } },
           { label: "Secrets", slug: "agent-environment/secrets", attrs: { class: "nav-check" } },
+          { label: "Self-hosted runners", slug: "agent-environment/self-hosted-runners", attrs: { class: "nav-server" } },
         ],
       },
       {
@@ -76,7 +80,15 @@ export const sidebar = [
           { label: "Overview", slug: "billing/overview", attrs: { class: "nav-wallet" } },
           { label: "Model sources", slug: "billing/model-sources", attrs: { class: "nav-sliders" } },
           { label: "Models", slug: "billing/models", attrs: { class: "nav-sliders" } },
-          { label: "Bring your own subscription", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
+          {
+            label: "Bring your own subscription",
+            collapsed: true,
+            items: [
+              { label: "Overview", slug: "billing/bring-your-own-subscription", attrs: { class: "nav-wallet" } },
+              { label: "ChatGPT", slug: "billing/bring-your-own-subscription/chatgpt", attrs: { class: "nav-wallet" } },
+              { label: "Claude", slug: "billing/bring-your-own-subscription/claude", attrs: { class: "nav-wallet" } },
+            ],
+          },
           { label: "Costs and budgets", slug: "billing/costs-budgets", attrs: { class: "nav-wallet" } },
           { label: "Velocity", slug: "insights/velocity", attrs: { class: "nav-activity" } },
         ],
@@ -106,6 +118,16 @@ export const sidebar = [
       { label: "Overview", slug: "self-hosting/overview", attrs: { class: "nav-book" } },
       { label: "Install on a single VM", slug: "self-hosting/single-vm", attrs: { class: "nav-server" } },
       { label: "Install on your cloud", slug: "self-hosting/install", attrs: { class: "nav-server" } },
+      {
+        label: "Fleet Manager",
+        collapsed: true,
+        items: [
+          { label: "Overview", slug: "self-hosting/fleet-manager/overview", attrs: { class: "nav-book" } },
+          { label: "Installation", slug: "self-hosting/fleet-manager/installation", attrs: { class: "nav-server" } },
+          { label: "Configuration", slug: "self-hosting/fleet-manager/configuration", attrs: { class: "nav-sliders" } },
+          { label: "Helm chart", slug: "self-hosting/fleet-manager/helm-chart", attrs: { class: "nav-sliders" } },
+        ],
+      },
       { label: "Member sign-in", slug: "self-hosting/member-sign-in", attrs: { class: "nav-users" } },
       { label: "GitHub App", slug: "self-hosting/github-app", attrs: { class: "nav-code" } },
       { label: "GitHub sign-in", slug: "self-hosting/github-oauth", attrs: { class: "nav-users" } },

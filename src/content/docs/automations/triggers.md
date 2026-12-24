@@ -25,7 +25,6 @@ List triggers under `triggers` in the automation file. Each trigger starts its o
 apiVersion: v2
 kind: Automation
 name: Prepare release
-run_context: task
 triggers:
   - uses: task_enters_stage
   - uses: manual
@@ -36,7 +35,7 @@ steps:
       Attach a Markdown note titled "Release checklist" to the task.
 ```
 
-`run_context` sets where the automation runs: `task` or `workspace`. If you leave it out, an automation with a schedule, or with only webhook triggers, runs in the workspace. Apply the file with [Workspace as code](/workspaces/workspace-as-code/), or pick the trigger when you create the automation on the board.
+Set `run_context` on each trigger to control where it runs. Task triggers default to `task`. Schedules and webhooks default to `workspace`. Apply the file with [Workspace as code](/workspaces/workspace-as-code/), or pick the trigger when you create the automation on the board.
 
 An automation run in the workspace has no task, but it can create tasks. An automation that creates tasks is an [intake](/concepts/automations/#intakes).
 
@@ -58,11 +57,24 @@ triggers:
 
 If SuperPlane cannot verify active membership, it skips the event and shows the latest reason in the automation configuration. Before you enable the filter, check [GitHub membership permissions](/self-hosting/github-app/#verify-pull-request-author-membership).
 
+## Manual launches
+
+A new **Manual** trigger defaults to **From a task**. In **Backlog**, **Implement**, **Verify**, and stages you add, you can also select **From the board**. Keep at least one option selected. To start a run without a task, select **Run now** on the automation row.
+
+In YAML, put `run_context` on the `manual` trigger. Use `[task]` for task-only launches, `[workspace]` for board-only launches, or both values to allow both:
+
+```yaml
+triggers:
+  - uses: manual
+    run_context: [task, workspace]
+```
+
+If you omit `run_context`, Manual uses `[task]`. **Done** and automations in a line execution plan support task launches only. A board run does not count as work on an existing task.
+
 ## Rules
 
 - An automation can have one each of `manual`, `task_enters_stage`, `task_leaves_stage`, `pull_request_updated`, and `pull_request_opened`. It can have several schedules and several webhooks, each webhook once.
-- Task triggers need `run_context: task`. Schedule and webhook triggers need `run_context: workspace`.
-- Task triggers and schedules can't share an automation.
+- Task triggers use `run_context: [task]`. Schedule and webhook triggers use `run_context: [workspace]`.
 - In **Verify**, use `pull_request_updated` instead of `task_enters_stage`. `pull_request_updated` works only in **Verify**.
 - In a stage you added, automations use **Task enters stage**, **Manual**, or **Webhook**.
 - Give each trigger a unique `id` if you set one.

@@ -1,0 +1,55 @@
+---
+title: Bring your own Claude subscription
+description: Connect your Claude account and set up Claude Code for your workspace.
+---
+
+import VideoPlayer from "../../../../components/VideoPlayer.astro";
+
+If your subscription includes [Claude Code](https://code.claude.com/docs/en/authentication), you can use it to run [tasks](/concepts/tasks/) in SuperPlane. Connect your Claude account once per organization. Each run counts toward the task owner's Claude usage limits.
+
+<VideoPlayer
+  src="https://docs-assets.superplane.com/videos/superplane_bring_your_claude_subscription_v2.mp4"
+  label="Connect your Claude subscription to SuperPlane"
+/>
+
+## Connect your Claude account
+
+1. Click the **Settings** gear in the top right of your SuperPlane board.
+2. In the sidebar, under **Subscriptions**, select **Claude Code**.
+3. Click **Connect Claude**, then **Start sign-in**.
+4. Click **Open Claude**. In the new tab, sign in with the account that has your Claude subscription. If you sign in with Google, click **Continue** when prompted.
+5. When Claude Code asks to connect to your Claude chat account, click **Authorize**.
+6. On the **Authentication code** page, click **Copy code**.
+7. Return to the SuperPlane tab, paste the code into **Code from Claude** and click **Submit code**.
+8. When you see **Connected**, click **Done**.
+
+If **Claude Code** is missing from **Subscriptions**, ask your admin whether your organization has access to Claude subscriptions.
+
+## Select Claude for the workspace
+
+You need the **Maintainer** or **Admin** role to change the [model source](/billing/model-sources/). If the workspace already uses Claude subscriptions, skip to [Run a task](#run-a-task).
+
+1. Open **Settings → Models** and click **Change model source**.
+2. Click **Select Claude subscriptions**.
+3. Choose a **Default task owner** who has connected Claude. If the list is empty, click **Connect Claude** and finish signing in.
+4. Click **Switch to Claude Code**.
+
+:::note
+Switching replaces the default task owner on every intake, including scheduled intakes and those that already have an owner.
+:::
+
+To limit which models agents can use, clear **Use all available models**, select the models you want and click **Save models**.
+
+## Run a task
+
+Assign a task to a member who has connected Claude. Open the **Start** menu and choose a model. The available effort levels depend on the model you select.
+
+If a model is missing, check the task owner's Claude subscription and the [workspace model settings](/billing/models/). Both must allow the model.
+
+## Check usage or reconnect
+
+Open **Settings → Subscriptions → Claude Code** to see your remaining usage. **No usage reported yet** means Claude Code hasn't reported limits during a run. You can still start a task if your account shows **Connected**.
+
+If you see **Reconnect required**, click **Reconnect Claude** and sign in again. To stop using your account across the organization's workspaces, click **Disconnect Claude**.
+
+SuperPlane bills [hosted machine time](/billing/costs-budgets/) separately from your Claude subscription.

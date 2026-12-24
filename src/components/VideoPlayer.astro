@@ -2,7 +2,7 @@
 interface Props {
   src: string;
   label: string;
-  caption: string;
+  caption?: string;
 }
 
 const { src, label, caption } = Astro.props;
@@ -20,21 +20,23 @@ const { src, label, caption } = Astro.props;
     >
       Your browser does not support embedded video.
     </video>
-    <figcaption class="video-player__footer">
-      <span>{caption}</span>
-      <label>
-        Playback speed
-        <select data-playback-rate aria-label="Video playback speed">
-          <option value="0.5">0.5×</option>
-          <option value="0.75">0.75×</option>
-          <option value="1">1×</option>
-          <option value="1.25">1.25×</option>
-          <option value="1.5" selected>1.5×</option>
-          <option value="1.75">1.75×</option>
-          <option value="2">2×</option>
-        </select>
-      </label>
-    </figcaption>
+    {caption && (
+      <figcaption class="video-player__footer">
+        <span>{caption}</span>
+        <label>
+          Playback speed
+          <select data-playback-rate aria-label="Video playback speed">
+            <option value="0.5">0.5×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1">1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5" selected>1.5×</option>
+            <option value="1.75">1.75×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+      </figcaption>
+    )}
   </figure>
 </playback-speed>
 

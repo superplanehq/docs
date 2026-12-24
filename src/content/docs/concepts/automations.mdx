@@ -5,7 +5,7 @@ description: An automation is one job in your workspace. It starts an agent with
 
 import { Icon } from "@astrojs/starlight/components";
 
-An automation is one job in your [workspace](/concepts/workspaces/). It starts an [agent](/concepts/agents/) with its own prompts and instructions, runs Bash steps, or does both. You define the job once, and every matching event starts a new automation run.
+An automation is one job in your [workspace](/concepts/workspaces/). It runs JavaScript steps, Bash steps, Prompt steps, or any mix of the three. You define the job once, and every matching event starts a new automation run.
 
 Each automation run works on a [task](/concepts/tasks/). It reads what earlier automation runs left there and adds what it produces, such as a check, an artifact, or a pull request.
 
@@ -64,6 +64,10 @@ An automation is a list of steps. They run in order, in one sandbox, so a later 
 
 <dl class="sp-glossary not-content">
   <div>
+    <dt>JavaScript step</dt>
+    <dd>Node ES module code with the bundled <code>@superplane/sdk</code> client, for structured task updates, checks, and integration calls. A JavaScript step can also use secrets by name.</dd>
+  </div>
+  <div>
     <dt>Bash step</dt>
     <dd>Shell commands, for when you know the command and what its exit status means, like running a test suite. A Bash step can also use secrets by name.</dd>
   </div>
@@ -73,7 +77,7 @@ An automation is a list of steps. They run in order, in one sandbox, so a later 
   </div>
 </dl>
 
-If a step fails, the automation run stops and fails. Use only Bash steps, only Prompt steps, or mix them. See [Steps](/automations/steps/).
+If a step fails, the automation run stops and fails. Use one step type or mix them in the same automation. See [Steps](/automations/steps/).
 
 ## What each automation sets for its agent
 
@@ -81,16 +85,16 @@ Every agent starts from the workspace's [Agent settings](/concepts/agents/): rep
 
 ## What an automation run adds to the task
 
-An automation run leaves its results on the task, so the next one starts from them. Its agent uses built-in tools, and Bash steps use the `superplane task` command, to:
+An automation run leaves its results on the task, so the next one starts from them. JavaScript steps use [`@superplane/sdk`](/automations/javascript-sdk/), Prompt steps use built-in MCP tools, and Bash steps use the `superplane task` command to:
 
 - Save artifacts, such as a plan, a branch, a link, or a screenshot.
 - Record checks with a score and a reason.
-- Open a pull request.
+- Open or update a pull request.
 - Move the task to another stage.
 
 Automation runs started by a schedule or webhook have no task. They can create one, for example when a nightly scan finds a dependency update. An automation that creates tasks is an [intake](#intakes).
 
-See [Tasks](/concepts/tasks/) for what a task holds, and the [Agent tools reference](/integrations/agent-tools/) for every tool.
+See [Tasks](/concepts/tasks/) for what a task holds, the [JavaScript SDK](/automations/javascript-sdk/) for `@superplane/sdk`, [Integration access](/automations/integrations/) for organization integrations, and the [Agent tools reference](/integrations/agent-tools/) for Prompt and Bash task tools.
 
 ## Example: review checkout on every revision
 
@@ -100,7 +104,6 @@ This automation runs in **Verify** each time the task's pull request changes. Ba
 apiVersion: v2
 kind: Automation
 name: Checkout review
-run_context: task
 triggers:
   - uses: pull_request_updated
 steps:

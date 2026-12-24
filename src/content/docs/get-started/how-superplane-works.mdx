@@ -11,7 +11,7 @@ import DocsImage from "../../../components/DocsImage.astro";
 import VideoPlayer from "../../../components/VideoPlayer.astro";
 import { Icon } from "@astrojs/starlight/components";
 
-SuperPlane is an automation engine with built-in runners for coding agents. Your factory is built from four blocks: a workspace and its stages, the automations in each stage, the agents they start, and the tasks that move through. This page follows one GitHub issue through the default workspace as agents plan, build and verify the change. When you're ready to shape your own workflow, see [Build your own software factory](/concepts/building-your-factory/).
+SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes and build your own software factory. Your factory is built from four blocks: a workspace and its stages, the automations in each stage, the agents they start, and the tasks that move through. This page follows one GitHub issue through the default workspace as agents plan, build and verify the change. When you're ready to shape your own workflow, see [Build your own software factory](/concepts/building-your-factory/).
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_factory_flow.png" alt="SuperPlane taking a task from intake through agents, checks and human review" />
@@ -58,7 +58,7 @@ See what's waiting, in progress and done. The default workspace has four stages.
 
 When a task enters a stage, that stage's automations start agents. Write each automation with prompts, Bash commands or both, and pick its model. Agents share the repositories, setup steps, MCP servers and skills you configure once, so every automation run starts from the same environment.
 
-Switch models as your needs change: SuperPlane-hosted models, your ChatGPT subscription for Codex, or your own Anthropic, OpenAI, OpenRouter or custom provider key. Automation runs use SuperPlane's runners or your own.
+Use SuperPlane-hosted models, [your own subscription](/billing/bring-your-own-subscription/) or an API key from Anthropic, OpenAI, OpenRouter or a custom provider. Automation runs use SuperPlane's runners or your own.
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <img src="https://docs-assets.superplane.com/videos/superplane_models_steps.gif" alt="Configuring models and execution steps for a SuperPlane agent" />

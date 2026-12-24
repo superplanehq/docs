@@ -1,0 +1,31 @@
+<figure class="preview" role="img" aria-label="Fleet Manager watches the SuperPlane queue and asks your provider to start runners. The runner resources disappear as tasks finish.">
+  <div class="architecture-map" aria-hidden="true">
+    <div class="node"><strong>SuperPlane</strong><small>Task queue</small></div>
+    <div class="wire notice"><i></i></div>
+    <div class="node manager"><strong>Fleet Manager</strong><small>Requests runners</small></div>
+    <div class="wire launch"><i></i></div>
+    <div class="infra"><strong>Your infrastructure</strong><div class="instances"><span>Runner A</span><span>Runner B</span></div></div>
+  </div>
+</figure>
+
+<style>
+  .preview { --ink: var(--sl-color-text-accent); --tint: var(--sl-color-accent-low); --line: var(--sl-color-gray-5); margin: 1rem 0; padding: clamp(.85rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: .75rem; }
+  .preview :where(div, span, i, svg, small, strong, b, time) { margin: 0; }
+  .architecture-map { display: grid; justify-items: center; }
+  .node, .infra { width: min(100%, 17rem); text-align: center; padding: .45rem; border: 1px solid var(--line); border-radius: .45rem; }
+  .node small { display: block; }
+  .manager { background: var(--tint); border-color: var(--ink); }
+  .wire { position: relative; width: 2px; height: 1.75rem; background: var(--line); }
+  .wire i { position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); opacity: 0; animation: signal 10s infinite; }
+  .launch i { animation-delay: 1s; }
+  @keyframes signal { 2% { opacity: 0; } 4% { opacity: 1; } 15% { transform: translateY(1.3rem); opacity: 1; } 17%,100% { transform: translateY(1.3rem); opacity: 0; } }
+  .instances { display: flex; justify-content: center; gap: .5rem; padding: .4rem 0; }
+  .instances span { border-radius: .3rem; color: var(--ink); background: var(--tint); padding: .15rem .55rem; }
+  .instances span { animation: provision-a 10s infinite; }
+  .instances span + span { animation-name: provision-b; }
+  @keyframes provision-a { 0%,24%,65%,100% { opacity: 0; transform: scale(.92); } 30%,59% { opacity: 1; transform: none; } }
+  @keyframes provision-b { 0%,28%,86%,100% { opacity: 0; transform: scale(.92); } 34%,80% { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .preview * { animation: none !important; }
+  }
+</style>

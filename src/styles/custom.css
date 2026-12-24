@@ -122,7 +122,7 @@
     color: var(--sp-color-ivory) !important;
   }
 
-  site-search button,
+  site-search button[data-open-modal],
   site-search dialog,
   site-search input,
   .search-container {
@@ -130,7 +130,7 @@
     background-color: var(--sp-color-surface-raised) !important;
   }
 
-  site-search button {
+  site-search button[data-open-modal] {
     color: var(--sp-color-text-muted) !important;
     box-shadow: none !important;
     transition:
@@ -138,7 +138,7 @@
       color 160ms ease;
   }
 
-  site-search button:hover {
+  site-search button[data-open-modal]:hover {
     color: var(--sp-color-ivory) !important;
     border-color: var(--sp-color-text-dim) !important;
   }
@@ -2709,7 +2709,7 @@
   .right-sidebar starlight-toc a:not([aria-current='true']):focus-visible {
     background: rgb(135 174 157 / 0.06);
   }
-  site-search button { border-radius: 0.375rem !important; }
+  site-search button[data-open-modal] { border-radius: 0.375rem !important; }
   @media (max-width: 49.999rem) {
     :root, :root[data-theme] { --sl-nav-height: 4.5rem; }
     header.header { padding-inline: 1rem; }

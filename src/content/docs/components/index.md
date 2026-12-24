@@ -46,6 +46,7 @@ Workspace agents use one model source. See [Model sources](/billing/model-source
 - [Cloudflare](/components/cloudflare/)
 - [Coolify](/components/coolify/)
 - [DigitalOcean](/components/digitalocean/)
+- [Edera](/components/edera/)
 - [Google Cloud](/components/googlecloud/)
 - [Hetzner Cloud](/components/hetznercloud/)
 - [Microsoft Azure](/components/microsoftazure/)

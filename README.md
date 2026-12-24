@@ -2,7 +2,13 @@
 
 # SuperPlane Factory Docs
 
-This repository powers the [SuperPlane Factory](https://github.com/superplanehq/superplane) documentation. SuperPlane is an open source AI software factory that turns development tickets into verified pull requests through repeatable intake, implementation, verification and review workflows.
+This repository powers the [SuperPlane](https://github.com/superplanehq/superplane) documentation.
+
+## About SuperPlane
+
+SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes and build your own software factory.
+
+Bring your own models, customize your workflows and run SuperPlane in your cloud or ours. [Visit SuperPlane](https://superplane.com/).
 
 [Read the documentation](https://docs.superplane.com) · [View SuperPlane on GitHub](https://github.com/superplanehq/superplane) · [Join Discord](https://discord.superplane.com) · [Contribute](./CONTRIBUTING.md)
 

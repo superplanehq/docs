@@ -1,0 +1,114 @@
+---
+title: "Edera"
+description: "Edera Protect runs Kubernetes pods in isolated virtual machines called zones. Use SuperPlane to update the manifests that control how those pods run."
+head:
+  - tag: title
+    content: "Edera integration for Kubernetes workloads | SuperPlane"
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+[Edera Protect](https://docs.edera.dev/technical-overview/concepts/zone/) isolates Kubernetes workloads by giving each zone its own Linux kernel, separate from the host. To run a workload in a zone, set `runtimeClassName: edera` in the pod spec. You can keep the same container image.
+
+SuperPlane works through the GitHub repository where you keep your manifests. When you open a GitHub issue, a [SuperPlane agent](/concepts/agents/) can edit the manifest and open a pull request. Your deployment pipeline applies the change after you merge it. The agent doesn’t need cluster credentials or an Edera API key.
+
+## Use cases
+
+<CardGrid>
+  <LinkCard title="Set the runtime class" href="#set-the-runtime-class" description="Update a Deployment so its pods run in Edera zones." />
+  <LinkCard title="Adjust zone CPU allocation" href="#adjust-zone-cpu-allocation" description="Match the zone’s virtual CPU count to the pod’s CPU request." />
+</CardGrid>
+
+## Connect Edera workloads to SuperPlane
+
+Start with [Edera Protect installed](https://docs.edera.dev/getting-started/) on your cluster and **Issues** enabled in the GitHub repository that holds your manifests.
+
+### New workspace
+
+1. During [workspace setup](/get-started/quickstart/#connect-your-repository), choose **GitHub** and grant the SuperPlane GitHub App access to the repository.
+2. Select the manifest repository as your [primary repository](/agent-environment/repositories/#primary-repository). Choose the branch your deployment pipeline watches.
+3. Select **GitHub issues** as the ticket source and turn on **Automatic intake**.
+
+### Existing workspace
+
+If **Listens to GitHub issues** already appears in **Backlog** for this repository, you can use the existing intake. Otherwise, add one to the workspace that contains your manifests.
+
+1. Open the **Backlog** menu and select **Add intake** → **GitHub issues**.
+2. Check the repository name and choose whether to import existing issues.
+3. Select **Finish**.
+
+### Test the connection
+
+The [GitHub issues intake](/guides/intake-sources/#github-issues) creates a task for each new issue in the repository. File an issue using one of the examples below. Open the new task in **Backlog** and check that it links to your issue. If the task needs approval, review the plan before you start it.
+
+## Set the runtime class
+
+Suppose the `checkout` Deployment uses the same image in staging and production. Only the production pods need Edera isolation. Include the path to the production manifest in the issue so the agent knows which one to edit.
+
+### Example GitHub issue
+
+```text
+Run checkout in an Edera zone in production
+
+In production/checkout.yaml, set spec.template.spec.runtimeClassName
+to edera on the checkout Deployment. Leave staging unchanged.
+Run the manifest checks.
+```
+
+### Expected pull request
+
+For a Deployment, `runtimeClassName` belongs in the pod template alongside `containers`. The diff in `production/checkout.yaml` should contain one addition.
+
+```diff
+ spec:
+   template:
+     spec:
++      runtimeClassName: edera
+       containers:
+         - name: checkout
+```
+
+## Adjust zone CPU allocation
+
+In this example, the `worker` pod requests four CPU cores, but its zone still has two virtual CPUs. The [Edera CPU annotation](https://docs.edera.dev/guides/deployment/deploy-apps/) sets the virtual CPU count for the zone.
+
+### Example GitHub issue
+
+```text
+Match the worker zone to its four-core CPU request
+
+In production/worker.yaml, change dev.edera/cpu from "2" to "4"
+on the worker Deployment's pod template. Keep the container's
+CPU request and limit unchanged.
+```
+
+### Expected pull request
+
+Check that the agent edits the pod template’s annotations. Kubernetes copies those annotations to each new pod.
+
+```diff
+ spec:
+   template:
+     metadata:
+       annotations:
+-        dev.edera/cpu: "2"
++        dev.edera/cpu: "4"
+```
+
+## Review the pull request
+
+In the default workspace, the agent opens a pull request in **Implement**. In **Verify**, review the [merge confidence checks](/concepts/tasks/#checks) for the latest commit and check that the repository’s required tests pass.
+
+Both examples change the pod template, so Kubernetes replaces the pods when your pipeline applies the merged manifest. Before merging, check that your Edera nodes have capacity for the rollout.
+
+## Verify the rollout
+
+For the `checkout` example, run these commands after deployment from a terminal with cluster access. They assume the pods have the label `app=checkout` in the `production` namespace.
+
+```sh
+kubectl -n production rollout status deployment/checkout
+kubectl -n production get pods -l app=checkout \
+  -o custom-columns=NAME:.metadata.name,RUNTIME:.spec.runtimeClassName
+```
+
+Each new pod should show `edera` in the `RUNTIME` column. If a pod stays in `Pending`, check its scheduling events and the [Edera node labels](https://docs.edera.dev/support/troubleshooting/general/).

@@ -1,9 +1,9 @@
 ---
 title: Install and connect the CLI
-description: Install the SuperPlane CLI, authenticate with an API token and inspect workspace tasks.
+description: Install the SuperPlane CLI, sign in, and select organizations and workspaces.
 ---
 
-Use the SuperPlane command-line interface (CLI) to inspect workspaces and tasks from your terminal or scripts. This guide covers installation, API token authentication and read-only commands for users who already have access to a SuperPlane organization.
+Use the SuperPlane command-line interface (CLI) to inspect workspaces and tasks from your terminal or scripts. Sign in with your browser or use an API token for one organization.
 
 ## Install the CLI
 
@@ -23,6 +23,21 @@ superplane --help
 ```
 
 Windows is not supported by the npm distribution. See [the CLI distribution instructions](https://github.com/superplanehq/superplane/blob/main/release/superplane-cli-npm/README.md) for supported platforms and installation alternatives.
+
+## Sign in with your browser
+
+Run `superplane auth login` to sign in to the hosted service. For another installation, pass its hostname:
+
+```bash
+superplane auth login --hostname staging.superplane.com
+superplane auth status
+```
+
+`auth status` lists saved sign-ins by hostname. If you have multiple accounts on one host, select the active account with `auth switch`:
+
+```bash
+superplane auth switch --hostname staging.superplane.com --user alice@example.com
+```
 
 ## Authenticate with an API token
 
@@ -60,24 +75,38 @@ superplane model-sources list --org acme -o json
 
 The list shows source IDs, the workspace creation default, connection status, and workspace creation eligibility. A connected subscription can appear even when `workspace init` cannot use it. The command shows only your personal subscription connections and the organization's provider key status.
 
-Use `--org` with an organization slug or ID to override `SUPERPLANE_ORG` and the saved context. These overrides do not change your saved context. If you use an API token, it can only access the organization that issued it.
+Use `--org` with an organization slug or ID to override `SUPERPLANE_ORG` and the saved context. An explicit `-W org/workspace` can select the organization and must agree with `--org` if you pass both. These overrides do not change your saved context. An API token only applies to its issuing organization.
 
 **Breaking change:** Replace `superplane workspace model-sources list --repo your_org/your_repo` with `superplane model-sources list`. Remove `--repo` and `--host`. In JSON scripts, replace the `ready` array with IDs from `sources` where `workspaceCreation` is `eligible`. Continue to pass an eligible ID to `superplane workspace init --model-source`.
 
 ## Inspect workspaces and tasks
 
-List the workspaces you can access:
+After browser sign-in, `workspace list` shows workspaces from all your organizations on the current host. The organization column gives the slug or ID to use with the workspace key. With a default organization, `--org`, or an API token, the command lists only workspaces in that organization. JSON and YAML output include each workspace's organization.
 
 ```bash
 superplane workspace list
+superplane workspace list --org acme
 ```
 
-Select an active workspace, replacing `your_workspace_key` with a key from the list, then list its tasks:
+Use `-W` or `--workspace` to select a workspace for one command. Use a key, `ORG/WORKSPACE`, `HOST/ORG/WORKSPACE`, or a workspace URL:
 
 ```bash
-superplane workspace active your_workspace_key
+superplane tasks list -W acme/DEMO
+superplane tasks list -W staging.superplane.com/acme/DEMO
+superplane tasks list -W https://staging.superplane.com/acme/workspaces/demo-abcd1234
+```
+
+To save defaults for the active account, select an organization, then select a workspace:
+
+```bash
+superplane organizations set acme
+superplane workspace active DEMO
 superplane tasks list
 ```
+
+Use `SUPERPLANE_HOST`, `SUPERPLANE_ORG`, and `SUPERPLANE_WORKSPACE` to set defaults for a process without changing saved settings. Explicit targets take precedence over environment defaults. Environment defaults take precedence over saved defaults.
+
+An API token only applies to its issuing host and organization. If the Git `origin` remote matches more than one workspace in scope, pass an explicit workspace.
 
 For structured output in a script, request JSON:
 

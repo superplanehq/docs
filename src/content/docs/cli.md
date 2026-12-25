@@ -77,7 +77,9 @@ The list shows source IDs, the workspace creation default, connection status, an
 
 Use `--org` with an organization slug or ID to override `SUPERPLANE_ORG` and the saved context. An explicit `-W org/workspace` can select the organization and must agree with `--org` if you pass both. These overrides do not change your saved context. An API token only applies to its issuing organization.
 
-**Breaking change:** Replace `superplane workspace model-sources list --repo your_org/your_repo` with `superplane model-sources list`. Remove `--repo` and `--host`. In JSON scripts, replace the `ready` array with IDs from `sources` where `workspaceCreation` is `eligible`. Continue to pass an eligible ID to `superplane workspace init --model-source`.
+**Breaking change:** Remove `--repo` and `--host` when you replace `superplane workspace model-sources list --repo your_org/your_repo`. If the CLI default matches the organization where you'll create the workspace, use `superplane model-sources list`. Otherwise, use `superplane model-sources list --org your_target_org` and pass the same `--org` value to `superplane workspace init`.
+
+In JSON scripts, replace the `ready` array with IDs from `sources` where `workspaceCreation` is `eligible`. Pass an eligible ID to `superplane workspace init --model-source`.
 
 ## Inspect workspaces and tasks
 

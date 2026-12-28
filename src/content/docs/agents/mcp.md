@@ -53,6 +53,44 @@ If the client omits the OAuth `scope` parameter, SuperPlane defaults to `work_or
 
 For write access, the client must request `work_orders:create` to create tasks. It must request `work_orders:update` to assign tasks or send messages to task agents. Handing off tasks to start agents requires both write scopes. Your role must permit the actions before you can approve them.
 
+To request read and write access, send all three scopes:
+
+```text
+scope=work_orders:read work_orders:create work_orders:update
+```
+
+Include `work_orders:read` with the write scopes so that the client can also list workspaces and read tasks.
+
+The authorization page lists what the client can do. You cannot turn individual scopes on or off there. The client chooses the scopes that it requests, and SuperPlane leaves out any that your role does not permit. To change the access, change the scopes in your client configuration, then [revoke and reconnect the client](#revoke-and-reconnect-a-client). Some clients do not let you set scopes. Check the capabilities on the authorization page to see what you approve.
+
+## Tools and required scopes
+
+| Tool | Purpose | Required scopes |
+| --- | --- | --- |
+| `list_workspaces` | List the workspaces that the connection can use. | `work_orders:read` |
+| `list_tasks` | List tasks by state, creator, owner or source issue URL. | `work_orders:read` |
+| `get_task` | Get one task by ID, number or key. | `work_orders:read` |
+| `get_task_report` | Get usage, pull requests and runs for one task. | `work_orders:read` |
+| `list_task_artifacts` | List the artifacts of a task. | `work_orders:read` |
+| `get_task_agent` | Get the refinement session, messages and open survey of a task. | `work_orders:read` |
+| `list_members` | List organization members. | `work_orders:read` |
+| `create_task` | Create a draft task. | `work_orders:create` |
+| `hand_off_task` | Create a task with a plan and hand it off to a stage. | `work_orders:create` and `work_orders:update` |
+| `assign_task` | Replace or clear the owner of a task. | `work_orders:update` |
+| `send_task_message` | Send a message to the refinement agent of a draft task. | `work_orders:update` |
+| `run_merge_confidence` | Start Merge confidence assessments for a task in Verify. | `work_orders:update` |
+
+If your organization has task labels, the client also gets these tools:
+
+| Tool | Purpose | Required scopes |
+| --- | --- | --- |
+| `list_task_labels` | Search the labels of a workspace. | `work_orders:read` |
+| `update_task_labels` | Add or remove labels on a task. | `work_orders:update` |
+
+`list_members` and assigning an owner with `assign_task` use the organization member directory. Your role must also have permission to read organization members.
+
+All tools except `list_workspaces` and `list_members` accept a `workspace` argument. Use an ID from `list_workspaces`. You must supply it when the connection can use more than one workspace.
+
 ## Verify the connection
 
 Ask the client to inspect the available SuperPlane tools and read tasks from an authorized workspace. If no tools appear, check that the endpoint uses `/mcp`, that your client supports remote HTTP with OAuth and that you completed the sign-in prompt.

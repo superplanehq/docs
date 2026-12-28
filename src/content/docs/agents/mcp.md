@@ -53,6 +53,18 @@ If the client omits the OAuth `scope` parameter, SuperPlane defaults to `work_or
 
 For write access, the client must request `work_orders:create` to create tasks. It must request `work_orders:update` to assign tasks or send messages to task agents. Handing off tasks to start agents requires both write scopes. Your role must permit the actions before you can approve them.
 
+### Request a narrower scope on refresh
+
+A `scope` value on a refresh request narrows only the access token that the request returns. It does not change the access that you approved. If a later refresh request omits `scope`, the new access token has every scope from the original authorization.
+
+For example:
+
+1. You authorize `work_orders:read work_orders:create work_orders:update`.
+2. The client refreshes with `scope=work_orders:read`. The new access token is read-only.
+3. The client uses the new refresh token without `scope`. The new access token has all three scopes again.
+
+This behavior follows [OAuth 2.0 section 6](https://www.rfc-editor.org/rfc/rfc6749.html#section-6). To keep a client read-only, send `scope=work_orders:read` on each refresh request. For a connection that stays read-only, [revoke the client](#revoke-and-reconnect-a-client) and authorize it again with read access only.
+
 ## Verify the connection
 
 Ask the client to inspect the available SuperPlane tools and read tasks from an authorized workspace. If no tools appear, check that the endpoint uses `/mcp`, that your client supports remote HTTP with OAuth and that you completed the sign-in prompt.

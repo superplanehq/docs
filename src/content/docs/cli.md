@@ -64,6 +64,25 @@ unset SUPERPLANE_URL SUPERPLANE_TOKEN
 superplane whoami
 ```
 
+## Discover model sources
+
+Sign in with `superplane auth login` to see your [model sources](/billing/model-sources/) before you choose a repository or workspace:
+
+```bash
+superplane model-sources list
+superplane model-sources list --org acme -o json
+```
+
+The list shows source IDs, the workspace creation default, connection status, and workspace creation eligibility. A connected subscription can appear even when `workspace init` cannot use it. A personal sign-in shows your subscription connections. To see the organization's provider key status, you need permission to read integrations.
+
+Use `--org` with an organization slug or ID to override `SUPERPLANE_ORG` and the saved context. An explicit `-W org/workspace` can select the organization and must agree with `--org` if you pass both. These overrides do not change your saved context. An API token only applies to its issuing organization.
+
+**Breaking change:** Replace `superplane workspace model-sources list --repo your_org/your_repo` with `superplane model-sources list`. Remove `--repo` and `--host` from the discovery command. Keep `--repo` and any repository `--host` on `superplane workspace init`. Use `SUPERPLANE_HOST` to select a SuperPlane installation for both commands.
+
+Run `superplane model-sources list` without overrides only if the default host and organization match where you'll create the workspace. If the default organization on the selected host differs, pass the same `--org your_target_org` to both commands.
+
+In JSON scripts, replace the `ready` array with IDs from `sources` where `workspaceCreation` is `eligible`. Pass an eligible ID to `superplane workspace init --model-source`.
+
 ## Inspect workspaces and tasks
 
 After browser sign-in, `workspace list` shows workspaces from all your organizations on the current host. The organization column gives the slug or ID to use with the workspace key. With a default organization, `--org`, or an API token, the command lists only workspaces in that organization. JSON and YAML output include each workspace's organization.

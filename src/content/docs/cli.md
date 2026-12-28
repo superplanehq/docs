@@ -73,11 +73,11 @@ superplane model-sources list
 superplane model-sources list --org acme -o json
 ```
 
-The list shows source IDs, the workspace creation default, connection status, and workspace creation eligibility. A connected subscription can appear even when `workspace init` cannot use it. The command shows only your personal subscription connections and the organization's provider key status.
+The list shows source IDs, the workspace creation default, connection status, and workspace creation eligibility. A connected subscription can appear even when `workspace init` cannot use it. A personal sign-in shows your subscription connections. To see the organization's provider key status, you need permission to read integrations.
 
 Use `--org` with an organization slug or ID to override `SUPERPLANE_ORG` and the saved context. An explicit `-W org/workspace` can select the organization and must agree with `--org` if you pass both. These overrides do not change your saved context. An API token only applies to its issuing organization.
 
-**Breaking change:** Replace `superplane workspace model-sources list --repo your_org/your_repo` with `superplane model-sources list`. If your script used `--host`, replace it by setting `SUPERPLANE_HOST` to the same installation hostname for both `superplane model-sources list` and `superplane workspace init`.
+**Breaking change:** Replace `superplane workspace model-sources list --repo your_org/your_repo` with `superplane model-sources list`. Remove `--repo` and `--host` from the discovery command. Keep `--repo` and any repository `--host` on `superplane workspace init`. Use `SUPERPLANE_HOST` to select a SuperPlane installation for both commands.
 
 Run `superplane model-sources list` without overrides only if the default host and organization match where you'll create the workspace. If the default organization on the selected host differs, pass the same `--org your_target_org` to both commands.
 

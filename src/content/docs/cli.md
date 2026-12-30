@@ -1,9 +1,9 @@
 ---
 title: Install and connect the CLI
-description: Install the SuperPlane CLI, authenticate with an API token and inspect workspace tasks.
+description: Install the SuperPlane CLI, sign in from your browser or use an API token, and inspect workspace tasks.
 ---
 
-Use the SuperPlane command-line interface (CLI) to inspect workspaces and tasks from your terminal or scripts. This guide covers installation, API token authentication and read-only commands for users who already have access to a SuperPlane organization.
+Use the SuperPlane command-line interface (CLI) to inspect workspaces and tasks from your terminal or scripts. Sign in with your browser for interactive use. Use an API token for scripts and continuous integration (CI).
 
 ## Install the CLI
 
@@ -23,6 +23,26 @@ superplane --help
 ```
 
 Windows is not supported by the npm distribution. See [the CLI distribution instructions](https://github.com/superplanehq/superplane/blob/main/release/superplane-cli-npm/README.md) for supported platforms and installation alternatives.
+
+## Sign in from your browser
+
+Run `superplane auth login`. In your browser, sign in to SuperPlane and enter the code from your terminal. Select **Approve sign-in**. If the browser does not open, use `superplane auth login --no-browser` and open the link from your terminal.
+
+Check your account and select an organization. Replace `your_org` with an organization slug or ID from the list:
+
+```bash
+superplane whoami
+superplane organizations list
+superplane context your_org
+```
+
+On installations that support renewal, the CLI renews your sign-in when a command needs a new access token. Access tokens last eight hours. Each renewal starts a new 180-day period. If 180 days pass without renewal, run `superplane auth login` again.
+
+If your organization requires single sign-on (SSO), sign in through that organization in your browser. Run `superplane auth login` again if the CLI reports that your SSO sign-in expired. If you signed in before your installation supported renewal, sign in again to receive renewable credentials.
+
+## Sign out of the CLI
+
+Run `superplane auth logout` to revoke the CLI session and remove its saved credentials. The browser session stays signed in. If you cannot reach the installation, run `superplane auth logout --local` to remove your saved credentials. The remote CLI session can remain active.
 
 ## Authenticate with an API token
 
@@ -79,7 +99,7 @@ superplane tasks --help
 
 ## Connect to a self-hosted installation
 
-Set `SUPERPLANE_URL` to your installation's public origin and use a token issued by that installation. Do not append `/api/v1` to the base URL. See [self-hosting](/self-hosting/overview/) for deployment setup.
+For browser sign-in, run `superplane auth login --url https://superplane.example.com` with your installation's public URL. For scripts, set `SUPERPLANE_URL` and use an API token from that installation. Do not append `/api/v1` to the URL. See [self-hosting](/self-hosting/overview/) for deployment setup.
 
 ## Related tools
 

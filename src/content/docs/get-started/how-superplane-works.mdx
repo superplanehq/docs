@@ -1,6 +1,6 @@
 ---
 title: How SuperPlane works
-description: "Follow one GitHub issue through SuperPlane: agents plan, build and verify the change, and your team reviews a pull request that passes your checks."
+description: "Learn how SuperPlane turns a GitHub issue into a pull request."
 head:
   - tag: title
     content: "How SuperPlane Works: Plan, Build and Verify with Coding Agents"
@@ -11,7 +11,11 @@ import DocsImage from "../../../components/DocsImage.astro";
 import VideoPlayer from "../../../components/VideoPlayer.astro";
 import { Icon } from "@astrojs/starlight/components";
 
-SuperPlane is an open source automation engine with built-in runners for coding agents. Define how agents plan, build and verify changes and build your own software factory. Your factory is built from four blocks: a workspace and its stages, the automations in each stage, the agents they start, and the tasks that move through. This page follows one GitHub issue through the default workspace as agents plan, build and verify the change. When you're ready to shape your own workflow, see [Build your own software factory](/concepts/building-your-factory/).
+SuperPlane is an open source automation engine with built-in runners for coding agents. In your workspace, you define the stages a task moves through and the automations that run at each stage.
+
+In the default workflow, a GitHub issue becomes a task in your backlog. You'll see how the confidence score helps you decide which tasks to start. Then you'll follow an agent as it makes the change, opens a pull request and fixes failing checks before your team reviews the code.
+
+To customize your stages, checks and approval points, see [Build your own software factory](/concepts/building-your-factory/).
 
 <figure class="sp-media-figure sp-media-figure--flush not-content">
   <DocsImage src="https://docs-assets.superplane.com/images/superplane_factory_flow.png" alt="SuperPlane taking a task from intake through agents, checks and human review" />

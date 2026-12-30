@@ -107,5 +107,5 @@ for (const url of sitemap) {
   assert.match(html, /<nav[^>]*aria-label="Documentation resources"[^>]*>[\s\S]*?<a[^>]*href="\/sitemap\/"/,
     `Missing footer sitemap link: ${pathname}`);
 }
-assert.match(read('get-started/overview/index.html'), /<h1\b[^>]*>SuperPlane documentation<\/h1>/);
+assert.match(read('get-started/overview/index.html'), /<h1\b[^>]*>SuperPlane overview<\/h1>/);
 console.log(`Verified HTML sitemap coverage for ${directoryUrls.size} docs pages, footer discovery and documentation H1.`);

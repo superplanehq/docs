@@ -119,6 +119,8 @@ SuperPlane escapes quotes, backslashes, newlines, and template characters (`$` a
 | `fleet` | Runner fleet ID. Defaults to `e1-large-amd64`. See [Self-hosted runners](/agent-environment/self-hosted-runners/). |
 | `integrations` | Organization connections pinned to this automation. See [Integration access](/automations/integrations/). |
 | `github_pull_request_tools` | Optional. Allows linked GitHub pull request tools, which are off by default. See [JavaScript SDK](/automations/javascript-sdk/#permissions-and-run-context). |
+| `agent.enable_reviewer` | Enable the [code review tools](/integrations/agent-tools/#code-review) for a task with a linked GitHub pull request. |
+| `publish_review_check` | Track the review on the GitHub commit. Requires the [code reviewer setup](/automations/code-reviewer/#set-up-the-reviewer) in **Verify**. |
 | `agent.model` | Model for Prompt steps from the workspace's [model list](/billing/models/). |
 | `agent.thinking_level` | Reasoning level for Prompt steps: `minimal`, `low`, `medium`, `high`, or `xhigh`. |
 | `agent.skip_repository_checkout` | Start without cloning [repositories](/agent-environment/repositories/) when the job does not need repository files. |

@@ -839,6 +839,127 @@ superplane task pr merge --method squash --expected-head-sha "$HEAD_SHA"
 
 Pass `--pull-request-id` (or `pull_request_id` in MCP and JavaScript) when a task links multiple GitHub pull requests. See the [JavaScript SDK pull request reference](/automations/javascript-sdk/#pull-requests) for full input and return fields.
 
+## Code review
+
+Use the [built-in code reviewer](/automations/code-reviewer/) to check a linked GitHub pull request with [RoboRev](https://github.com/kenn-io/roborev). Set `agent.enable_reviewer: true` and keep repository checkout enabled. Collection, verification, and publication share the same task run.
+
+When `publish_review_check` is `true`, Prompt steps have access only to review tools. Name one start tool per prompt and keep collection and verification in separate steps.
+
+Prompt tools start a pass and return an operation ID. Bash commands and [JavaScript SDK methods](/automations/javascript-sdk/#code-review) wait for the pass to finish. For Bash and JavaScript, set the `review_instructions` and `verification_instructions` automation inputs to change the rules.
+
+<span id="start_review_collection"></span>
+
+### Collect findings
+
+Compare the pull request with its base branch. This step records candidates without posting comments.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Find changes that can charge an order twice when a payment times out.
+Pass this rule to start_review_collection as instructions.
+Call get_review_status with wait=true until completed or failed.
+Stop after collection.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task review collect
+```
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>start_review_collection</code></summary>
+
+**Input:** `instructions` accepts up to 8,192 characters. Supply the rules as plain text. This field is required when `publish_review_check` is `true`.
+
+**Output:** `operation_id`, `stage` (`collect`), and `state`. The completed result includes the head commit SHA in `head` and the number of potential defects in `candidates`.
+
+</details>
+
+<span id="start_review_verification"></span>
+
+### Verify findings
+
+Start a separate step after collection completes. Verify earlier threads even when `candidates` is zero.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Keep only proven duplicate charges. Check earlier findings for fixes.
+Always call start_review_verification with these rules as instructions.
+Call get_review_status with wait=true until completed or failed.
+Stop on failure. Do not post on GitHub.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task review verify
+```
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>start_review_verification</code></summary>
+
+**Input:** `instructions` accepts up to 8,192 characters. Supply the verification rules as plain text. This field is required when `publish_review_check` is `true`.
+
+**Output:** `operation_id`, `stage` (`verify`), and `state`. The completed result includes `head`, `new_findings`, and `fixes`. These counts describe the planned changes. Publication applies them to GitHub.
+
+</details>
+
+<span id="get_review_status"></span>
+
+### Check review progress
+
+Read the most recent operation in the current run. When you poll from a Prompt step, match the `operation_id` to the one the start tool returned.
+
+<Tabs syncKey="agent-tool-interface">
+  <TabItem label="Prompt (MCP)">
+
+```text
+Call get_review_status with wait=true for the pass you started.
+Repeat while the state is running. If it fails, report the error.
+```
+
+  </TabItem>
+  <TabItem label="Bash">
+
+```sh
+superplane task review status
+```
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Tool reference: <code>get_review_status</code></summary>
+
+**Input:** `wait` (optional). Set it to `true` to wait up to 30 seconds per call. The Bash command returns immediately.
+
+**Output:** `stage` is `idle`, `collect`, `verify`, or `publish`. The `state` is `idle` before the first pass, then `running`, `completed`, or `failed`. A failed operation includes `error`.
+
+</details>
+
+### Publish a review
+
+Run this command in a final Bash step after verification completes. It can post inline comments and update review threads on GitHub. The Prompt tools and JavaScript SDK have no publish method.
+
+```sh
+superplane task review publish
+```
+
+If the pull request changes before publication, start a new review. See [Read the GitHub check](/automations/code-reviewer/#read-the-github-check) for the results.
+
 ## Runner command details
 
 SuperPlane supplies `superplane task` and `superplane integrations` inside the environment of each automation run. The separately installed SuperPlane CLI has different commands and does not expose all these tools.

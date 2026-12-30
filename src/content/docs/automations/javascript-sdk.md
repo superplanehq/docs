@@ -197,6 +197,26 @@ Methods marked **(External write)** push Git commits or change pull request stat
 
 For the last five methods, omit `pull_request_id` only when the run already identifies the pull request or the task has one linked GitHub pull request. When a task has multiple linked pull requests, pass the `id` from `pullRequests.list()`.
 
+### Code review
+
+Use `superplane.review` to run [RoboRev](https://github.com/kenn-io/roborev) on a linked GitHub pull request. Set `agent.enable_reviewer: true` in the [automation](/automations/code-reviewer/#set-up-the-reviewer). Keep repository checkout enabled. The `review_instructions` and `verification_instructions` inputs set the rules for each pass.
+
+- `superplane.review.collect()` — Collects potential defects. Returns the head commit SHA in `head` and a count in `candidates`.
+- `superplane.review.verify()` — Checks the candidates and earlier findings against the same revision. Returns `head`, `new_findings`, and `fixes`.
+- `superplane.review.status()` — Reads the latest [review status](/integrations/agent-tools/#get_review_status) in this run without waiting.
+
+Use this JavaScript step in place of both Prompt steps. Each call waits for its pass to finish. Always call `verify()` so a commit that fixes an earlier defect can resolve its thread.
+
+```javascript
+import superplane from "@superplane/sdk";
+
+const { candidates } = await superplane.review.collect();
+const { new_findings, fixes } = await superplane.review.verify();
+console.log({ candidates, new_findings, fixes });
+```
+
+Keep [publication](/integrations/agent-tools/#publish-a-review) in a final Bash step in the same run. If either pass throws, let the step fail so publication cannot use incomplete results.
+
 ## Error handling and retry limits
 
 Failed SDK calls throw `SuperPlaneError` with `code`, `retryable`, and (on HTTP responses) `status`.

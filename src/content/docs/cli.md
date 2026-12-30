@@ -81,6 +81,44 @@ superplane tasks --help
 
 Set `SUPERPLANE_URL` to your installation's public origin and use a token issued by that installation. Do not append `/api/v1` to the base URL. See [self-hosting](/self-hosting/overview/) for deployment setup.
 
+## Export recorded model usage
+
+Use an installation admin's named [personal API token](/organization/api-keys/#personal-api-tokens) with the installation URL. Organization API keys and organization admin access alone do not grant access. SuperPlane checks the account's current installation role on each request.
+
+Use `list-usage` to export one page of stored model usage events. Each retry has a separate row.
+
+```bash
+superplane spending list-usage --installation --from 2026-10-01 \
+  --to 2026-11-01 --limit 50 --output json
+```
+
+| Flag | Purpose |
+| --- | --- |
+| `--installation` | Required. Use the installation admin API. |
+| `--from`, `--to` | Filter by occurrence time. `--from` is inclusive and `--to` is exclusive. Use a UTC date (`YYYY-MM-DD`) or an RFC 3339 timestamp with `Z` or an offset. The end defaults to the current time. The start defaults to 30 days before the end. |
+| `--organization`, `--run-id`, `--node-execution-id` | Match stored IDs. Supply UUIDs. |
+| `--provider`, `--model` | Match the stored provider and model names exactly. |
+| `--funding-source` | Match `hosted`, `byok`, or `subscription`. |
+| `--limit`, `--cursor` | Return 50 events by default, or specify 1–100. Use the previous page's `nextCursor` to continue. |
+| `--output` | Use `text`, `json`, or `yaml`. |
+
+Filters apply together. JSON and YAML include `events` and the effective UTC `from` and `to`. For the next page, repeat the filters and pass `nextCursor` to `--cursor`. You can omit the time bounds when you use a cursor. The final page has no `nextCursor`.
+
+The output preserves the stored token counts and total. Provider and billed costs are integers in micros. One million micros equals one unit of the listed currency. A stored zero does not confirm that usage was free. Unavailable IDs and unknown cost provenance are absent. `costSource`, when present, is `provider`, `subscription`, or `price_book`. `priceBookVersion` retains the stored version, including any suffix.
+
+### Delegate spending reads to agents
+
+Put an operator-controlled broker or isolated service between the agent and SuperPlane. Allow only these exact operations. Enable each operation when your installed CLI supports it:
+
+- `superplane spending list-usage --installation`
+- `superplane spending list-tasks --installation`
+- `superplane spending list-rates --installation`
+- `superplane spending list-provider-usage --installation`
+
+Accept typed arguments and validate them against an allowlist for each operation. Reject extra flags and arbitrary commands. Configure one trusted installation URL in the service. Reject redirects and prevent agent-supplied configuration, environment variables, or arguments from changing the target.
+
+Load the admin token from a secret store in the trusted process. Keep it out of the agent's environment, files, logs, and prompts. Return only the approved read output to the agent. An unrestricted CLI or a token passed to the agent does not enforce this boundary.
+
 ## Related tools
 
 - [Connect an MCP client](/agents/mcp/) for editor and agent access through OAuth.

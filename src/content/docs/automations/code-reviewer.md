@@ -114,9 +114,9 @@ Open **SuperPlane / Code review** on the commit. The result describes what chang
 
 | Result | What it means |
 | --- | --- |
-| Neutral | The reviewer posted a new finding or reopened an earlier one. The check title shows an orange indicator and counts by severity. |
+| Neutral | The reviewer found a new defect or reopened an earlier one. If it cannot post a finding inline, the title shows how many findings to read in the run log. Cancelled and superseded runs also end with a neutral result. |
 | Success | The reviewer found no new defects. Earlier findings can still be open. Check the counts in the title. |
-| Failure | The review did not finish. Open the run to see which step failed. |
+| Failure | The review failed or returned an invalid report. Open the run log to diagnose the failure. |
 
 SuperPlane posts new findings on added lines. It checks existing threads before posting, so a change in wording or line number alone does not create a second discussion. When the reviewer verifies a fix, it can resolve its own thread even if someone replied. It does not post a summary of fixes.
 
@@ -124,7 +124,7 @@ SuperPlane posts new findings on added lines. It checks existing threads before 
 
 In the GitHub check, select **View in SuperPlane** to open the task with the review expanded. Select **Retrigger** and confirm to review the latest commit on that pull request. You need permission to start the automation manually.
 
-A retry on the same commit reuses the check. For example, a review that posts two findings has a neutral result. If the next run finds no new issues, the check turns green and both threads stay open until you address them.
+Each review starts a new pending check, even on the same commit. Open the latest check to see the current run. A retry that finds no new defects turns green even if earlier discussions remain open.
 
 ## Diagnose an incomplete review
 
@@ -132,7 +132,6 @@ Open the run log and find the first step that failed. If **Publish review** repo
 
 - If the check never appears, check the GitHub App permissions.
 - If either branch has a `.roborev.toml` at the repository root, the reviewer stops. The built-in reviewer reads rules from the Prompt steps and cannot use repository configuration.
-- If a verified defect has no added line for a comment, read the finding in the run log.
 - If the head or base commit changes during a review, run the review again on the latest revision.
 
 See [Code review tools](/integrations/agent-tools/#code-review) for the Prompt and Bash interfaces, or use the [JavaScript SDK](/automations/javascript-sdk/#code-review) to run the two passes from a script.

@@ -125,6 +125,8 @@ steps:
 
 The first step saves the status instead of failing, so the agent can still explain a failed test. Because the check keeps the same key, each revision replaces the earlier result instead of adding another one. The last step fails the automation run when the tests fail.
 
+To check the code changes and post verified defects on the affected lines, use the [built-in code reviewer](/automations/code-reviewer/).
+
 ## Automations as code
 
 Each automation is a YAML file in `.superplane/automations/`, and the workspace manifest places it in a stage. Review changes to automations in a pull request, like any other code, then plan and apply them with the SuperPlane CLI. See [Workspace as code](/workspaces/workspace-as-code/).

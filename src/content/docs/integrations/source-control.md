@@ -65,6 +65,17 @@ If your installation doesn't offer the SuperPlane app, for example on a self-hos
 
 Then enter the token and your workspace slug, such as `my-workspace`. An API token also needs your Atlassian account email. A repository access token works for one repository only and can't list the workspace, so also enter the repository as `workspace/repository`. With a token, SuperPlane creates webhooks on your repositories to receive pull request events.
 
+### Pull request comment trigger
+
+The trigger requires the comment author to have repository write or admin access. It also accepts workspace owners and admins. The Bitbucket connection must be able to read repository permissions and, when needed, workspace roles.
+
+- **API token:** Use an account with admin access to the repository. Include repository read and workspace read scopes.
+- **Workspace access token:** The scopes above do not grant repository admin access or Account Read. The trigger cannot verify access with those scopes alone.
+- **Repository access token:** This token cannot read workspace roles. Use an API token for this trigger.
+- **Forge app:** Confirm that Bitbucket allows the app to read repository permissions and workspace roles in your workspace.
+
+If the connection cannot verify access, SuperPlane reports a delivery error and does not start a run. Configured allowed bots keep their existing behavior.
+
 ### What works with Bitbucket
 
 - **Pull requests:** agents open and update pull requests in Bitbucket and comment on them.
